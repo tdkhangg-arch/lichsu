@@ -48,6 +48,10 @@ cử động như toát mồ hôi, trố mắt, ngạc nhiên hoặc cảm xúc 
 - Dáng tay: chống nạnh, khoanh tay, chỉ tay, giơ tay, ôm đầu, vẫy, buông tay, cầm muôi (Bà Nhung).
 - Mỗi cảnh ghi khung khoá cho từng nhân vật: [{t, mood, pose, x?}].
 - Giữ đúng mẫu nhân vật đã khoá; làm demo, tự soát, chờ chủ kênh duyệt rồi mới áp cho cả video.
+- Bộ con rối đã dựng (27/11/2026): `ba-nhung-vlog/roi/` (Remotion). `src/roi.tsx` là con rối 6 nhân vật,
+  `src/DemoNhanVat.tsx` là demo 29 s, `sfx.py` tổng hợp hiệu ứng âm thanh và nhạc nền. Chạy:
+  `node render.mjs still 120 330` (soát khung) / `node render.mjs video`, rồi `python3 sfx.py` và ghép bằng ffmpeg.
+  Giọng thật: dùng `useMiengTuGiong(src)` để miệng nhép theo file giọng nhân bản. Đang chờ chủ kênh duyệt.
 
 ## Quy trình kỹ thuật
 - Ảnh MUSE: `muse_anh` (mo_ta, khung "16:9", anh_tham_chieu, idempotency_key, xác nhận 2 bước)
