@@ -33,6 +33,22 @@ Bàn giao chi tiết của dự án đang làm: `BAN-GIAO.md` (cùng thư mục,
 - Tiết kiệm token: grep trước khi đọc, lọc output, gọi song song, trả lời ngắn; phiên dài thì
   đề nghị mở phiên mới (phiên cũ hỏng vì đầy ngữ cảnh).
 
+## Yêu cầu nhân vật cử động (chủ kênh dặn ghi nhớ, 27/11/2026)
+Câu gốc: "Bạn có thể làm cho các nhân vật có thể cử động, nói chuyện, thể hiện cảm xúc, tạo các
+cử động như toát mồ hôi, trố mắt, ngạc nhiên hoặc cảm xúc theo từng tình huống không?"
+Áp dụng cho mọi video từ nay:
+- Nhân vật không đứng im: thở/nhún nhẹ, chớp mắt, cử chỉ tay theo lời thoại, đi lại, nhảy, rung.
+- Nói chuyện: miệng nhép theo giọng (đọc biên độ âm thanh, ví dụ `visualizeAudio` của Remotion);
+  ai đang nói thì người đó cử động rõ hơn.
+- Cảm xúc theo từng tình huống, đổi mượt giữa các trạng thái: vui, bình thường, giận, ngạc nhiên,
+  lo, khóc, cười lớn, ngại, tự hào, sốc, suy nghĩ.
+- Hiệu ứng kèm cảm xúc: giọt mồ hôi (lo/ngại), trố mắt + vạch sốc (ngạc nhiên/sốc), dấu giận
+  và mặt đỏ (giận), nước mắt (khóc), dấu hỏi (suy nghĩ), lấp lánh (tự hào); co giãn (squash &
+  stretch) khi giật mình hay nhảy.
+- Dáng tay: chống nạnh, khoanh tay, chỉ tay, giơ tay, ôm đầu, vẫy, buông tay, cầm muôi (Bà Nhung).
+- Mỗi cảnh ghi khung khoá cho từng nhân vật: [{t, mood, pose, x?}].
+- Giữ đúng mẫu nhân vật đã khoá; làm demo, tự soát, chờ chủ kênh duyệt rồi mới áp cho cả video.
+
 ## Quy trình kỹ thuật
 - Ảnh MUSE: `muse_anh` (mo_ta, khung "16:9", anh_tham_chieu, idempotency_key, xác nhận 2 bước)
   → `get_job` → `download_job_result`; ~4–5 phút/ảnh; job hỏng được gửi lại 1 lần với khoá mới.
