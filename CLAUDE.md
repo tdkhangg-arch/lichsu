@@ -117,3 +117,9 @@ Rendered videos and `build/` are git-ignored; send finished videos to the owner 
 - Free tier: 10 TTS requests per day per model; resets at midnight Pacific time.
 - Python needs `scipy` (`pip install scipy`); ffmpeg and Playwright are preinstalled.
 - Work branch: `add-47-ronin-script` on github.com/tdkhangg-arch/lichsu.
+
+## Second project: Bà Nhung Vlog (Vietnamese)
+The owner also runs "Bà Nhung Vlog" (Vietnamese videos, files on the owner's Windows PC under
+`D:\TẬP LÀM VIDEO AI\CHUYỆN LẠ KỲ THÚ\`). Everything learned from that project's session is in
+`ba-nhung-vlog/KIEN-THUC.md` and the handoff `ba-nhung-vlog/BAN-GIAO.md`; read them before working
+on it. Its rules (Vietnamese, banned words, GOHA/iContent tools) differ from StickDad History.
