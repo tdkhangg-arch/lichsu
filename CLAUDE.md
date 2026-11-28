@@ -123,3 +123,10 @@ The owner also runs "Bà Nhung Vlog" (Vietnamese videos, files on the owner's Wi
 `D:\TẬP LÀM VIDEO AI\CHUYỆN LẠ KỲ THÚ\`). Everything learned from that project's session is in
 `ba-nhung-vlog/KIEN-THUC.md` and the handoff `ba-nhung-vlog/BAN-GIAO.md`; read them before working
 on it. Its rules (Vietnamese, banned words, GOHA/iContent tools) differ from StickDad History.
+
+## Third project: World Disasters channel (English, separate channel)
+A separate YouTube channel about real disasters around the world (name not chosen yet; proposal
+"Moments Before"). Narrator only, no father/son framing. Stricter tone and safety rules than the
+history channel. Plan, channel name ideas and the first-season episode list: `disasters/PLAN.md`.
+Scripts in `disasters/scripts/`. Episode 1: Halifax Explosion (Canada, 1917), narration written.
+Reuse `index.html` and `tools/` for visuals, voice and music.
