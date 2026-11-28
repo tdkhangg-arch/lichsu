@@ -76,3 +76,16 @@ cử động như toát mồ hôi, trố mắt, ngạc nhiên hoặc cảm xúc 
 4. 11 clip AI: C02, C18, C22, C36, C49, C61, C75, C87, C96, C98, C104 → soát → `xuat_remotion.py`.
 5. Soát mọi cảnh bằng `soat_dt2.mjs`, render, kiểm âm thanh, giao video.
 6. Sau khi chủ kênh OK: 4 Shorts (~60 s) và bộ YouTube cho "7 vụ mắc kẹt".
+
+## Kịch bản đang làm (bản mới nhất lưu trong `kich-ban/`)
+- **Đại hội ăn vặt cổng trường – Đợt 1:** chỉ ở cổng trường và cổng ký túc xá (đã bỏ khu công nghiệp và công viên Bắc Ninh),
+  22 cảnh, 21 clip AI, ~19:20. Bà Na (không phải "chị Na"), chị Mít bán tăm cay/chân gà, Bưởi thêm ngô khoai luộc,
+  thực đơn đầy đủ theo xe từng người, có mục hậu kỳ CapCut/Premiere.
+- **Cuộc chiến chở hàng bằng xe máy – Đợt 1:** hài kiểu bình luận viên, Bà Na, có xuất phát/về đích từng chặng, luật
+  "đúng giờ và an toàn, không đua tốc độ", mục xe máy chuyển động thật (bánh quay, giảm xóc), ~17:35, 20 clip AI.
+- **15 cú đau thốn tận óc:** `THỐN.docx` là brief; Đợt 1 = kịch bản "Giải Vô Địch Thốn Tận Óc", cả xóm thi đấu, mỗi
+  người 1–2 tình huống (Bà Nhung 1, 8 · Tèo 2, 11 · Tũn 3, 14 · bà Na 4, 13 · ông nhà 5, 12 · Bưởi 6, 9 · Mít 10, 15 ·
+  chú bảo vệ 7). Cần khoá mẫu ông nhà và chú bảo vệ. Chờ duyệt rồi làm Đợt 2 (phân cảnh 15 cột, 20 cảnh/đợt).
+- Bộ hiệu ứng chung cho mọi kịch bản: góc máy (low-angle, qua vai, dutch 15°, cận cảnh), camera (whip pan, crash zoom,
+  rung 3–5 frame, parallax 2.5D), VFX (speed lines, impact frame chỉ ở cú chốt hài, glow), SFX không để khoảng lặng
+  (tự tạo hoặc ElevenLabs Sound Effects), prompt luôn có "same face as NHANVAT.png, bright cheerful colors".
