@@ -1,0 +1,176 @@
+// Võ sĩ người que: khung xương cử động tự do (thân nghiêng, tay 2 khớp, chân 2 khớp, nhảy, xoay người),
+// tư thế đặt bằng khung khoá theo frame, nội suy có easing. Có vệt mờ chuyển động (smear) cho tay/chân ra đòn.
+import React from "react";
+import { Easing } from "remotion";
+
+export type Mood = "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi";
+export type Pose = {
+  lean: number;            // thân nghiêng về phía trước (độ)
+  aF: [number, number];    // tay trước: [cánh tay, cẳng tay] (độ, 0 = thẳng xuống, + = về phía trước)
+  aB: [number, number];    // tay sau
+  lF: [number, number];    // chân trước: [đùi, cẳng chân]
+  lB: [number, number];
+  y?: number;              // nâng hông (âm = cao lên)
+  rot?: number;            // xoay cả người quanh hông
+  mood?: Mood;
+};
+export type Key = { f: number; p: Pose; x?: number; e?: (t: number) => number };
+
+const DA = "#ffd9b8", DEN = "#1d1a1f";
+const rad = (d: number) => (d * Math.PI) / 180;
+
+export const P: Record<string, Pose> = {
+  thu: { lean: 8, aF: [35, 150], aB: [25, 160], lF: [22, 2], lB: [-24, -8], mood: "lanh" },
+  thuThap: { lean: 14, aF: [40, 155], aB: [30, 165], lF: [30, -10], lB: [-30, -20], y: 10, mood: "quyet" },
+  chay1: { lean: 28, aF: [-50, 20], aB: [60, 140], lF: [45, -10], lB: [-40, -95], y: -6, mood: "quyet" },
+  chay2: { lean: 28, aF: [60, 140], aB: [-50, 20], lF: [-40, -95], lB: [45, -10], y: -6, mood: "quyet" },
+  dam: { lean: 18, aF: [90, 90], aB: [30, 160], lF: [35, 10], lB: [-35, -10], mood: "gian" },
+  thuTay: { lean: 2, aF: [55, 172], aB: [45, 165], lF: [18, 0], lB: [-20, -10], mood: "quyet" },
+  nguaNe: { lean: -38, aF: [-60, -20], aB: [-80, -30], lF: [30, 40], lB: [-10, 30], y: 12, mood: "soc" },
+  daXoay: { lean: -24, aF: [40, 120], aB: [-60, -10], lF: [100, 96], lB: [-8, -5], y: -14, mood: "gian" },
+  daLayDa: { lean: 10, aF: [30, 150], aB: [40, 160], lF: [-35, -60], lB: [10, 0], y: 4, mood: "gian" },
+  cuiNe: { lean: 40, aF: [40, 160], aB: [30, 165], lF: [60, -30], lB: [-50, -70], y: 38, mood: "soc" },
+  laydo: { lean: 30, aF: [-35, 40], aB: [40, 160], lF: [55, -20], lB: [-45, -60], y: 30, mood: "gian" },
+  mocLen: { lean: -6, aF: [125, 155], aB: [20, 150], lF: [10, 5], lB: [-30, -40], y: -30, mood: "gian" },
+  bay: { lean: -30, aF: [-120, -150], aB: [-100, -160], lF: [60, 90], lB: [20, 70], y: -40, mood: "dau" },
+  ngoi: { lean: 0, aF: [30, 80], aB: [20, 70], lF: [80, 10], lB: [70, 0], y: 55, mood: "choang" },
+  thang: { lean: 0, aF: [125, 150], aB: [20, 10], lF: [12, 0], lB: [-12, 0], mood: "cuoi" },
+  dung: { lean: 0, aF: [15, 10], aB: [12, 8], lF: [10, 0], lB: [-10, 0], mood: "cuoi" },
+  dungDay: { lean: 4, aF: [20, 15], aB: [15, 10], lF: [12, 0], lB: [-12, 0], mood: "choang" },
+};
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+function mix(a: Pose, b: Pose, t: number): Pose {
+  const m2 = (u: [number, number], v: [number, number]): [number, number] => [lerp(u[0], v[0], t), lerp(u[1], v[1], t)];
+  return { lean: lerp(a.lean, b.lean, t), aF: m2(a.aF, b.aF), aB: m2(a.aB, b.aB), lF: m2(a.lF, b.lF), lB: m2(a.lB, b.lB),
+    y: lerp(a.y ?? 0, b.y ?? 0, t), rot: lerp(a.rot ?? 0, b.rot ?? 0, t), mood: t < 0.5 ? a.mood : b.mood };
+}
+export function poseAt(keys: Key[], f: number): { p: Pose; x: number } {
+  let i = 0;
+  while (i < keys.length - 1 && keys[i + 1].f <= f) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+  const xa = xAt(keys, a.f), xb = xAt(keys, b.f);
+  if (a === b || f <= a.f) return { p: a.p, x: xa };
+  const raw = Math.min(1, (f - a.f) / (b.f - a.f));
+  const t = (b.e ?? Easing.inOut(Easing.cubic))(raw);
+  return { p: mix(a.p, b.p, t), x: lerp(xa, xb, t) };
+}
+function xAt(keys: Key[], f: number): number {
+  let last = keys.find(k => k.x !== undefined)?.x ?? 0;
+  for (const k of keys) { if (k.f > f) break; if (k.x !== undefined) last = k.x; }
+  return last;
+}
+
+// toạ độ khớp (đơn vị con rối, chân chạm đất ở y = 0, hướng mặt sang phải)
+export function joints(p: Pose) {
+  const hip = { x: 0, y: -92 + (p.y ?? 0) };
+  const L = 78;
+  const sh = { x: hip.x + Math.sin(rad(p.lean)) * L, y: hip.y - Math.cos(rad(p.lean)) * L };
+  const seg = (o: { x: number; y: number }, ang: number, len: number) => ({ x: o.x + Math.sin(rad(ang)) * len, y: o.y + Math.cos(rad(ang)) * len });
+  const limb = (o: { x: number; y: number }, u: number, f: number, l1: number, l2: number) => { const m = seg(o, u, l1); return [o, m, seg(m, f, l2)]; };
+  const sF = { x: sh.x + 6, y: sh.y + 6 }, sB = { x: sh.x - 6, y: sh.y + 4 };
+  return {
+    hip, sh,
+    head: { x: sh.x + Math.sin(rad(p.lean)) * 58, y: sh.y - Math.cos(rad(p.lean)) * 58 },
+    aF: limb(sF, p.aF[0], p.aF[1], 46, 44), aB: limb(sB, p.aB[0], p.aB[1], 46, 44),
+    lF: limb({ x: hip.x + 6, y: hip.y }, p.lF[0], p.lF[1], 48, 46), lB: limb({ x: hip.x - 6, y: hip.y }, p.lB[0], p.lB[1], 48, 46),
+  };
+}
+
+type Look = { ten: "teo" | "tun"; ao: string; quan: string };
+export const TEO: Look = { ten: "teo", ao: "#2f7fe0", quan: "#8b8f99" };
+export const TUN: Look = { ten: "tun", ao: "#e8343b", quan: "#3b63b8" };
+
+function Face({ look, mood, R, f }: { look: Look; mood: Mood; R: number; f: number }) {
+  const eyeY = -R * 0.05, ex = R * 0.32;
+  const blink = f % 87 < 3 && mood !== "soc";
+  const eye = (sx: number) => {
+    const cx = sx * ex + R * 0.12;
+    if (mood === "choang") return <g key={sx} transform={`translate(${cx} ${eyeY}) rotate(${f * 12})`}><path d="M -8 0 A 8 8 0 1 1 0 8" fill="none" stroke={DEN} strokeWidth={4} /></g>;
+    if (mood === "cuoi") return <path key={sx} d={`M ${cx - 9} ${eyeY + 3} Q ${cx} ${eyeY - 9} ${cx + 9} ${eyeY + 3}`} fill="none" stroke={DEN} strokeWidth={5} strokeLinecap="round" />;
+    if (mood === "dau") return <path key={sx} d={`M ${cx - 9} ${eyeY - 6} L ${cx + 9} ${eyeY + 4} M ${cx - 9} ${eyeY + 4} L ${cx + 9} ${eyeY - 6}`} stroke={DEN} strokeWidth={4.5} strokeLinecap="round" />;
+    if (mood === "soc") return <g key={sx}><ellipse cx={cx} cy={eyeY} rx={13} ry={16} fill="#fff" stroke={DEN} strokeWidth={4} /><circle cx={cx + 2} cy={eyeY} r={4} fill={DEN} /></g>;
+    if (blink) return <line key={sx} x1={cx - 8} y1={eyeY} x2={cx + 8} y2={eyeY} stroke={DEN} strokeWidth={4.5} strokeLinecap="round" />;
+    const ry = mood === "quyet" || mood === "gian" ? 7 : 11;
+    return <g key={sx}><ellipse cx={cx} cy={eyeY} rx={7.5} ry={ry} fill={DEN} /><circle cx={cx - 2} cy={eyeY - 3} r={2.6} fill="#fff" /></g>;
+  };
+  const brow = (sx: number) => {
+    const cx = sx * ex + R * 0.12, y = eyeY - 20;
+    const tilt = mood === "gian" || mood === "quyet" ? 8 : mood === "soc" ? -6 : mood === "dau" ? -4 : look.ten === "tun" ? 4 : 0;
+    return <line key={"b" + sx} x1={cx - sx * 11} y1={y + (mood === "soc" ? -8 : 0) + tilt} x2={cx + sx * 11} y2={y + (mood === "soc" ? -8 : 0) - tilt} stroke={DEN} strokeWidth={6} strokeLinecap="round" />;
+  };
+  const my = R * 0.42, mx = R * 0.12;
+  let mouth: React.ReactNode;
+  if (mood === "gian") mouth = <g><rect x={mx - 16} y={my - 6} width={32} height={13} rx={4} fill="#fff" stroke={DEN} strokeWidth={4} /><line x1={mx - 14} y1={my} x2={mx + 14} y2={my} stroke={DEN} strokeWidth={2} /></g>;
+  else if (mood === "soc" || mood === "dau") mouth = <ellipse cx={mx} cy={my + 2} rx={11} ry={13} fill="#5a1a22" stroke={DEN} strokeWidth={4} />;
+  else if (mood === "cuoi") mouth = <path d={`M ${mx - 20} ${my - 4} Q ${mx} ${my - 2} ${mx + 20} ${my - 4} Q ${mx + 15} ${my + 18} ${mx} ${my + 18} Q ${mx - 15} ${my + 18} ${mx - 20} ${my - 4} Z`} fill="#5a1a22" stroke={DEN} strokeWidth={4} />;
+  else if (mood === "choang") mouth = <path d={`M ${mx - 14} ${my + 4} Q ${mx - 7} ${my - 4} ${mx} ${my + 4} Q ${mx + 7} ${my + 12} ${mx + 14} ${my + 4}`} fill="none" stroke={DEN} strokeWidth={4.5} strokeLinecap="round" />;
+  else if (mood === "quyet") mouth = <line x1={mx - 12} y1={my + 2} x2={mx + 12} y2={my + 2} stroke={DEN} strokeWidth={5} strokeLinecap="round" />;
+  else mouth = <path d={`M ${mx - 14} ${my} Q ${mx} ${my + 10} ${mx + 14} ${my}`} fill="none" stroke={DEN} strokeWidth={5} strokeLinecap="round" />;
+  return <g>{eye(-1)}{eye(1)}{brow(-1)}{brow(1)}{mouth}
+    <ellipse cx={-R * 0.45} cy={R * 0.25} rx={11} ry={7} fill="#ff9aa8" opacity={mood === "gian" ? 0.95 : 0.6} />
+    <ellipse cx={R * 0.68} cy={R * 0.25} rx={11} ry={7} fill="#ff9aa8" opacity={mood === "gian" ? 0.95 : 0.6} /></g>;
+}
+
+function Hair({ look, R }: { look: Look; R: number }) {
+  if (look.ten === "teo")
+    return <path d={`M ${-R * 0.3} ${-R * 0.92} L ${-R * 0.22} ${-R * 1.34} L ${-R * 0.05} ${-R * 1.02} L ${R * 0.05} ${-R * 1.45} L ${R * 0.18} ${-R * 1.02} L ${R * 0.36} ${-R * 1.3} L ${R * 0.34} ${-R * 0.9} Z`} fill={DEN} stroke={DEN} strokeWidth={3} strokeLinejoin="round" />;
+  return <g>
+    <path d={`M ${-R * 0.98} ${-R * 0.3} Q ${-R} ${-R * 1.12} 0 ${-R * 1.12} Q ${R} ${-R * 1.12} ${R * 0.98} ${-R * 0.3} Z`} fill="#e8343b" stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
+    <path d={`M ${-R * 0.92} ${-R * 0.42} Q ${-R * 1.55} ${-R * 0.5} ${-R * 1.6} ${-R * 0.26} Q ${-R * 1.3} ${-R * 0.16} ${-R * 0.95} ${-R * 0.26} Z`} fill="#c21f27" stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
+  </g>;
+}
+
+// một võ sĩ; ghosts = tư thế các frame trước để vẽ vệt mờ
+export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0 }:
+  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number }) {
+  const J = joints(p);
+  const R = 50;
+  const stick = (pts: { x: number; y: number }[], w = 9, color = DEN, op = 1) =>
+    <polyline points={pts.map(q => `${q.x},${q.y}`).join(" ")} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
+  const leg = (l: { x: number; y: number }[], pant: string) => <g>
+    {stick(l)}
+    <line x1={l[0].x} y1={l[0].y} x2={lerp(l[0].x, l[1].x, 0.75)} y2={lerp(l[0].y, l[1].y, 0.75)} stroke={DEN} strokeWidth={26} strokeLinecap="round" />
+    <line x1={l[0].x} y1={l[0].y} x2={lerp(l[0].x, l[1].x, 0.75)} y2={lerp(l[0].y, l[1].y, 0.75)} stroke={pant} strokeWidth={18} strokeLinecap="round" />
+    <ellipse cx={l[2].x + 8} cy={l[2].y} rx={16} ry={9} fill={DEN} />
+  </g>;
+  const arm = (a: { x: number; y: number }[], back = false) => <g>
+    {stick(a)}
+    <line x1={a[0].x} y1={a[0].y} x2={lerp(a[0].x, a[1].x, 0.45)} y2={lerp(a[0].y, a[1].y, 0.45)} stroke={DEN} strokeWidth={26} strokeLinecap="round" />
+    <line x1={a[0].x} y1={a[0].y} x2={lerp(a[0].x, a[1].x, 0.45)} y2={lerp(a[0].y, a[1].y, 0.45)} stroke={look.ao} strokeWidth={18} strokeLinecap="round" />
+    <circle cx={a[2].x} cy={a[2].y} r={12} fill={DA} stroke={DEN} strokeWidth={4.5} />
+    {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
+  </g>;
+  // vệt mờ: tay trước và chân trước ở các frame trước
+  const smear = ghosts.map((g, i) => {
+    const G = joints(g); const op = 0.28 * (1 - i / ghosts.length);
+    return <g key={i}>{stick(G.aF, 20, "#ffffff", op)}{stick(G.lF, 20, "#ffffff", op)}</g>;
+  });
+  const rot = p.rot ?? 0;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${face * scale} ${scale})`}>
+      <ellipse cx={0} cy={6} rx={60 * Math.max(0.4, 1 + (p.y ?? 0) / 120)} ry={11} fill="#000" opacity={0.18} transform={`scale(${1 / face} 1)`} />
+      <g transform={`rotate(${rot} ${J.hip.x} ${J.hip.y})`}>
+        {smear}
+        {arm(J.aB, true)}{leg(J.lB, look.quan)}
+        <line x1={J.hip.x} y1={J.hip.y} x2={J.sh.x} y2={J.sh.y} stroke={DEN} strokeWidth={52} strokeLinecap="round" />
+        <line x1={J.hip.x} y1={J.hip.y} x2={J.sh.x} y2={J.sh.y} stroke={look.ao} strokeWidth={42} strokeLinecap="round" />
+        {leg(J.lF, look.quan)}
+        <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.lean * 0.4})`}>
+          <circle r={R} fill={DA} stroke={DEN} strokeWidth={5} />
+          <Hair look={look} R={R} />
+          <Face look={look} mood={p.mood ?? "lanh"} R={R} f={f} />
+        </g>
+        {arm(J.aF)}
+      </g>
+    </g>
+  );
+}
+
+// vị trí nắm tay trước trong toạ độ cảnh (để đặt tia lửa va chạm)
+export function fistWorld(p: Pose, x: number, y: number, face: 1 | -1, scale = 1) {
+  const J = joints(p); const h = J.aF[2]; const r = rad(p.rot ?? 0);
+  const dx = h.x - J.hip.x, dy = h.y - J.hip.y;
+  const rx = J.hip.x + dx * Math.cos(r) - dy * Math.sin(r), ry = J.hip.y + dx * Math.sin(r) + dy * Math.cos(r);
+  return { x: x + face * rx * scale, y: y + ry * scale };
+}
