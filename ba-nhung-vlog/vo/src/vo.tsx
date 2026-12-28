@@ -20,14 +20,14 @@ const DA = "#ffd9b8", DEN = "#1d1a1f";
 const rad = (d: number) => (d * Math.PI) / 180;
 
 export const P: Record<string, Pose> = {
-  thu: { lean: 8, aF: [35, 150], aB: [25, 160], lF: [22, 2], lB: [-24, -8], mood: "lanh" },
+  thu: { lean: 8, aF: [35, 150], aB: [25, 160], lF: [22, 2], lB: [-24, -8], mood: "quyet" },
   thuThap: { lean: 14, aF: [40, 155], aB: [30, 165], lF: [30, -10], lB: [-30, -20], y: 10, mood: "quyet" },
   chay1: { lean: 28, aF: [-50, 20], aB: [60, 140], lF: [45, -10], lB: [-40, -95], y: -6, mood: "quyet" },
   chay2: { lean: 28, aF: [60, 140], aB: [-50, 20], lF: [-40, -95], lB: [45, -10], y: -6, mood: "quyet" },
   dam: { lean: 18, aF: [90, 90], aB: [30, 160], lF: [35, 10], lB: [-35, -10], mood: "gian" },
   thuTay: { lean: 2, aF: [55, 172], aB: [45, 165], lF: [18, 0], lB: [-20, -10], mood: "quyet" },
   nguaNe: { lean: -38, aF: [-60, -20], aB: [-80, -30], lF: [30, 40], lB: [-10, 30], y: 12, mood: "soc" },
-  daXoay: { lean: -24, aF: [40, 120], aB: [-60, -10], lF: [100, 96], lB: [-8, -5], y: -14, mood: "gian" },
+  daXoay: { lean: -24, aF: [40, 120], aB: [-60, -10], lF: [125, 118], lB: [-8, -5], y: -22, mood: "gian" },
   daLayDa: { lean: 10, aF: [30, 150], aB: [40, 160], lF: [-35, -60], lB: [10, 0], y: 4, mood: "gian" },
   cuiNe: { lean: 40, aF: [40, 160], aB: [30, 165], lF: [60, -30], lB: [-50, -70], y: 38, mood: "soc" },
   laydo: { lean: 30, aF: [-35, 40], aB: [40, 160], lF: [55, -20], lB: [-45, -60], y: 30, mood: "gian" },
@@ -122,8 +122,8 @@ function Hair({ look, R }: { look: Look; R: number }) {
 }
 
 // một võ sĩ; ghosts = tư thế các frame trước để vẽ vệt mờ
-export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0 }:
-  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number }) {
+export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0 }:
+  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number }) {
   const J = joints(p);
   const R = 50;
   const stick = (pts: { x: number; y: number }[], w = 9, color = DEN, op = 1) =>
@@ -142,14 +142,26 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
     {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
   </g>;
   // vệt mờ: tay trước và chân trước ở các frame trước
-  const smear = ghosts.map((g, i) => {
-    const G = joints(g); const op = 0.28 * (1 - i / ghosts.length);
-    return <g key={i}>{stick(G.aF, 20, "#ffffff", op)}{stick(G.lF, 20, "#ffffff", op)}</g>;
-  });
+  // vệt mờ: dải thuôn nối vị trí nắm tay / bàn chân qua các frame trước, cộng một bóng tay mờ
+  const trail = (pick: (q: ReturnType<typeof joints>) => { x: number; y: number }, w0: number) => {
+    const pts = [J, ...ghosts.map(joints)].map(pick);
+    if (pts.length < 2) return null;
+    const left: string[] = [], right: string[] = [];
+    pts.forEach((q, i) => {
+      const n = pts[Math.min(i + 1, pts.length - 1)], m = pts[Math.max(i - 1, 0)];
+      const dx = n.x - m.x, dy = n.y - m.y, L = Math.hypot(dx, dy) || 1, w = w0 * (1 - i / pts.length);
+      left.push(`${q.x - dy / L * w},${q.y + dx / L * w}`); right.unshift(`${q.x + dy / L * w},${q.y - dx / L * w}`);
+    });
+    const len = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y);
+    return len > 25 ? <polygon points={[...left, ...right].join(" ")} fill="#ffffff" opacity={0.55} /> : null;
+  };
+  const smear = ghosts.length ? <g>{trail(q => q.aF[2], 16)}{trail(q => q.lF[2], 16)}{stick(joints(ghosts[0]).aF, 14, "#ffffff", 0.3)}</g> : null;
   const rot = p.rot ?? 0;
   return (
     <g transform={`translate(${x} ${y}) scale(${face * scale} ${scale})`}>
       <ellipse cx={0} cy={6} rx={60 * Math.max(0.4, 1 + (p.y ?? 0) / 120)} ry={11} fill="#000" opacity={0.18} transform={`scale(${1 / face} 1)`} />
+      {/* co giãn: kéo dài khi bật lên / rơi nhanh, ép bẹt khi bị đánh trúng; giữ chân trên mặt đất */}
+      <g transform={`scale(${1 / Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))} ${Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))})`}>
       <g transform={`rotate(${rot} ${J.hip.x} ${J.hip.y})`}>
         {smear}
         {arm(J.aB, true)}{leg(J.lB, look.quan)}
@@ -163,6 +175,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         </g>
         {arm(J.aF)}
       </g>
+      </g>
     </g>
   );
 }
@@ -173,4 +186,32 @@ export function fistWorld(p: Pose, x: number, y: number, face: 1 | -1, scale = 1
   const dx = h.x - J.hip.x, dy = h.y - J.hip.y;
   const rx = J.hip.x + dx * Math.cos(r) - dy * Math.sin(r), ry = J.hip.y + dx * Math.sin(r) + dy * Math.cos(r);
   return { x: x + face * rx * scale, y: y + ry * scale };
+}
+
+// ---------- chuyển động mềm: mỗi khớp là một lò xo đuổi theo tư thế đích ----------
+// (tay chân đi trễ sau thân, ra đòn có quán tính rồi rung nhẹ khi dừng; vy dùng cho co giãn khi nhảy/tiếp đất)
+type Vec = number[];
+const pack = (p: Pose): Vec => [p.lean, p.aF[0], p.aF[1], p.aB[0], p.aB[1], p.lF[0], p.lF[1], p.lB[0], p.lB[1], p.y ?? 0, p.rot ?? 0];
+const unpack = (v: Vec, mood?: Mood): Pose => ({ lean: v[0], aF: [v[1], v[2]], aB: [v[3], v[4]], lF: [v[5], v[6]], lB: [v[7], v[8]], y: v[9], rot: v[10], mood });
+//            thân  tayT1 tayT2 tayS1 tayS2 chânT1 chânT2 chânS1 chânS2  hông  xoay
+const W =    [0.55, 0.95, 0.85, 0.7,  0.65, 0.8,   0.75,  0.8,   0.75,   0.6,  0.9];   // tần số riêng (rad/frame)
+const ZETA = [0.85, 0.55, 0.5,  0.6,  0.55, 0.75,  0.7,   0.75,  0.7,    0.7,  0.8];   // hệ số tắt dần (< 1 thì vọt quá rồi rung)
+export type Track = { p: Pose; vy: number; x: number }[];
+export function springTrack(target: (f: number) => { p: Pose; x: number }, total: number, snap: number[] = []): Track {
+  const out: Track = [];
+  let s = pack(target(0).p), v = s.map(() => 0);
+  for (let f = 0; f < total; f++) {
+    const tg = target(f);
+    const T = pack(tg.p);
+    if (snap.includes(f)) { s = T.slice(); v = v.map(() => 0); }       // cắt cảnh / dịch chuyển tức thời
+    for (let k = 0; k < 4; k++) {                                         // 4 bước con mỗi frame cho ổn định
+      const dt = 0.25;
+      for (let i = 0; i < s.length; i++) {
+        const a = W[i] * W[i] * (T[i] - s[i]) - 2 * ZETA[i] * W[i] * v[i];
+        v[i] += a * dt; s[i] += v[i] * dt;
+      }
+    }
+    out.push({ p: unpack(s, tg.p.mood), vy: v[9], x: tg.x });
+  }
+  return out;
 }

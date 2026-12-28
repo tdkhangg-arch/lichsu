@@ -1,7 +1,7 @@
 // Demo 15 giây "Tèo đấu Tũn": thử góc máy, máy quay ảo, vệt mờ, impact frame, rung, sóng xung kích, whip pan, bụi, mảnh văng.
 import React from "react";
 import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
-import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld } from "./vo";
+import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld, springTrack } from "./vo";
 
 export const FPS = 30, TOTAL = 450;
 const G = 860;           // mặt đất trong toạ độ cảnh
@@ -21,7 +21,7 @@ const TEO_K: Key[] = [
   ...run(78, 108, 600, 800),
   { f: 110, p: P.thu, x: 800 }, { f: 114, p: P.thuTay, x: 795, e: outQ }, { f: 124, p: P.thuTay, x: 790 },
   { f: 128, p: P.dam, x: 815, e: outB }, { f: 134, p: P.thu, x: 805 }, { f: 140, p: P.dam, x: 830, e: outB }, { f: 147, p: P.thu, x: 815 },
-  { f: 166, p: P.thu, x: 790 }, { f: 172, p: P.cuiNe, x: 780, e: outQ }, { f: 194, p: P.cuiNe, x: 780 },
+  { f: 162, p: P.thu, x: 790 }, { f: 168, p: { ...P.cuiNe, y: 52, lean: 48 }, x: 690, e: outQ }, { f: 194, p: { ...P.cuiNe, y: 52, lean: 48 }, x: 695 },
   { f: 204, p: P.laydo, x: 720, e: outQ }, { f: 252, p: { ...P.laydo, y: 36, lean: 34 }, x: 710, e: lin },
   { f: HIT, p: P.mocLen, x: 990, e: Easing.out(Easing.exp) }, { f: HIT + 18, p: { ...P.mocLen, y: -10 }, x: 995 },
   { f: 300, p: P.thu, x: 990 }, { f: 330, p: P.thang, x: 990, e: outB }, { f: 372, p: P.thang, x: 990 },
@@ -41,6 +41,26 @@ const TUN_K: Key[] = [
   { f: 372, p: P.dungDay, x: 1730 }, { f: 382, p: { ...P.dung, mood: "cuoi" }, x: 1730 }, { f: 400, p: { ...P.dung, mood: "cuoi" }, x: 1450, e: lin },
   { f: 410, p: { ...P.dam, mood: "cuoi" }, x: 1440, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi" }, x: 1440 },
 ];
+
+// tư thế đích = khung khoá + chu kỳ chạy liên tục + thở/lắc nhẹ khi đứng
+const RUN = [78, 108];
+function target(keys: Key[], f: number, ph: number) {
+  const r = poseAt(keys, f);
+  let p = { ...r.p };
+  if (f >= RUN[0] && f < RUN[1]) {
+    const a = (f - RUN[0]) / 10 * Math.PI * 2 + ph, s = Math.sin(a), c = Math.cos(a);
+    p = { ...P.chay1, aF: [10 - 55 * s, 70 - 50 * s], aB: [10 + 55 * s, 70 + 50 * s], lF: [5 + 42 * s, -40 + 35 * c - 20 * s], lB: [5 - 42 * s, -40 - 35 * c + 20 * s], y: -6 - 6 * Math.abs(c), lean: 26 + 3 * c, mood: "quyet" };
+  } else {
+    p.y = (p.y ?? 0) + 2.2 * Math.sin(f * 0.17 + ph);
+    p.lean += 1.6 * Math.sin(f * 0.11 + ph);
+    p.aF = [p.aF[0] + 2 * Math.sin(f * 0.13 + ph), p.aF[1]];
+  }
+  return { p, x: r.x };
+}
+const HOLD = 4;                                   // hit-stop: khựng 4 frame đúng lúc trúng
+const ft = (f: number) => (f >= HIT && f < HIT + HOLD ? HIT : f);
+const TEO_T = springTrack(f => target(TEO_K, ft(f), 0), TOTAL, [45, 75, 200]);
+const TUN_T = springTrack(f => target(TUN_K, ft(f), 1.7), TOTAL, [45, 75, 200]);
 
 // ---------- máy quay: [frame, tâm x, tâm y, zoom, xoay, cắt cảnh?] ----------
 type Cam = { f: number; cx: number; cy: number; z: number; r: number; cut?: boolean; e?: (t: number) => number };
@@ -71,8 +91,8 @@ const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453;
 
 // nhãn cho người duyệt
 const NHAN: [number, string][] = [[0, "Toàn cảnh + chữ đập vào (rung)"], [45, "Cận mắt (extreme close-up)"], [59, "Whip pan sang Tũn"], [75, "Lao vào nhau: speed lines + bụi"],
-  [110, "Chặn đòn: tia lửa + rung 4 frame"], [126, "Ra đòn liên hoàn: vệt mờ (smear) / né ngửa"], [164, "Đá vòng cầu: dutch angle 12°, góc thấp, vệt mờ"], [200, "Gồng lực: nắm tay phát sáng, hạt hút vào"],
-  [HIT, "IMPACT FRAME đảo trắng–đen + sóng xung kích + rung mạnh"], [HIT + 6, "Whip pan theo cú văng"], [300, "Đâm vào đống thùng: bụi + mảnh văng"], [330, "K.O.!"], [382, "Kết: đập tay làm hoà"]];
+  [110, "Chặn đòn: tia lửa + rung 4 frame"], [126, "Ra đòn liên hoàn: vệt mờ thuôn, tay có quán tính / né ngửa"], [164, "Đá vòng cầu: dutch angle 12°, góc thấp, vệt mờ"], [200, "Gồng lực: nắm tay phát sáng, hạt hút vào"],
+  [HIT, "IMPACT FRAME + HIT-STOP khựng 4 frame + sóng xung kích + rung mạnh"], [HIT + 6, "Whip pan theo cú văng"], [300, "Đâm vào đống thùng: bụi + mảnh văng"], [330, "K.O.!"], [382, "Kết: đập tay làm hoà"]];
 
 function Ground({ cx }: { cx: number }) {
   const par = (k: number) => (cx - 960) * k;   // lớp xa trôi chậm hơn
@@ -170,11 +190,11 @@ function Title({ f }: { f: number }) {
 export const DemoVo: React.FC = () => {
   const f = useCurrentFrame();
   const c = camAt(f);
-  let sx = 0, sy = 0;
+  let sx = 1.6 * Math.sin(f * 0.09) + 1.1 * Math.sin(f * 0.23), sy = 1.2 * Math.sin(f * 0.07 + 1);
   for (const [s, n, amp] of SHAKE) if (f >= s && f < s + n) { const k = 1 - (f - s) / n; sx += (rnd(f) - 0.5) * 2 * amp * k; sy += (rnd(f + 99) - 0.5) * 2 * amp * k; }
   const smearOn = (a: number, b: number) => f >= a && f <= b;
-  const ghosts = (keys: Key[], on: boolean): Pose[] => on ? [1, 2, 3].map(d => poseAt(keys, f - d).p) : [];
-  const teo = poseAt(TEO_K, f), tun = poseAt(TUN_K, f);
+  const ghosts = (T: typeof TEO_T, on: boolean): Pose[] => on ? [1, 2, 3, 4].map(d => T[Math.max(0, f - d)].p) : [];
+  const teo = TEO_T[ft(f)], tun = TUN_T[ft(f)];
   const teoSmear = smearOn(126, 146) || smearOn(HIT - 6, HIT + 2);
   const tunSmear = smearOn(112, 120) || smearOn(166, 188);
   const glow = f >= 206 && f < HIT + 3 ? Math.min(1, (f - 206) / 40) * (0.8 + 0.2 * Math.sin(f * 1.3)) : 0;
@@ -195,8 +215,8 @@ export const DemoVo: React.FC = () => {
             <Dust f={f} x={600} start={80} n={8} /><Dust f={f} x={1320} start={80} n={8} />
             <Dust f={f} x={800} start={108} n={6} /><Dust f={f} x={1120} start={108} n={6} />
             <Dust f={f} x={1730} start={300} n={18} spread={1.6} /><Dust f={f} x={990} start={HIT} n={10} spread={1.4} />
-            <Fighter look={TEO} p={teo.p} x={teo.x} y={G} face={1} scale={SC} f={f} ghosts={ghosts(TEO_K, teoSmear)} glow={glow} />
-            <Fighter look={TUN} p={tun.p} x={tun.x} y={G} face={-1} scale={SC} f={f} ghosts={ghosts(TUN_K, tunSmear)} />
+            <Fighter look={TEO} p={teo.p} x={teo.x} y={G} face={1} scale={SC} f={f} ghosts={ghosts(TEO_T, teoSmear)} glow={glow} vy={teo.vy} />
+            <Fighter look={TUN} p={tun.p} x={tun.x} y={G} face={-1} scale={SC} f={f} ghosts={ghosts(TUN_T, tunSmear)} vy={tun.vy} hitSquash={f >= HIT && f < HIT + HOLD ? 0.16 : f >= 300 && f < 305 ? 0.18 * (305 - f) / 5 : 0} />
             <Charge f={f} x={fist.x} y={fist.y} />
             <Spark f={f} x={fistTun.x - 30} y={fistTun.y} start={118} />
             <Spark f={f} x={fist.x + 60} y={fist.y} start={129} /><Spark f={f} x={fist.x + 60} y={fist.y} start={141} />
