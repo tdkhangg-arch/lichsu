@@ -1,7 +1,7 @@
 // Demo 15 giây "Tèo đấu Tũn": thử góc máy, máy quay ảo, vệt mờ, impact frame, rung, sóng xung kích, whip pan, bụi, mảnh văng.
 import React from "react";
 import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
-import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld, springTrack } from "./vo";
+import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld, springTrack, plantFeet } from "./vo";
 
 export const FPS = 30, TOTAL = 450;
 const G = 860;           // mặt đất trong toạ độ cảnh
@@ -50,6 +50,9 @@ function target(keys: Key[], f: number, ph: number) {
   if (f >= RUN[0] && f < RUN[1]) {
     const a = (f - RUN[0]) / 10 * Math.PI * 2 + ph, s = Math.sin(a), c = Math.cos(a);
     p = { ...P.chay1, aF: [10 - 55 * s, 70 - 50 * s], aB: [10 + 55 * s, 70 + 50 * s], lF: [5 + 42 * s, -40 + 35 * c - 20 * s], lB: [5 - 42 * s, -40 - 35 * c + 20 * s], y: -6 - 6 * Math.abs(c), lean: 26 + 3 * c, mood: "quyet" };
+  } else if (f >= 382 && f < 402) {                 // đi bộ: tay đánh nhẹ, người nhún theo bước (chân do IK bước)
+    const a = (f - 382) / 12 * Math.PI * 2 + ph, s = Math.sin(a);
+    p = { ...p, aF: [12 + 22 * s, 18 + 18 * s], aB: [12 - 22 * s, 18 - 18 * s], y: -3 * Math.abs(Math.cos(a)), lean: 6 + 2 * Math.cos(2 * a) };
   } else {
     p.y = (p.y ?? 0) + 2.2 * Math.sin(f * 0.17 + ph);
     p.lean += 1.6 * Math.sin(f * 0.11 + ph);
@@ -59,8 +62,18 @@ function target(keys: Key[], f: number, ph: number) {
 }
 const HOLD = 4;                                   // hit-stop: khựng 4 frame đúng lúc trúng
 const ft = (f: number) => (f >= HIT && f < HIT + HOLD ? HIT : f);
-const TEO_T = springTrack(f => target(TEO_K, ft(f), 0), TOTAL, [45, 75, 200]);
-const TUN_T = springTrack(f => target(TUN_K, ft(f), 1.7), TOTAL, [45, 75, 200]);
+const TEO_S = springTrack(f => target(TEO_K, ft(f), 0), TOTAL, [45, 75, 200]);
+const TUN_S = springTrack(f => target(TUN_K, ft(f), 1.7), TOTAL, [45, 75, 200]);
+// chân bám đất khi đứng/đánh trên mặt đất; khi chạy, nhảy, bay, đá thì để chân theo động tác
+const onGround = (T: typeof TEO_S, air: [number, number][]) => (f: number, foot: 0 | 1) => {
+  const p = T[f].p;
+  if (f >= RUN[0] - 2 && f < RUN[1] + 2) return false;
+  if (air.some(([a, b]) => f >= a && f < b)) return false;
+  if (foot === 0 && p.lF[0] > 70) return false;        // chân đang đá
+  return (p.y ?? 0) > -14 && Math.abs(p.rot ?? 0) < 3;
+};
+const TEO_T = plantFeet(TEO_S, 1, SC, onGround(TEO_S, [[HIT - 3, HIT + 22]]));
+const TUN_T = plantFeet(TUN_S, -1, SC, onGround(TUN_S, [[166, 190], [HIT, 304]]));
 
 // ---------- máy quay: [frame, tâm x, tâm y, zoom, xoay, cắt cảnh?] ----------
 type Cam = { f: number; cx: number; cy: number; z: number; r: number; cut?: boolean; e?: (t: number) => number };
@@ -90,7 +103,7 @@ const SHAKE: [number, number, number][] = [[10, 5, 10], [118, 4, 8], [141, 3, 5]
 const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // nhãn cho người duyệt
-const NHAN: [number, string][] = [[0, "Toàn cảnh + chữ đập vào (rung)"], [45, "Cận mắt (extreme close-up)"], [59, "Whip pan sang Tũn"], [75, "Lao vào nhau: speed lines + bụi"],
+const NHAN: [number, string][] = [[0, "Tay chân cong mềm, chân bám đất, thở nhẹ"], [45, "Cận mắt (extreme close-up)"], [59, "Whip pan sang Tũn"], [75, "Lao vào nhau: speed lines + bụi"],
   [110, "Chặn đòn: tia lửa + rung 4 frame"], [126, "Ra đòn liên hoàn: vệt mờ thuôn, tay có quán tính / né ngửa"], [164, "Đá vòng cầu: dutch angle 12°, góc thấp, vệt mờ"], [200, "Gồng lực: nắm tay phát sáng, hạt hút vào"],
   [HIT, "IMPACT FRAME + HIT-STOP khựng 4 frame + sóng xung kích + rung mạnh"], [HIT + 6, "Whip pan theo cú văng"], [300, "Đâm vào đống thùng: bụi + mảnh văng"], [330, "K.O.!"], [382, "Kết: đập tay làm hoà"]];
 
@@ -215,8 +228,8 @@ export const DemoVo: React.FC = () => {
             <Dust f={f} x={600} start={80} n={8} /><Dust f={f} x={1320} start={80} n={8} />
             <Dust f={f} x={800} start={108} n={6} /><Dust f={f} x={1120} start={108} n={6} />
             <Dust f={f} x={1730} start={300} n={18} spread={1.6} /><Dust f={f} x={990} start={HIT} n={10} spread={1.4} />
-            <Fighter look={TEO} p={teo.p} x={teo.x} y={G} face={1} scale={SC} f={f} ghosts={ghosts(TEO_T, teoSmear)} glow={glow} vy={teo.vy} />
-            <Fighter look={TUN} p={tun.p} x={tun.x} y={G} face={-1} scale={SC} f={f} ghosts={ghosts(TUN_T, tunSmear)} vy={tun.vy} hitSquash={f >= HIT && f < HIT + HOLD ? 0.16 : f >= 300 && f < 305 ? 0.18 * (305 - f) / 5 : 0} />
+            <Fighter look={TEO} p={teo.p} x={teo.x} y={G} face={1} scale={SC} f={f} ghosts={ghosts(TEO_T, teoSmear)} glow={glow} vy={teo.vy} headLag={teo.vLean} />
+            <Fighter look={TUN} p={tun.p} x={tun.x} y={G} face={-1} scale={SC} f={f} ghosts={ghosts(TUN_T, tunSmear)} vy={tun.vy} headLag={tun.vLean} hitSquash={f >= HIT && f < HIT + HOLD ? 0.16 : f >= 300 && f < 305 ? 0.18 * (305 - f) / 5 : 0} />
             <Charge f={f} x={fist.x} y={fist.y} />
             <Spark f={f} x={fistTun.x - 30} y={fistTun.y} start={118} />
             <Spark f={f} x={fist.x + 60} y={fist.y} start={129} /><Spark f={f} x={fist.x + 60} y={fist.y} start={141} />

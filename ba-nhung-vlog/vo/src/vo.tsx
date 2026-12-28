@@ -122,25 +122,38 @@ function Hair({ look, R }: { look: Look; R: number }) {
 }
 
 // một võ sĩ; ghosts = tư thế các frame trước để vẽ vệt mờ
-export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0 }:
-  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number }) {
+export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0 }:
+  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number }) {
   const J = joints(p);
   const R = 50;
   const stick = (pts: { x: number; y: number }[], w = 9, color = DEN, op = 1) =>
     <polyline points={pts.map(q => `${q.x},${q.y}`).join(" ")} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
-  const leg = (l: { x: number; y: number }[], pant: string) => <g>
-    {stick(l)}
-    <line x1={l[0].x} y1={l[0].y} x2={lerp(l[0].x, l[1].x, 0.75)} y2={lerp(l[0].y, l[1].y, 0.75)} stroke={DEN} strokeWidth={26} strokeLinecap="round" />
-    <line x1={l[0].x} y1={l[0].y} x2={lerp(l[0].x, l[1].x, 0.75)} y2={lerp(l[0].y, l[1].y, 0.75)} stroke={pant} strokeWidth={18} strokeLinecap="round" />
-    <ellipse cx={l[2].x + 8} cy={l[2].y} rx={16} ry={9} fill={DEN} />
-  </g>;
+  // chi vẽ thành MỘT đường cong mềm đi qua khớp (kiểu hoạt hình vẽ tay), không phải hai đoạn thẳng gập góc
+  const curve = (a: { x: number; y: number }[]) => {
+    const [o, m, e] = a; const c = { x: 2 * m.x - (o.x + e.x) / 2, y: 2 * m.y - (o.y + e.y) / 2 };
+    return `M ${o.x} ${o.y} Q ${c.x} ${c.y} ${e.x} ${e.y}`;
+  };
+  const hose = (a: { x: number; y: number }[], w: number, color: string, frac = 1) =>
+    <path d={curve(a)} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" pathLength={1} strokeDasharray={frac < 1 ? `${frac} 2` : undefined} />;
+  const leg = (l: { x: number; y: number }[], pant: string) => {
+    const e = l[2], k = l[1];
+    const ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI;     // bàn chân xoay theo cẳng chân, chạm đất thì nằm phẳng
+    const footRot = e.y > -6 ? 0 : (ang - 90) * 0.5;
+    return <g>
+      {hose(l, 9, DEN)}{hose(l, 26, DEN, 0.42)}{hose(l, 18, pant, 0.42)}
+      <ellipse cx={e.x + 8} cy={e.y} rx={16} ry={9} fill={DEN} transform={`rotate(${footRot} ${e.x} ${e.y})`} />
+    </g>;
+  };
   const arm = (a: { x: number; y: number }[], back = false) => <g>
-    {stick(a)}
-    <line x1={a[0].x} y1={a[0].y} x2={lerp(a[0].x, a[1].x, 0.45)} y2={lerp(a[0].y, a[1].y, 0.45)} stroke={DEN} strokeWidth={26} strokeLinecap="round" />
-    <line x1={a[0].x} y1={a[0].y} x2={lerp(a[0].x, a[1].x, 0.45)} y2={lerp(a[0].y, a[1].y, 0.45)} stroke={look.ao} strokeWidth={18} strokeLinecap="round" />
+    {hose(a, 9, DEN)}{hose(a, 26, DEN, 0.24)}{hose(a, 18, look.ao, 0.24)}
     <circle cx={a[2].x} cy={a[2].y} r={12} fill={DA} stroke={DEN} strokeWidth={4.5} />
     {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
   </g>;
+  // thân uốn chữ C theo độ nghiêng (lưng cong ra sau khi cúi tới)
+  const bend = p.lean * 0.32;
+  const tx = J.sh.x - J.hip.x, ty = J.sh.y - J.hip.y, tl = Math.hypot(tx, ty) || 1;
+  const ctrl = { x: (J.hip.x + J.sh.x) / 2 + (ty / tl) * bend, y: (J.hip.y + J.sh.y) / 2 - (tx / tl) * bend };
+  const torso = `M ${J.hip.x} ${J.hip.y} Q ${ctrl.x} ${ctrl.y} ${J.sh.x} ${J.sh.y}`;
   // vệt mờ: tay trước và chân trước ở các frame trước
   // vệt mờ: dải thuôn nối vị trí nắm tay / bàn chân qua các frame trước, cộng một bóng tay mờ
   const trail = (pick: (q: ReturnType<typeof joints>) => { x: number; y: number }, w0: number) => {
@@ -165,10 +178,10 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
       <g transform={`rotate(${rot} ${J.hip.x} ${J.hip.y})`}>
         {smear}
         {arm(J.aB, true)}{leg(J.lB, look.quan)}
-        <line x1={J.hip.x} y1={J.hip.y} x2={J.sh.x} y2={J.sh.y} stroke={DEN} strokeWidth={52} strokeLinecap="round" />
-        <line x1={J.hip.x} y1={J.hip.y} x2={J.sh.x} y2={J.sh.y} stroke={look.ao} strokeWidth={42} strokeLinecap="round" />
+        <path d={torso} fill="none" stroke={DEN} strokeWidth={52} strokeLinecap="round" />
+        <path d={torso} fill="none" stroke={look.ao} strokeWidth={42} strokeLinecap="round" />
         {leg(J.lF, look.quan)}
-        <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.lean * 0.4})`}>
+        <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.lean * 0.35 - Math.max(-14, Math.min(14, headLag * 4))})`}>
           <circle r={R} fill={DA} stroke={DEN} strokeWidth={5} />
           <Hair look={look} R={R} />
           <Face look={look} mood={p.mood ?? "lanh"} R={R} f={f} />
@@ -196,7 +209,7 @@ const unpack = (v: Vec, mood?: Mood): Pose => ({ lean: v[0], aF: [v[1], v[2]], a
 //            thân  tayT1 tayT2 tayS1 tayS2 chânT1 chânT2 chânS1 chânS2  hông  xoay
 const W =    [0.55, 0.95, 0.85, 0.7,  0.65, 0.8,   0.75,  0.8,   0.75,   0.6,  0.9];   // tần số riêng (rad/frame)
 const ZETA = [0.85, 0.55, 0.5,  0.6,  0.55, 0.75,  0.7,   0.75,  0.7,    0.7,  0.8];   // hệ số tắt dần (< 1 thì vọt quá rồi rung)
-export type Track = { p: Pose; vy: number; x: number }[];
+export type Track = { p: Pose; vy: number; vLean: number; x: number }[];
 export function springTrack(target: (f: number) => { p: Pose; x: number }, total: number, snap: number[] = []): Track {
   const out: Track = [];
   let s = pack(target(0).p), v = s.map(() => 0);
@@ -211,7 +224,42 @@ export function springTrack(target: (f: number) => { p: Pose; x: number }, total
         v[i] += a * dt; s[i] += v[i] * dt;
       }
     }
-    out.push({ p: unpack(s, tg.p.mood), vy: v[9], x: tg.x });
+    out.push({ p: unpack(s, tg.p.mood), vy: v[9], vLean: v[0], x: tg.x });
   }
   return out;
+}
+
+
+// ---------- chân bám đất: bàn chân đứng yên trên mặt đất, đầu gối tự gập (IK 2 khớp), di chuyển thì bước từng chân ----------
+function ik(h: { x: number; y: number }, t: { x: number; y: number }, l1 = 48, l2 = 46): [number, number] {
+  const dx = t.x - h.x, dy = t.y - h.y;
+  const d = Math.max(5, Math.min(l1 + l2 - 0.01, Math.hypot(dx, dy)));
+  const th = Math.atan2(dx, dy) * 180 / Math.PI;
+  const al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) * 180 / Math.PI;
+  const thigh = th + al;                                   // đầu gối hướng về phía trước
+  const kx = h.x + Math.sin(rad(thigh)) * l1, ky = h.y + Math.cos(rad(thigh)) * l1;
+  return [thigh, Math.atan2(t.x - kx, t.y - ky) * 180 / Math.PI];
+}
+export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: number, foot: 0 | 1) => boolean, stepFrames = 6, thresh = 34): Track {
+  const st = [0, 1].map(() => ({ planted: NaN, from: 0, to: 0, start: -99, active: false }));
+  return T.map((fr, f) => {
+    const J = joints(fr.p);
+    const fk = [J.lF[2], J.lB[2]];
+    const hips = [{ x: J.hip.x + 6, y: J.hip.y }, { x: J.hip.x - 6, y: J.hip.y }];
+    const res: [number, number][] = [fr.p.lF, fr.p.lB];
+    for (const k of [0, 1] as const) {
+      const S = st[k], desired = fr.x + face * fk[k].x * scale;
+      if (!grounded(f, k) || !Number.isFinite(S.planted)) { S.planted = desired; S.active = false; continue; }
+      if (S.active && f - S.start >= stepFrames) { S.planted = S.to; S.active = false; }
+      const other = st[1 - k];
+      if (!S.active && !other.active && Math.abs(desired - S.planted) > thresh) {
+        S.active = true; S.start = f; S.from = S.planted; S.to = desired + (desired - S.planted) * 0.35;
+      }
+      let wx = S.planted, lift = 0;
+      if (S.active) { const t = (f - S.start) / stepFrames, e = t * t * (3 - 2 * t); wx = S.from + (S.to - S.from) * e; lift = Math.sin(Math.PI * t) * 24 * scale; }
+      const target = { x: (wx - fr.x) / (face * scale), y: -lift / scale };
+      res[k] = ik(hips[k], target);
+    }
+    return { ...fr, p: { ...fr.p, lF: res[0], lB: res[1] } };
+  });
 }
