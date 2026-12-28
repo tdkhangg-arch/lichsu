@@ -68,12 +68,15 @@ export function joints(p: Pose) {
   const sh = { x: hip.x + Math.sin(rad(p.lean)) * L, y: hip.y - Math.cos(rad(p.lean)) * L };
   const seg = (o: { x: number; y: number }, ang: number, len: number) => ({ x: o.x + Math.sin(rad(ang)) * len, y: o.y + Math.cos(rad(ang)) * len });
   const limb = (o: { x: number; y: number }, u: number, f: number, l1: number, l2: number) => { const m = seg(o, u, l1); return [o, m, seg(m, f, l2)]; };
-  const sF = { x: sh.x + 6, y: sh.y + 6 }, sB = { x: sh.x - 6, y: sh.y + 4 };
+  const reach = Math.max(-1, Math.min(1, Math.sin(rad(p.aF[0])) * 0.6 + Math.sin(rad(p.aF[1])) * 0.4 - Math.sin(rad(p.aB[0])) * 0.3));
+  const tw = reach * 12;                                       // độ vặn mình
+  const sF = { x: sh.x + 6 + tw, y: sh.y + 6 }, sB = { x: sh.x - 6 - tw * 0.6, y: sh.y + 4 };
   return {
     hip, sh,
     head: { x: sh.x + Math.sin(rad(p.lean)) * 58, y: sh.y - Math.cos(rad(p.lean)) * 58 },
     aF: limb(sF, p.aF[0], p.aF[1], 46, 44), aB: limb(sB, p.aB[0], p.aB[1], 46, 44),
-    lF: limb({ x: hip.x + 6, y: hip.y }, p.lF[0], p.lF[1], 48, 46), lB: limb({ x: hip.x - 6, y: hip.y }, p.lB[0], p.lB[1], 48, 46),
+    lF: limb({ x: hip.x + 6 - tw * 0.35, y: hip.y }, p.lF[0], p.lF[1], 48, 46), lB: limb({ x: hip.x - 6 + tw * 0.35, y: hip.y }, p.lB[0], p.lB[1], 48, 46),
+    tw,
   };
 }
 
@@ -112,12 +115,13 @@ function Face({ look, mood, R, f }: { look: Look; mood: Mood; R: number; f: numb
     <ellipse cx={R * 0.68} cy={R * 0.25} rx={11} ry={7} fill="#ff9aa8" opacity={mood === "gian" ? 0.95 : 0.6} /></g>;
 }
 
-function Hair({ look, R }: { look: Look; R: number }) {
+function Hair({ look, R, lag = 0 }: { look: Look; R: number; lag?: number }) {
+  const bob = Math.max(-25, Math.min(25, lag * 7));
   if (look.ten === "teo")
-    return <path d={`M ${-R * 0.3} ${-R * 0.92} L ${-R * 0.22} ${-R * 1.34} L ${-R * 0.05} ${-R * 1.02} L ${R * 0.05} ${-R * 1.45} L ${R * 0.18} ${-R * 1.02} L ${R * 0.36} ${-R * 1.3} L ${R * 0.34} ${-R * 0.9} Z`} fill={DEN} stroke={DEN} strokeWidth={3} strokeLinejoin="round" />;
+    return <path transform={`rotate(${bob} 0 ${-R * 0.95})`} d={`M ${-R * 0.3} ${-R * 0.92} L ${-R * 0.22} ${-R * 1.34} L ${-R * 0.05} ${-R * 1.02} L ${R * 0.05} ${-R * 1.45} L ${R * 0.18} ${-R * 1.02} L ${R * 0.36} ${-R * 1.3} L ${R * 0.34} ${-R * 0.9} Z`} fill={DEN} stroke={DEN} strokeWidth={3} strokeLinejoin="round" />;
   return <g>
     <path d={`M ${-R * 0.98} ${-R * 0.3} Q ${-R} ${-R * 1.12} 0 ${-R * 1.12} Q ${R} ${-R * 1.12} ${R * 0.98} ${-R * 0.3} Z`} fill="#e8343b" stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
-    <path d={`M ${-R * 0.92} ${-R * 0.42} Q ${-R * 1.55} ${-R * 0.5} ${-R * 1.6} ${-R * 0.26} Q ${-R * 1.3} ${-R * 0.16} ${-R * 0.95} ${-R * 0.26} Z`} fill="#c21f27" stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
+    <path transform={`rotate(${bob} ${-R * 0.95} ${-R * 0.34})`} d={`M ${-R * 0.92} ${-R * 0.42} Q ${-R * 1.55} ${-R * 0.5} ${-R * 1.6} ${-R * 0.26} Q ${-R * 1.3} ${-R * 0.16} ${-R * 0.95} ${-R * 0.26} Z`} fill="#c21f27" stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
   </g>;
 }
 
@@ -146,7 +150,11 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   };
   const arm = (a: { x: number; y: number }[], back = false) => <g>
     {hose(a, 9, DEN)}{hose(a, 26, DEN, 0.24)}{hose(a, 18, look.ao, 0.24)}
-    <circle cx={a[2].x} cy={a[2].y} r={12} fill={DA} stroke={DEN} strokeWidth={4.5} />
+    {(() => { const ang = Math.atan2(a[2].y - a[1].y, a[2].x - a[1].x) * 180 / Math.PI;
+      return <g transform={`translate(${a[2].x} ${a[2].y}) rotate(${ang})`}>
+        <rect x={-11} y={-11.5} width={24} height={23} rx={10} fill={DA} stroke={DEN} strokeWidth={4.5} />
+        <path d="M 8 -6 L 12 -6 M 8 0 L 12.5 0 M 8 6 L 12 6" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" />
+      </g>; })()}
     {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
   </g>;
   // thân uốn chữ C theo độ nghiêng (lưng cong ra sau khi cúi tới)
@@ -183,7 +191,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         {leg(J.lF, look.quan)}
         <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.lean * 0.35 - Math.max(-14, Math.min(14, headLag * 4))})`}>
           <circle r={R} fill={DA} stroke={DEN} strokeWidth={5} />
-          <Hair look={look} R={R} />
+          <Hair look={look} R={R} lag={headLag} />
           <Face look={look} mood={p.mood ?? "lanh"} R={R} f={f} />
         </g>
         {arm(J.aF)}
@@ -240,7 +248,7 @@ function ik(h: { x: number; y: number }, t: { x: number; y: number }, l1 = 48, l
   const kx = h.x + Math.sin(rad(thigh)) * l1, ky = h.y + Math.cos(rad(thigh)) * l1;
   return [thigh, Math.atan2(t.x - kx, t.y - ky) * 180 / Math.PI];
 }
-export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: number, foot: 0 | 1) => boolean, stepFrames = 6, thresh = 34): Track {
+export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: number, foot: 0 | 1) => boolean, stepFrames = 5, thresh = 30): Track {
   const st = [0, 1].map(() => ({ planted: NaN, from: 0, to: 0, start: -99, active: false }));
   return T.map((fr, f) => {
     const J = joints(fr.p);
@@ -253,7 +261,10 @@ export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: n
       if (S.active && f - S.start >= stepFrames) { S.planted = S.to; S.active = false; }
       const other = st[1 - k];
       if (!S.active && !other.active && Math.abs(desired - S.planted) > thresh) {
-        S.active = true; S.start = f; S.from = S.planted; S.to = desired + (desired - S.planted) * 0.35;
+        S.active = true; S.start = f; S.from = S.planted; 
+        // đoán chỗ thân sẽ tới để đặt chân đón trước, nhờ vậy đi nhanh chân vẫn không bị kéo lê
+        const ahead = T[Math.min(T.length - 1, f + stepFrames)].x - fr.x;
+        S.to = desired + ahead * 1.5;
       }
       let wx = S.planted, lift = 0;
       if (S.active) { const t = (f - S.start) / stepFrames, e = t * t * (3 - 2 * t); wx = S.from + (S.to - S.from) * e; lift = Math.sin(Math.PI * t) * 24 * scale; }
@@ -262,4 +273,17 @@ export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: n
     }
     return { ...fr, p: { ...fr.p, lF: res[0], lB: res[1] } };
   });
+}
+
+
+// tư thế ở thời điểm lẻ: nội suy giữa hai frame của track
+export function sample(T: Track, t: number) {
+  const n = T.length - 1, i = Math.max(0, Math.min(n, Math.floor(t))), j = Math.min(n, i + 1), u = Math.max(0, Math.min(1, t - i));
+  const a = T[i], b = T[j];
+  if (u === 0 || i === j) return a;
+  const m = (x: number, y: number) => x + (y - x) * u;
+  const m2 = (x: [number, number], y: [number, number]): [number, number] => [m(x[0], y[0]), m(x[1], y[1])];
+  return { x: m(a.x, b.x), vy: m(a.vy, b.vy), vLean: m(a.vLean, b.vLean),
+    p: { lean: m(a.p.lean, b.p.lean), aF: m2(a.p.aF, b.p.aF), aB: m2(a.p.aB, b.p.aB), lF: m2(a.p.lF, b.p.lF), lB: m2(a.p.lB, b.p.lB),
+         y: m(a.p.y ?? 0, b.p.y ?? 0), rot: m(a.p.rot ?? 0, b.p.rot ?? 0), mood: u < 0.5 ? a.p.mood : b.p.mood } };
 }
