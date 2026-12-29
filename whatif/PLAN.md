@@ -65,3 +65,8 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - Nhà cửa/môi trường bị phá theo đúng kiểu từng chiêu (lửa cháy sập mái, băng phủ rồi vỡ, trọng lực lún nền nứt tường, chỉ cắt cột, tia nắng xuyên nhà); hư hại giữ nguyên đến hết trận.
 - Làm đoạn mẫu cho duyệt trước, rồi mới dựng cả phim.
 - Đoạn mẫu "năm chiêu, một con phố" (26 giây): mã ở `ba-nhung-vlog/vo/src/Hop.tsx` (diễn, chiêu, máy quay, co giãn thời gian `WARP`), `src/hop3d.ts` (phố phá được, mỗi viên gạch là hàm của thời gian), `sfx_hop.py` (tiếng động + nhạc). Xuất: `COMP=Shadow-Hop OUT=out/hop.mp4 node render.mjs video`, rồi `python3 sfx_hop.py` và ghép tiếng.
+
+## Trận 1 "ZERO vs ROOK" (Shadow-Lua, 67,6 giây): mẫu phong cách mới, chờ duyệt
+- Mã: `ba-nhung-vlog/vo/src/Lua.tsx` (kịch bản, máy quay, chó lửa, phượng hoàng, cửa bóng), `lualinh.ts` (lưỡi lửa), `quang.ts` (nhoè máy quay + bokeh theo chiều sâu, tia sáng), `ongkinh.ts` (vật tiền cảnh, chữ phấn). Tiếng: `sfx_lua.py`. Xuất: `lua.sh` (khoảng 55 phút).
+- Yêu cầu của chủ kênh: trận đấu phải cho thấy sức mạnh áp đảo, không đổi đòn ngang nhau; chuyển động mềm, không giống con rối; sau trận Rook thì Zero cởi trần (`zeroBare`).
+- Đề xuất kịch bản chờ duyệt: `01-shadow/khoa-hoc-va-nhip-cau.md`.
