@@ -1,6 +1,6 @@
 # What If Your Shadow Trained While Everyone Bullied You?
 
-Độ dài ước tính 19:31 · 2579 từ · 169 câu. Nguồn: `script.py`, xuất bằng `build.py`.
+Độ dài ước tính 19:58 · 2637 từ · 172 câu. Nguồn: `script.py`, xuất bằng `build.py`.
 
 ## 0. Cold open: The wrong way (0:00–0:37)
 *Mở màn: cái bóng chỉ sai hướng*
@@ -182,7 +182,7 @@
   _Bạn ngước nhìn những vì sao một lúc. Rồi bạn cúi xuống buộc dây giày._  
   Hình: Cận tay siết dây giày cam. Tiếng trống đầu tiên.
 
-## 6. Seven years in the dark (5:48–7:11)
+## 6. Seven years in the dark (5:48–7:21)
 *Bảy năm trong bóng tối*
 
 - **NARRATOR** (5:48): Lesson one. Stand up. That takes a week.  
@@ -197,382 +197,391 @@
 - **NARRATOR** (6:11): Lesson four. A shadow keeps up with light. And light is very, very fast.  
   _Bài bốn. Cái bóng luôn theo kịp ánh sáng. Mà ánh sáng thì nhanh kinh khủng._  
   Hình: Tun biến mất, để lại chuỗi dư ảnh xanh lá chạy vòng quanh vách vực.
-- **NARRATOR** (6:17): There are things living in the Hollow. Old things, with too many teeth. The first year, you run from them. The second year, they run from you.  
+- **NARRATOR** (6:17): Lesson five. Shadows don't bruise. You do. So you hit the rock, every day, until one day it's the rock that breaks.  
+  _Bài năm. Cái bóng không biết bầm tím. Bạn thì có. Nên ngày nào bạn cũng đấm vào đá, cho đến một ngày, thứ vỡ là hòn đá._  
+  Hình: Dựng nhanh bốn mốc cơ thể: 16 tuổi gầy nhẳng, năm 2, năm 5, năm 7 lực lưỡng, tay quấn băng. Cú đấm cuối: tảng đá nổ tung, nắm tay không một vết xước. [xem zero-sheet.jpg]
+- **NARRATOR** (6:27): There are things living in the Hollow. Old things, with too many teeth. The first year, you run from them. The second year, they run from you.  
   _Dưới Vực Rỗng có nhiều thứ sinh sống. Những thứ cổ xưa, quá nhiều răng. Năm đầu, bạn chạy trốn chúng. Năm thứ hai, chúng chạy trốn bạn._  
   Hình: Quái vật rượt Tun từ trái sang phải. Cắt: Tun thong thả đi từ phải sang trái, cả bầy quái chạy trước mặt.
-- **NARRATOR** (6:27): You fail eleven thousand times. Your shadow counts out loud. It's annoying.  
+- **NARRATOR** (6:37): You fail eleven thousand times. Your shadow counts out loud. It's annoying.  
   _Bạn thất bại mười một nghìn lần. Cái bóng đếm to thành tiếng. Rất là bực._  
   Hình: Bóng ngồi trên đá, giơ bảng số lật liên tục.
-- **NARRATOR** (6:32): Year five. You hit it for the first time. It goes through a mountain, and lies there looking delighted.  
+- **NARRATOR** (6:42): Year five. You hit it for the first time. It goes through a mountain, and lies there looking delighted.  
   _Năm thứ năm. Lần đầu bạn đánh trúng nó. Nó bay xuyên qua cả quả núi, nằm đó với vẻ mặt sung sướng._  
   Hình: Cú đấm, đứng hình đảo trắng đen, xuyên ba lớp núi. Bóng giơ ngón cái từ trong hố.
-- **NARRATOR** (6:41): Year seven. You punch the dark, and the dark cracks open. Far above you, for the first time, there's a thin line of sky.  
+- **NARRATOR** (6:51): Year seven. You punch the dark, and the dark cracks open. Far above you, for the first time, there's a thin line of sky.  
   _Năm thứ bảy. Bạn đấm vào bóng tối, và bóng tối nứt toác. Tít trên cao, lần đầu tiên, hiện ra một vệt trời mảnh._  
   Hình: Tun đã 23 tuổi, cao lớn. Cú đấm hướng lên, vết nứt sáng chạy suốt vách vực.
-- **TUN** (6:51): What rank was that?  
+- **TUN** (7:01): What rank was that?  
   _Đòn đó hạng mấy?_  
   Hình: Bụi rơi. Tun thở, chỉnh kính.
-- **SHADOW** (6:53): They don't have a letter for it.  
+- **SHADOW** (7:03): They don't have a letter for it.  
   _Họ chưa có chữ cái nào cho hạng đó._  
   Hình: Bóng khoanh tay nhìn lên trời.
-- **NARRATOR** (6:56): You're still zero magic, by the way. You checked.  
+- **NARRATOR** (7:06): You're still zero magic, by the way. You checked.  
   _Nhân tiện, phép thuật của bạn vẫn là số 0. Bạn đã kiểm tra._  
   Hình: Tun cầm mảnh pha lê vỡ, vẫn hiện số 0. Nhún vai.
-- **SHADOW** (7:01): Before we go up, there's something I should tell you.  
+- **SHADOW** (7:11): Before we go up, there's something I should tell you.  
   _Trước khi lên, có chuyện này tớ nên nói với cậu._  
   Hình: Bóng nhìn bàn tay mình, đầu ngón hơi trong suốt.
-- **NARRATOR** (7:05): But it doesn't tell you. It just puts that hand behind its back.  
+- **NARRATOR** (7:15): But it doesn't tell you. It just puts that hand behind its back.  
   _Nhưng nó không nói. Nó chỉ giấu bàn tay ấy ra sau lưng._  
   Hình: Tun đã leo lên trước, không thấy. [BÍ ẨN 3]
 
-## 7. Your statue (7:11–7:59)
+## 7. Your statue (7:21–8:09)
 *Bức tượng của bạn*
 
-- **NARRATOR** (7:11): Up there, seven years have been very good to five people.  
+- **NARRATOR** (7:21): Up there, seven years have been very good to five people.  
   _Trên kia, bảy năm qua rất tốt đẹp với năm con người._  
   Hình: Áp phích, cờ, đồng tiền in mặt năm người. Nhạc diễu hành lố lăng.
-- **NARRATOR** (7:15): Rook commands the army's fire. Bram holds up the royal bridges, and charges for it. Isolde owns the northern sea. Wren sits behind the king, and the king agrees with her a lot.  
+- **NARRATOR** (7:25): Rook commands the army's fire. Bram holds up the royal bridges, and charges for it. Isolde owns the northern sea. Wren sits behind the king, and the king agrees with her a lot.  
   _Rook chỉ huy đội quân lửa. Bram giữ cho cầu hoàng gia khỏi sập, có thu phí. Isolde làm chủ biển bắc. Wren ngồi sau lưng nhà vua, và nhà vua rất hay đồng ý với cô ta._  
   Hình: Bốn cảnh nhanh. Vua gật đầu lia lịa, thấy sợi tơ đỏ mảnh sau gáy. [GÀI]
-- **NARRATOR** (7:27): And Cassian Vale is one breath away from double S. There hasn't been one in two hundred years. They've already printed the coins.  
+- **NARRATOR** (7:37): And Cassian Vale is one breath away from double S. There hasn't been one in two hundred years. They've already printed the coins.  
   _Còn Cassian Vale chỉ cách hạng SS một hơi thở. Hai trăm năm nay chưa có ai. Người ta in sẵn cả tiền xu rồi._  
   Hình: Cassian vẫy tay trên ban công, nắng xoay thành vương miện sau đầu.
-- **NARRATOR** (7:36): He gives the same speech every year. It's about a boy with no magic, who fell. He says he held that boy's hand until the very end.  
+- **NARRATOR** (7:46): He gives the same speech every year. It's about a boy with no magic, who fell. He says he held that boy's hand until the very end.  
   _Năm nào hắn cũng đọc một bài diễn văn. Về một cậu bé không có phép, bị rơi xuống vực. Hắn nói đã nắm tay cậu bé đến giây phút cuối._  
   Hình: Cassian lau một giọt nước mắt sáng lấp lánh. Đám đông sụt sùi.
-- **NARRATOR** (7:46): There's even a statue of you. They got the glasses wrong. They didn't even use your name. It just says Zero.  
+- **NARRATOR** (7:56): There's even a statue of you. They got the glasses wrong. They didn't even use your name. It just says Zero.  
   _Thậm chí còn có tượng của bạn. Họ tạc sai cặp kính. Tên bạn họ cũng chẳng buồn ghi. Chỉ có một chữ: Zero._  
   Hình: Tượng đeo kính vuông. Một người trùm áo mưa đứng nhìn.
-- **NARRATOR** (7:54): You read the plaque twice. Then you buy a ticket.  
+- **NARRATOR** (8:04): You read the plaque twice. Then you buy a ticket.  
   _Bạn đọc tấm bia hai lần. Rồi bạn mua một tấm vé._  
   Hình: Mũ trùm quay đi, tròng kính lóe xanh lá trong mưa.
 
-## 8. The hand in the crowd (7:59–8:43)
+## 8. The hand in the crowd (8:09–8:53)
 *Cánh tay giữa đám đông*
 
-- **HERALD** (7:59): By the old law, before the crown is given, any soul may challenge for it. Is there anyone?  
+- **HERALD** (8:09): By the old law, before the crown is given, any soul may challenge for it. Is there anyone?  
   _Theo luật cổ, trước khi trao vương miện, bất cứ ai cũng có quyền thách đấu. Có ai không?_  
   Hình: Đấu trường Meridian bên rìa vách đá cũ, cờ bay, một trăm nghìn người.
-- **NARRATOR** (8:06): In two hundred years, there never has been. That line is mostly there for the silence. You raise your hand.  
+- **NARRATOR** (8:16): In two hundred years, there never has been. That line is mostly there for the silence. You raise your hand.  
   _Suốt hai trăm năm chưa từng có ai. Câu đó chủ yếu để lấy khoảng lặng. Bạn giơ tay lên._  
   Hình: Biển người im phăng phắc. Một cánh tay áo xanh cổ vịt giơ lên.
-- **HERALD** (8:14): And... your name?  
+- **HERALD** (8:24): And... your name?  
   _Vậy... tên ngươi là gì?_  
   Hình: Người xướng lễ lật cuống cuồng cuốn luật bụi bặm.
-- **TUN** (8:16): Zero.  
+- **TUN** (8:26): Zero.  
   _Zero._  
   Hình: Bình thản. Cả đấu trường bật cười. Cùng lúc pha lê hiện số 0.
-- **NARRATOR** (8:19): And now we're back where we started. The crystal. The zero. The laughing. The shadow, pointing the wrong way.  
+- **NARRATOR** (8:29): And now we're back where we started. The crystal. The zero. The laughing. The shadow, pointing the wrong way.  
   _Và ta trở lại chỗ ban đầu. Khối pha lê. Số 0. Tiếng cười. Cái bóng chỉ sai hướng._  
   Hình: Chuỗi hình mở màn lặp lại ở góc máy mới, nhanh dần theo nhịp tim.
-- **NARRATOR** (8:26): Cassian looks at your glasses. And then his smile does something you've waited seven years to see. It forgets what to do.  
+- **NARRATOR** (8:36): Cassian looks at your glasses. And then his smile does something you've waited seven years to see. It forgets what to do.  
   _Cassian nhìn cặp kính của bạn. Rồi nụ cười của hắn làm một điều bạn chờ suốt bảy năm. Nó quên mất phải làm gì._  
   Hình: Cận nụ cười rung rồi rơi. Hào quang chớp một nhịp.
-- **CASSIAN** (8:35): Tun. You fell.  
+- **CASSIAN** (8:45): Tun. You fell.  
   _Tun. Mày rơi rồi cơ mà._  
   Hình: Giọng nhỏ, chỉ hai người nghe.
-- **TUN** (8:37): I did. It's a long way back up.  
+- **TUN** (8:47): I did. It's a long way back up.  
   _Đúng. Đường leo lên xa thật._  
   Hình: Tun đẩy gọng kính.
-- **CASSIAN** (8:41): Rook. Deal with this.  
+- **CASSIAN** (8:51): Rook. Deal with this.  
   _Rook. Xử lý đi._  
   Hình: Cassian quay lưng, nắm chặt tay.
 
-## 9. One: Fire (8:43–9:49)
+## 9. One: Fire (8:53–9:59)
 *Một: Lửa*
 
-- **NARRATOR** (8:43): Fifty hounds. White fire. The front row can feel their eyebrows going.  
+- **NARRATOR** (8:53): Fifty hounds. White fire. The front row can feel their eyebrows going.  
   _Năm mươi con chó săn. Lửa trắng. Khán giả hàng đầu thấy lông mày mình sắp cháy._  
   Hình: Bầy chó lửa tràn sân, sàn đá đỏ rực. Một khán giả sờ lông mày.
-- **NARRATOR** (8:48): You don't move. You just look at the floor. Because every flame is a light. And every light gives you one more shadow.  
+- **NARRATOR** (8:58): You don't move. You just look at the floor. Because every flame is a light. And every light gives you one more shadow.  
   _Bạn không nhúc nhích. Bạn chỉ nhìn xuống sàn. Vì ngọn lửa nào cũng là ánh sáng. Và mỗi ánh sáng cho bạn thêm một cái bóng._  
   Hình: Nhìn từ trên cao: năm mươi cái bóng tỏa ra quanh chân Tun như cánh hoa.
-- **NARRATOR** (8:58): Fifty hounds. Fifty of you.  
+- **NARRATOR** (9:08): Fifty hounds. Fifty of you.  
   _Năm mươi con chó. Năm mươi bạn._  
   Hình: Năm mươi Bóng đứng dậy cùng lúc, năm mươi cặp kính xanh lá bật sáng.
-- **NARRATOR** (9:04): They pick the hounds up by the scruff, like puppies.  
+- **NARRATOR** (9:13): They pick the hounds up by the scruff, like puppies.  
   _Họ xách gáy bầy chó lên như xách chó con._  
   Hình: Đánh hỗn chiến 4 giây, rồi cả bầy bị xách gáy, chân đạp loạn. Một Bóng gãi bụng chó.
-- **NARRATOR** (9:09): So Rook throws the big one. The one that ended a war.  
+- **NARRATOR** (9:19): So Rook throws the big one. The one that ended a war.  
   _Thế là Rook tung chiêu lớn. Chiêu từng kết thúc cả một cuộc chiến._  
   Hình: Vòng phép cam xoay nhiều lớp trên trời, phượng hoàng lửa cao bằng đấu trường sà xuống.
-- **NARRATOR** (9:16): Your shadow opens like a door. The fire goes in. All of it. And the door closes.  
+- **NARRATOR** (9:26): Your shadow opens like a door. The fire goes in. All of it. And the door closes.  
   _Cái bóng của bạn mở ra như một cánh cửa. Lửa chui vào. Tất cả. Rồi cửa đóng lại._  
   Hình: Phượng hoàng bị hút xoáy vào bóng. Tiếng "cạch" nhẹ. Im lặng.
-- **NARRATOR** (9:24): It's suddenly very quiet, and a little cold. Rook snaps his fingers. Nothing. He snaps them again. One tiny flame. You lean in, and blow it out, like a birthday candle.  
+- **NARRATOR** (9:34): It's suddenly very quiet, and a little cold. Rook snaps his fingers. Nothing. He snaps them again. One tiny flame. You lean in, and blow it out, like a birthday candle.  
   _Bỗng yên tĩnh lạ, và hơi lạnh. Rook búng tay. Không có gì. Búng lại. Một đốm lửa tí xíu. Bạn cúi xuống thổi phù, như thổi nến sinh nhật._  
   Hình: Cận đốm lửa trên ngón cái, Tun thổi. Khói bay vào mặt Rook.
-- **TUN** (9:36): That was my mother's picture.  
+- **TUN** (9:46): That was my mother's picture.  
   _Đó là ảnh của mẹ tao._  
   Hình: Chớp lại tấm ảnh cháy. [TRẢ 1]
-- **NARRATOR** (9:39): One finger, on the forehead. He goes through three pillars, and stops inside his own banner. One. Nobody is laughing now.  
+- **NARRATOR** (9:49): One finger, on the forehead. He goes through three pillars, and stops inside his own banner. One. Nobody is laughing now.  
   _Một ngón tay, búng vào trán. Hắn xuyên qua ba cây cột, dừng lại trong chính lá cờ của mình. Một. Giờ không ai cười nữa._  
   Hình: Búng trán, đứng hình trắng đen, vòng sóng, ba cột vỡ, lá cờ ROOK cuốn lấy hắn. Chữ ONE đập vào.
 
-## 10. Two: Weight (9:49–10:40)
+## 10. Two: Weight (9:59–10:50)
 *Hai: Trọng lực*
 
-- **NARRATOR** (9:49): Bram doesn't waste words. Bram brings down the sky.  
+- **NARRATOR** (9:59): Bram doesn't waste words. Bram brings down the sky.  
   _Bram không phí lời. Bram kéo cả bầu trời xuống._  
   Hình: Mây bị kéo lõm hình phễu. Tháp canh cong gập.
-- **BRAM** (9:55): Kneel.  
+- **BRAM** (10:05): Kneel.  
   _Quỳ xuống._  
   Hình: Vòng tím nổ ra. Tất cả sụp xuống.
-- **NARRATOR** (9:57): Everybody kneels. The guards, the judges, a hundred thousand people. They can't help it. Everybody, except you.  
+- **NARRATOR** (10:07): Everybody kneels. The guards, the judges, a hundred thousand people. They can't help it. Everybody, except you.  
   _Ai cũng quỳ. Lính gác, giám khảo, một trăm nghìn người. Họ không cưỡng được. Tất cả, trừ bạn._  
   Hình: Toàn cảnh cả đấu trường quỳ rạp, một chấm xanh cổ vịt đứng thẳng ở giữa.
-- **TUN** (10:05): Bram. What does a shadow weigh?  
+- **TUN** (10:15): Bram. What does a shadow weigh?  
   _Bram. Cái bóng nặng bao nhiêu?_  
   Hình: Tun bước tới, sàn nứt quanh chân mà bước chân không một tiếng động.
-- **NARRATOR** (10:08): He swings a hammer the size of a house. You catch it with two fingers, and hand it back.  
+- **NARRATOR** (10:18): He swings a hammer the size of a house. You catch it with two fingers, and hand it back.  
   _Hắn vung cây búa to bằng ngôi nhà. Bạn đỡ bằng hai ngón tay, rồi trả lại cho hắn._  
   Hình: Búa thiên thạch giáng xuống, bụi tung. Bụi tan: hai ngón tay. Tun đưa lại cán búa, Bram bị kéo ngã theo.
-- **NARRATOR** (10:18): Then your shadow lies down on top of his. And it gets heavy. Seven years heavy.  
+- **NARRATOR** (10:28): Then your shadow lies down on top of his. And it gets heavy. Seven years heavy.  
   _Rồi cái bóng của bạn nằm đè lên bóng của hắn. Và nó nặng dần. Nặng bằng bảy năm._  
   Hình: Bóng Tun phủ lên bóng Bram, sàn lõm từng nấc, tiếng trống trầm.
-- **NARRATOR** (10:25): His knees bend. His back bends. And very gently, his forehead touches the floor.  
+- **NARRATOR** (10:35): His knees bend. His back bends. And very gently, his forehead touches the floor.  
   _Đầu gối hắn khuỵu. Lưng hắn cong. Và rất nhẹ nhàng, trán hắn chạm sàn._  
   Hình: Dựng y hệt góc máy lúc Tun bị ép ngày xưa. [TRẢ 2]
-- **TUN** (10:32): Manners.  
+- **TUN** (10:42): Manners.  
   _Lịch sự nào._  
   Hình: Tun đi ngang qua, không ngoái lại.
-- **NARRATOR** (10:34): Two. And high up in the royal box, ten fingers start to move.  
+- **NARRATOR** (10:44): Two. And high up in the royal box, ten fingers start to move.  
   _Hai. Và trên khán đài hoàng gia cao tít, mười ngón tay bắt đầu cử động._  
   Hình: Chữ TWO đập vào kèm rung màn hình. Cắt nhanh: tay Wren, khuất mặt.
 
-## 11. Three: Mirrors (10:40–11:32)
+## 11. Three: Mirrors (10:50–11:50)
 *Ba: Gương băng*
 
-- **NARRATOR** (10:40): Isolde freezes the sound first.  
+- **NARRATOR** (10:50): Isolde freezes the sound first.  
   _Isolde đóng băng âm thanh trước._  
   Hình: Âm thanh tắt đột ngột, chỉ còn tiếng nứt li ti. Hơi thở thành tinh thể.
-- **NARRATOR** (10:43): Then the whole arena turns to mirrors, and a thousand Isoldes raise a thousand spears. She has never lost a fight, because nobody has ever known which one to hit.  
+- **NARRATOR** (10:53): Then the whole arena turns to mirrors, and a thousand Isoldes raise a thousand spears. She has never lost a fight, because nobody has ever known which one to hit.  
   _Rồi cả đấu trường biến thành gương, một nghìn Isolde giơ một nghìn ngọn giáo. Cô ta chưa từng thua, vì chưa ai biết phải đánh vào người nào._  
   Hình: Mê cung gương xoay, giáo băng xếp như vảy cá. Mưa giáo lao xuống, Tun lướt né giữa khe hở, quay chậm.
-- **NARRATOR** (10:57): You take off your glasses. You clean them. You put them back on.  
+- **NARRATOR** (11:07): One spear gets through. It hits you square in the chest. It's the spear that breaks.  
+  _Một ngọn giáo lọt qua. Nó đâm thẳng vào ngực bạn. Thứ gãy là ngọn giáo._  
+  Hình: Quay chậm: mũi giáo chạm ngực, nứt chạy ngược lên cán rồi vỡ vụn. Tiếng kim loại "keng". Tun phủi áo.
+- **NARRATOR** (11:15): You take off your glasses. You clean them. You put them back on.  
   _Bạn tháo kính. Lau kính. Đeo lại._  
   Hình: Giáo dừng cách mặt một gang vì Bóng đã bắt hết. Cận tay lau kính.
-- **NARRATOR** (11:03): A reflection has her hair, her eyes, her smile. There's only one thing it doesn't have.  
+- **NARRATOR** (11:21): A reflection has her hair, her eyes, her smile. There's only one thing it doesn't have.  
   _Hình trong gương có mái tóc cô ta, đôi mắt cô ta, nụ cười cô ta. Chỉ thiếu đúng một thứ._  
   Hình: Máy quay trôi dọc chân các Isolde: sàn trắng, sàn trắng, sàn trắng...
-- **NARRATOR** (11:10): A shadow. And you're already standing in hers.  
+- **NARRATOR** (11:28): A shadow. And you're already standing in hers.  
   _Cái bóng. Và bạn đang đứng sẵn trong bóng của cô ta._  
   Hình: ...một cái bóng. Tun mọc lên từ đó, ngay sau lưng Isolde thật. Cô ta mở to mắt.
-- **NARRATOR** (11:15): You don't hit her. You tap the ice, once. Every mirror in the arena turns around to face her. A thousand Isoldes, and not one of them is smiling.  
+- **NARRATOR** (11:33): You don't hit her. You tap the ice, once. Every mirror in the arena turns around to face her. A thousand Isoldes, and not one of them is smiling.  
   _Bạn không đánh cô ta. Bạn gõ nhẹ lên băng, một cái. Mọi tấm gương quay lại phía cô ta. Một nghìn Isolde, và không ai còn cười._  
   Hình: Một nghìn tấm gương xoay cùng lúc, tiếng "xoẹt" đồng loạt. Băng lên tới cằm cô ta thì dừng.
-- **TUN** (11:27): Take a good look.  
+- **TUN** (11:45): Take a good look.  
   _Ngắm cho kỹ vào._  
   Hình: [TRẢ 3] Gương vỡ từ xa tới gần sau lưng Tun, không ngoái lại.
-- **NARRATOR** (11:30): Three.  
+- **NARRATOR** (11:48): Three.  
   _Ba._  
   Hình: Chữ THREE bằng băng vỡ.
 
-## 12. Four: Threads (11:32–12:40)
+## 12. Four: Threads (11:50–12:58)
 *Bốn: Tơ*
 
-- **NARRATOR** (11:32): Your arm stops in mid-air. Then your legs. Ten red threads, all the way up to the royal box. She's had you since you walked in.  
+- **NARRATOR** (11:50): Your arm stops in mid-air. Then your legs. Ten red threads, all the way up to the royal box. She's had you since you walked in.  
   _Tay bạn khựng giữa không trung. Rồi đến chân. Mười sợi tơ đỏ, nối lên tận khán đài hoàng gia. Cô ta nắm được bạn từ lúc bạn bước vào._  
   Hình: Tơ đỏ hiện dần dưới nắng, máy quay chạy dọc sợi tơ lên tay Wren.
-- **WREN** (11:42): There you are. Now dance.  
+- **WREN** (12:00): There you are. Now dance.  
   _Đây rồi. Nhảy đi nào._  
   Hình: Wren nhấc một ngón tay.
-- **NARRATOR** (11:45): And you do. Somewhere in the crowd, somebody starts to clap in time. You know that clap.  
+- **NARRATOR** (12:03): And you do. Somewhere in the crowd, somebody starts to clap in time. You know that clap.  
   _Và bạn nhảy. Đâu đó trong đám đông, có người bắt đầu vỗ tay theo nhịp. Bạn nhận ra tiếng vỗ ấy._  
   Hình: Tun bị giật nhảy y như trong nhà ăn. Nhịp vỗ tay cũ trở lại, to dần.
-- **NARRATOR** (11:53): Then the clapping stops. Because you are dancing. And your shadow isn't.  
+- **NARRATOR** (12:11): Then the clapping stops. Because you are dancing. And your shadow isn't.  
   _Rồi tiếng vỗ tay im bặt. Vì bạn đang nhảy. Còn cái bóng của bạn thì không._  
   Hình: Máy quay hạ xuống: Bóng đứng yên, khoanh tay, lắc đầu.
-- **TUN** (11:59): You took my body. That's fine. There are two of us.  
+- **TUN** (12:17): You took my body. That's fine. There are two of us.  
   _Cô lấy cơ thể tôi. Không sao. Bọn tôi có hai người._  
   Hình: Tun vừa nhảy vừa nói, mặt tỉnh bơ.
-- **NARRATOR** (12:04): Your shadow takes hold of all ten threads, and pulls. Wren comes out of the royal box like a fish.  
+- **NARRATOR** (12:22): Your shadow takes hold of all ten threads, and pulls. Wren comes out of the royal box like a fish.  
   _Cái bóng nắm cả mười sợi tơ, rồi giật. Wren bay khỏi khán đài như con cá mắc câu._  
   Hình: Wren vọt lên trời, bị quay ba vòng, tơ cuốn quanh thành kén.
-- **NARRATOR** (12:14): Behind her, for the first time in years, the king blinks.  
+- **NARRATOR** (12:32): Behind her, for the first time in years, the king blinks.  
   _Sau lưng cô ta, lần đầu tiên sau nhiều năm, nhà vua chớp mắt._  
   Hình: Sợi tơ sau gáy vua đứt phựt. [TRẢ: vua]
-- **NARRATOR** (12:19): And somewhere in the stands, a man who used to clap along in the dining hall slowly sits on his hands.  
+- **NARRATOR** (12:37): And somewhere in the stands, a man who used to clap along in the dining hall slowly sits on his hands.  
   _Và đâu đó trên khán đài, một người từng vỗ tay trong nhà ăn năm xưa từ từ giấu hai tay xuống dưới mông._  
   Hình: Cận người đàn ông toát mồ hôi. Khán giả quanh hắn nhích ra xa.
-- **KING** (12:27): Who signed all of these?  
+- **KING** (12:45): Who signed all of these?  
   _Ai ký hết đống này thế?_  
   Hình: Vua cầm chồng giấy cao ngất, hốt hoảng.
-- **NARRATOR** (12:30): Your shadow ties the threads in a neat bow. Then it makes her take one. All the way down, to you. Four.  
+- **NARRATOR** (12:48): Your shadow ties the threads in a neat bow. Then it makes her take one. All the way down, to you. Four.  
   _Cái bóng thắt tơ thành chiếc nơ xinh xắn. Rồi bắt cô ta cúi chào. Cúi thật thấp, trước bạn. Bốn._  
   Hình: [TRẢ 4] Wren bị giật tơ cúi gập người. Chữ FOUR.
 
-## 13. All at once (12:40–13:55)
+## 13. All at once (12:58–14:21)
 *Tất cả cùng lúc*
 
-- **NARRATOR** (12:40): Cassian doesn't look worried. He looks annoyed.  
+- **NARRATOR** (12:58): Cassian doesn't look worried. He looks annoyed.  
   _Cassian trông không lo lắng. Hắn trông bực mình._  
   Hình: Cassian gõ ngón tay lên tay vịn ngai.
-- **CASSIAN** (12:43): Get up. All of you. Together.  
+- **CASSIAN** (13:01): Get up. All of you. Together.  
   _Đứng dậy. Tất cả. Cùng lúc._  
   Hình: Bốn cột sáng cam, tím, bạc, đỏ dựng lên từ đống đổ nát.
-- **NARRATOR** (12:47): Four S-ranks. One spell. A ball of white fire, as heavy as a mountain, wrapped in mirrors, and stitched shut with red thread. It's called the End of Arguments. They've only had to use it once. On a country.  
+- **NARRATOR** (13:05): Four S-ranks. One spell. A ball of white fire, as heavy as a mountain, wrapped in mirrors, and stitched shut with red thread. It's called the End of Arguments. They've only had to use it once. On a country.  
   _Bốn hạng S. Một chiêu. Quả cầu lửa trắng, nặng bằng cả ngọn núi, bọc trong gương, khâu kín bằng tơ đỏ. Nó tên là Chấm Dứt Tranh Cãi. Họ mới phải dùng đúng một lần. Với cả một đất nước._  
   Hình: Bốn vòng phép chồng lên nhau trên trời, quả cầu lớn dần che kín mặt trời, tường thành rạn nứt.
-- **NARRATOR** (13:03): You take off your jacket. You fold it. You hand it to the nearest guard.  
+- **NARRATOR** (13:21): You take off your jacket. You fold it. You hand it to the nearest guard.  
   _Bạn cởi áo khoác. Gấp lại. Đưa cho người lính gác gần nhất._  
   Hình: Hài: mọi thứ đang rung chuyển, riêng Tun gấp áo rất cẩn thận.
-- **TUN** (13:09): Hold this, please.  
+- **TUN** (13:27): Hold this, please.  
   _Cầm giúp tôi nhé._  
   Hình: Lính gác gật đầu, mồ hôi như mưa.
-- **NARRATOR** (13:11): Then your shadow reaches out, and takes the hand of the shadow beside it. And that one takes the next. The pillars. The flags. The guards. The crowd. A hundred thousand shadows, and every one of them has been stepped on.  
+- **NARRATOR** (13:29): The guard stares at your arms. Your shadow spent ten years training alone. For the last seven, it had company.  
+  _Người lính trố mắt nhìn hai cánh tay bạn. Cái bóng đã luyện mười năm một mình. Bảy năm sau cùng, nó có bạn tập._  
+  Hình: Lần đầu cả đấu trường thấy thân hình rắn như thép dưới lớp áo khoác. Khán đài ồ lên. Isolde nuốt nước bọt.
+- **NARRATOR** (13:38): Then your shadow reaches out, and takes the hand of the shadow beside it. And that one takes the next. The pillars. The flags. The guards. The crowd. A hundred thousand shadows, and every one of them has been stepped on.  
   _Rồi cái bóng của bạn vươn ra, nắm tay cái bóng bên cạnh. Cái đó nắm cái kế tiếp. Những cây cột. Những lá cờ. Lính gác. Khán giả. Một trăm nghìn cái bóng, và cái nào cũng từng bị giẫm lên._  
   Hình: Nhìn từ trên cao: bóng đen lan khắp khán đài như mực loang, dồn hết về cánh tay Tun. Nhạc dựng.
-- **NARRATOR** (13:28): You jump.  
+- **NARRATOR** (13:55): You jump.  
   _Bạn nhảy._  
   Hình: Sàn lõm. Vệt xanh lá phóng thẳng lên. Chậm dần sát quả cầu, mọi âm thanh hút hết. Cú đấm. Đứng hình trắng đen. Quả cầu nứt, nứt nữa, rồi nổ thành mưa sao bốn màu.
-- **NARRATOR** (13:37): The End of Arguments breaks into four pieces, and every piece goes home to its owner.  
+- **NARRATOR** (14:04): The End of Arguments breaks into four pieces, and every piece goes home to its owner.  
   _Chấm Dứt Tranh Cãi vỡ làm bốn mảnh, và mảnh nào tìm về đúng chủ của mảnh đó._  
   Hình: Bốn vệt màu rơi vòng cung. Bốn tiếng nổ, bốn hố: BÙM, BÙM, BÙM, BÙM.
-- **NARRATOR** (13:46): This time, they stay down. Rook puts up one hand, very politely, to say that he's finished. That leaves one.  
+- **NARRATOR** (14:13): This time, they stay down. Rook puts up one hand, very politely, to say that he's finished. That leaves one.  
   _Lần này họ nằm yên. Rook giơ một tay, rất lịch sự, xin thôi. Vậy là còn một._  
   Hình: Bàn tay cháy xém thò lên khỏi hố.
 
-## 14. Five: The Sun (13:55–16:38)
+## 14. Five: The Sun (14:21–17:04)
 *Năm: Mặt trời*
 
-- **CASSIAN** (13:55): You're made of shadow. I'm made of light. Did you really not think about how this ends?  
+- **CASSIAN** (14:21): You're made of shadow. I'm made of light. Did you really not think about how this ends?  
   _Mày làm bằng bóng tối. Tao làm bằng ánh sáng. Mày thật sự không nghĩ xem chuyện này kết thúc thế nào à?_  
   Hình: Cassian vỗ tay chậm, bay lên, mười hai vòng phép vàng mở sau lưng.
-- **NARRATOR** (14:02): And he's right. The first beam takes your shadow's arm. For the first time in seven years, you hear it cry out.  
+- **NARRATOR** (14:29): And he's right. The first beam takes your shadow's arm. For the first time in seven years, you hear it cry out.  
   _Và hắn đúng. Tia đầu tiên lấy mất một cánh tay của cái bóng. Lần đầu tiên sau bảy năm, bạn nghe nó kêu lên._  
   Hình: Tia sáng quét ngang, tay Bóng tan thành khói. Nhạc gãy.
-- **NARRATOR** (14:11): You take the fight to the sky. You hit him through a cloud. He hits you through a lighthouse. You trade forty blows in the time it takes a hat to fall off.  
+- **NARRATOR** (14:38): You take the fight to the sky. You hit him through a cloud. He hits you through a lighthouse. You trade forty blows in the time it takes a hat to fall off.  
   _Bạn kéo trận đấu lên trời. Bạn đấm hắn xuyên qua đám mây. Hắn đánh bạn xuyên qua ngọn hải đăng. Hai người đổi bốn mươi đòn trong lúc một chiếc mũ rơi xuống đất._  
   Hình: Rượt đuổi trên biển mây, va chạm chớp nhoáng, vệt vàng và vệt xanh lá xoắn nhau. Cắt chiếc mũ rơi chậm.
-- **NARRATOR** (14:29): That's what it never told you. Every blow it takes for you, there is a little less of it to come back. You can see right through it now.  
+- **NARRATOR** (14:56): That's what it never told you. Every blow it takes for you, there is a little less of it to come back. You can see right through it now.  
   _Đó là điều nó chưa từng nói. Mỗi đòn nó đỡ thay bạn, phần quay về lại ít đi một chút. Giờ bạn nhìn xuyên được qua nó._  
   Hình: Chớp lại cảnh giấu tay sau lưng. Bóng mờ dần như khói. [LỘ 3]
-- **SHADOW** (14:40): It's all right. You're standing up by yourself now.  
+- **SHADOW** (15:07): It's all right. You're standing up by yourself now.  
   _Không sao đâu. Giờ cậu tự đứng được rồi._  
   Hình: Bóng mỉm cười, đẩy Tun ra khỏi đường tia sáng.
-- **NARRATOR** (14:45): Then Cassian lifts one hand, and takes the light. All of it. The lamps. The sun on the water. The glow inside every mage in the city. He pulls it all into a single spear.  
+- **NARRATOR** (15:12): Then Cassian lifts one hand, and takes the light. All of it. The lamps. The sun on the water. The glow inside every mage in the city. He pulls it all into a single spear.  
   _Rồi Cassian giơ một tay, và lấy hết ánh sáng. Tất cả. Đèn đuốc. Nắng trên mặt nước. Cả đốm sáng trong từng pháp sư của thành phố. Hắn dồn tất cả vào một ngọn giáo._  
   Hình: Ánh sáng khắp thành phố bị rút thành dải lụa chảy về tay Cassian. Từng ô cửa sổ tắt dần.
-- **NARRATOR** (15:00): And the whole world goes black.  
+- **NARRATOR** (15:26): And the whole world goes black.  
   _Và cả thế giới chìm vào bóng đêm._  
   Hình: Màn hình đen. Chỉ còn một chấm giáo sáng và mặt Cassian.
-- **CASSIAN** (15:03): No light. No shadow. Goodbye.  
+- **CASSIAN** (15:30): No light. No shadow. Goodbye.  
   _Không ánh sáng. Không cái bóng. Vĩnh biệt._  
   Hình: Hắn cười.
-- **NARRATOR** (15:07): A hundred thousand people hold their breath in the dark. And then, two thin green circles switch on.  
+- **NARRATOR** (15:33): A hundred thousand people hold their breath in the dark. And then, two thin green circles switch on.  
   _Một trăm nghìn người nín thở trong bóng tối. Rồi, hai vòng tròn xanh lá mảnh bật sáng._  
   Hình: Im lặng 2 giây. Hai vòng kính bật lên. Tiếng "ting".
-- **TUN** (15:15): Cassian. What do you call a place with no light in it?  
+- **TUN** (15:42): Cassian. What do you call a place with no light in it?  
   _Cassian. Nơi không có chút ánh sáng nào thì gọi là gì?_  
   Hình: Giọng Tun vang từ mọi phía.
-- **NARRATOR** (15:21): It isn't that there's no shadow. It's that everything is.  
+- **NARRATOR** (15:47): It isn't that there's no shadow. It's that everything is.  
   _Không phải là không còn bóng. Mà là tất cả đều là bóng._  
   Hình: Nụ cười Cassian tắt. Hắn nhìn quanh.
-- **NARRATOR** (15:26): The ground. The sea. The sky. He has just put out every light in the world, and handed you all the rest.  
+- **NARRATOR** (15:52): The ground. The sea. The sky. He has just put out every light in the world, and handed you all the rest.  
   _Mặt đất. Biển cả. Bầu trời. Hắn vừa tắt mọi ánh sáng trên đời, và trao cho bạn tất cả phần còn lại._  
   Hình: Bóng tối quanh hắn chuyển động như sóng.
-- **NARRATOR** (15:35): Behind him, something very big opens its eyes. It has your hair.  
+- **NARRATOR** (16:01): Behind him, something very big opens its eyes. It has your hair.  
   _Sau lưng hắn, một thứ rất lớn mở mắt. Nó có mái tóc của bạn._  
   Hình: Máy quay lùi, lùi mãi: Bóng khổng lồ cao bằng bầu trời, tóc xoăn, hai vòng kính xanh to như hai mặt trăng.
-- **NARRATOR** (15:42): He throws the sun at it. A hand the size of the harbour closes around the spear. Gently. Like a firefly.  
+- **NARRATOR** (16:09): He throws the sun at it. A hand the size of the harbour closes around the spear. Gently. Like a firefly.  
   _Hắn ném cả mặt trời vào nó. Một bàn tay to bằng cả bến cảng khép lại quanh ngọn giáo. Nhẹ nhàng. Như bắt một con đom đóm._  
   Hình: Giáo sáng lao đi xé toạc màn đêm, bàn tay khép lại, ánh sáng rỉ qua kẽ ngón rồi tắt.
-- **NARRATOR** (15:52): And then, one punch. You've had seven years to think about it.  
+- **NARRATOR** (16:19): And then, one punch. You've had seven years to think about it.  
   _Rồi, một cú đấm. Bạn đã có bảy năm để nghĩ về nó._  
   Hình: Tun nhỏ xíu kéo tay lấy đà, Bóng khổng lồ làm y hệt phía sau. Chậm dần, chậm dần, đứng yên.
-- **NARRATOR** (16:00): It doesn't make a sound. The clouds just leave. The sea lies flat, all the way to the horizon. And the light goes home, to everyone he took it from.  
+- **NARRATOR** (16:27): It doesn't make a sound. The clouds just leave. The sea lies flat, all the way to the horizon. And the light goes home, to everyone he took it from.  
   _Nó không gây ra tiếng động nào. Mây cứ thế dạt đi. Biển phẳng lặng tới tận chân trời. Và ánh sáng trở về, với từng người đã bị hắn lấy mất._  
   Hình: Câm lặng 2 giây rồi sóng xung kích mở toang trời. Triệu đốm sáng bay về như tuyết ngược.
-- **NARRATOR** (16:15): Cassian Vale is the only person in the city who isn't glowing.  
+- **NARRATOR** (16:42): Cassian Vale is the only person in the city who isn't glowing.  
   _Cassian Vale là người duy nhất trong thành phố không còn phát sáng._  
   Hình: Cassian rơi, ngực tối om.
-- **NARRATOR** (16:21): And somewhere in the stands, one voice starts it. Then ten. Then a hundred thousand. The same word they used to laugh at.  
+- **NARRATOR** (16:48): And somewhere in the stands, one voice starts it. Then ten. Then a hundred thousand. The same word they used to laugh at.  
   _Và đâu đó trên khán đài, một giọng cất lên. Rồi mười. Rồi một trăm nghìn. Đúng cái từ họ từng đem ra cười._  
   Hình: Đám đông đồng thanh: ZERO! ZERO! ZERO! Dậm chân theo nhịp trống. Chữ ZERO xanh lá cháy lên giữa trời. [BIỆT DANH: thành huyền thoại]
-- **NARRATOR** (16:35): Five.  
+- **NARRATOR** (17:01): Five.  
   _Năm._  
   Hình: Tiếng hô tắt dần. Chữ FIVE.
 
-## 15. The witnesses (16:38–18:02)
+## 15. The witnesses (17:04–18:29)
 *Những nhân chứng*
 
-- **NARRATOR** (16:38): He wakes up hanging over the edge. The same cliff. The same stone. His fingers are slipping. You crouch down, and hold out your hand.  
+- **NARRATOR** (17:04): He wakes up hanging over the edge. The same cliff. The same stone. His fingers are slipping. You crouch down, and hold out your hand.  
   _Hắn tỉnh dậy, đang treo lơ lửng bên mép vực. Vẫn vách đá ấy. Vẫn phiến đá ấy. Ngón tay hắn đang tuột. Bạn ngồi xuống, và chìa tay ra._  
   Hình: Dựng y hệt góc máy đêm Tun bị đẩy, đổi vai.
-- **CASSIAN** (16:48): You're going to let go.  
+- **CASSIAN** (17:14): You're going to let go.  
   _Mày sẽ thả tay ra._  
   Hình: Cassian run rẩy.
-- **TUN** (16:50): No. That was you.  
+- **TUN** (17:17): No. That was you.  
   _Không. Đó là mày._  
   Hình: Tun kéo mạnh. [TRẢ 5]
-- **CASSIAN** (16:53): He's a monster! I loved that boy! I tried to save him!  
+- **CASSIAN** (17:20): He's a monster! I loved that boy! I tried to save him!  
   _Hắn là quái vật! Tôi thương cậu bé đó! Tôi đã cố cứu cậu ấy!_  
   Hình: Cassian gào với đám đông, nước mắt lần này không lấp lánh.
-- **NARRATOR** (16:58): You don't argue. You brought better witnesses. The sun comes up behind the five of them. Five long shadows stretch across the white stone. And one by one, they stand up.  
+- **NARRATOR** (17:25): You don't argue. You brought better witnesses. The sun comes up behind the five of them. Five long shadows stretch across the white stone. And one by one, they stand up.  
   _Bạn không cãi. Bạn có nhân chứng tốt hơn. Mặt trời lên sau lưng năm người. Năm cái bóng dài đổ trên nền đá trắng. Rồi từng cái một, chúng đứng dậy._  
   Hình: Năm cái bóng gầy gò tự đứng lên, tách khỏi chân chủ. Đám đông lùi lại.
-- **NARRATOR** (17:11): They were there that night. It's just that nobody ever thought to ask them.  
+- **NARRATOR** (17:38): They were there that night. It's just that nobody ever thought to ask them.  
   _Đêm đó chúng có mặt. Chỉ là chưa ai từng nghĩ đến chuyện hỏi chúng._  
   Hình: Năm bóng bước về phía bức tường lớn.
-- **NARRATOR** (17:17): On the arena wall, as tall as a cathedral, five shadows show the whole city what happened. The hounds. The ice. The threads. One finger.  
+- **NARRATOR** (17:44): On the arena wall, as tall as a cathedral, five shadows show the whole city what happened. The hounds. The ice. The threads. One finger.  
   _Trên bức tường đấu trường cao như nhà thờ lớn, năm cái bóng diễn lại cho cả thành phố xem. Bầy chó. Lớp băng. Những sợi tơ. Một ngón tay._  
   Hình: Kịch bóng đen trắng khổng lồ. Bóng cậu bé rơi khỏi tường.
-- **NARRATOR** (17:29): A hundred thousand people watch a boy fall. This time, nobody laughs.  
+- **NARRATOR** (17:55): A hundred thousand people watch a boy fall. This time, nobody laughs.  
   _Một trăm nghìn người nhìn một cậu bé rơi xuống. Lần này, không ai cười._  
   Hình: Lặng. Một người bỏ mũ. Rồi cả khán đài.
-- **NARRATOR** (17:35): They lose the ranks, the titles, the coins. Then the old professor takes Cassian's hand, and lays it on the crystal.  
+- **NARRATOR** (18:02): They lose the ranks, the titles, the coins. Then the old professor takes Cassian's hand, and lays it on the crystal.  
   _Họ mất hạng, mất tước vị, mất cả đồng tiền. Rồi vị giáo sư già cầm tay Cassian, đặt lên khối pha lê._  
   Hình: Chữ S bị đục khỏi bia đá, bốn lần. Bàn tay run trên pha lê.
-- **PROFESSOR** (17:44): Zero. Well. I've only had to write that down once before.  
+- **PROFESSOR** (18:10): Zero. Well. I've only had to write that down once before.  
   _Số 0. Chà. Trước đây ta mới phải ghi con số này đúng một lần._  
   Hình: Cùng cuốn sổ, cùng cây bút.
-- **NARRATOR** (17:48): Nobody calls him that, though. That name is taken.  
+- **NARRATOR** (18:15): Nobody calls him that, though. That name is taken.  
   _Nhưng không ai gọi hắn như thế. Cái tên đó có chủ rồi._  
   Hình: Trên bia đá, dưới năm chữ S bị đục bỏ, thợ đang khắc một số 0 thật lớn. Tun đi ngang, đẩy kính.
-- **NARRATOR** (17:53): They let him stay at the academy. Rules are rules. He gets a bed in the attic. And a mop.  
+- **NARRATOR** (18:20): They let him stay at the academy. Rules are rules. He gets a bed in the attic. And a mop.  
   _Họ cho hắn ở lại học viện. Luật là luật. Hắn được một cái giường trên gác mái. Và một cây lau nhà._  
   Hình: Cây lau nhà rơi vào tay Cassian, đúng góc máy phút đầu. [TRẢ lớn nhất, chỗ khán giả cười]
 
-## 16. Goodnight (18:02–19:31)
+## 16. Goodnight (18:29–19:58)
 *Ngủ ngon*
 
-- **NARRATOR** (18:02): They offer you the crown. You ask if they could fix the glasses on the statue instead. The guard gives you back your jacket. He has folded it better than you did.  
+- **NARRATOR** (18:29): They offer you the crown. You ask if they could fix the glasses on the statue instead. The guard gives you back your jacket. He has folded it better than you did.  
   _Họ trao vương miện cho bạn. Bạn hỏi có thể sửa lại cặp kính trên bức tượng thay vào đó được không. Người lính trả lại áo khoác. Anh ta gấp còn đẹp hơn bạn._  
   Hình: Thợ đá hì hục thay kính tròn. Tun gật gù.
-- **NARRATOR** (18:14): That evening, you go back to the edge. The sun is low. You should have a shadow as long as a street. You look behind you. There's nothing there.  
+- **NARRATOR** (18:41): That evening, you go back to the edge. The sun is low. You should have a shadow as long as a street. You look behind you. There's nothing there.  
   _Tối hôm đó, bạn trở lại bên mép vực. Mặt trời xuống thấp. Đáng ra bóng của bạn phải dài bằng cả con phố. Bạn ngoái lại. Không có gì cả._  
   Hình: Hoàng hôn rộng mênh mông. Dưới chân Tun, sàn đá trống trơn.
-- **NARRATOR** (18:26): You wait. You feel six years old.  
+- **NARRATOR** (18:53): You wait. You feel six years old.  
   _Bạn chờ. Bạn thấy mình như hồi sáu tuổi._  
   Hình: Tun ngồi ôm gối, tất đỏ tất vàng đung đưa.
-- **TUN** (18:31): Goodnight, shadow.  
+- **TUN** (18:57): Goodnight, shadow.  
   _Ngủ ngon nhé, bóng ơi._  
   Hình: Rất khẽ. Gió.
-- **NARRATOR** (18:35): Nothing. And then, a little bit late, as always:  
+- **NARRATOR** (19:02): Nothing. And then, a little bit late, as always:  
   _Không có gì. Rồi, hơi trễ một chút, như mọi khi:_  
   Hình: Một vệt đen mảnh bò ra dưới chân, ngồi xuống cạnh cậu.
-- **SHADOW** (18:39): Not yet. Have you seen this sunset?  
+- **SHADOW** (19:06): Not yet. Have you seen this sunset?  
   _Khoan đã. Cậu thấy hoàng hôn này chưa?_  
   Hình: Hai dáng ngồi cạnh nhau nhìn mặt trời lặn. Nhạc nở ra.
-- **TUN** (18:46): I never understood that letter. Who would invite a zero?  
+- **TUN** (19:12): I never understood that letter. Who would invite a zero?  
   _Tớ chưa bao giờ hiểu lá thư đó. Ai lại đi mời một đứa số 0?_  
   Hình: Hai dáng ngồi cạnh nhau, chân đung đưa.
-- **SHADOW** (18:50): You wanted to see the world. And I have very nice handwriting.  
+- **SHADOW** (19:17): You wanted to see the world. And I have very nice handwriting.  
   _Cậu muốn nhìn thấy thế giới mà. Còn chữ tớ thì đẹp._  
   Hình: Chớp lại: bút tự viết trong phòng tối, bóng cậu bé mười ba tuổi thè lưỡi nắn nót. [LỘ 1]
-- **SHADOW** (18:57): Goodnight, Tun.  
+- **SHADOW** (19:24): Goodnight, Tun.  
   _Ngủ ngon nhé, Tun._  
   Hình: Lần đầu tiên cái bóng chúc lại. Tun cười, dụi mắt sau tròng kính. Mặt trời tắt hẳn.
-- **NARRATOR** (19:02): In September, a girl with one suitcase puts her hand on the crystal. Zero. The whole hall starts to laugh. You're leaning on the back wall.  
+- **NARRATOR** (19:29): In September, a girl with one suitcase puts her hand on the crystal. Zero. The whole hall starts to laugh. You're leaning on the back wall.  
   _Tháng Chín, một cô bé với một chiếc va li đặt tay lên pha lê. Số 0. Cả sảnh bắt đầu cười. Bạn đang đứng tựa bức tường cuối phòng._  
   Hình: Cô bé cúi gằm. Tun khoanh tay, y hệt dáng Bóng ngày trước.
-- **TUN** (19:12): Hey. Don't look at them. Look behind you.  
+- **TUN** (19:39): Hey. Don't look at them. Look behind you.  
   _Này. Đừng nhìn họ. Nhìn ra sau em kìa._  
   Hình: Cô bé quay lại.
-- **NARRATOR** (19:16): Her shadow is a little late. And it has ink on its fingers.  
+- **NARRATOR** (19:43): Her shadow is a little late. And it has ink on its fingers.  
   _Cái bóng của cô bé hơi trễ một chút. Và ngón tay nó dính mực._  
   Hình: Bóng cô bé vẫy tay, ngón tay lem mực, giấu lá thư sau lưng. Cắt đen.
-- **NARRATOR** (19:24): So, suppose you had one too. What has yours been practising?  
+- **NARRATOR** (19:50): So, suppose you had one too. What has yours been practising?  
   _Vậy, giả sử bạn cũng có một cái bóng như thế. Của bạn đang luyện tập gì?_  
   Hình: Màn kết, cái bóng của chữ tên kênh tự cử động. Mời bình luận.

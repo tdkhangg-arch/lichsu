@@ -44,7 +44,9 @@ def table(head, rows, w, size=9, bold0=True):
     D.add_paragraph(); return t
 D.add_paragraph("CÁI BÓNG", style="Title"); D.add_paragraph(TITLE).runs[0].bold = True
 D.add_paragraph(f"Phim số 1, kênh quốc tế (tiếng Anh). Độ dài ước tính {fmt(T)}, {words} từ, {len(O)} chương. Giọng kể gọi khán giả là \"you\". Nhân vật chính: Tun, biệt danh Zero.")
-D.add_picture("../hero-sheet.jpg", width=Cm(17))
+D.add_picture("zero-sheet.jpg", width=Cm(18))
+D.add_page_break(); D.add_heading("Dàn nhân vật", 1); D.add_picture("cast-sheet.jpg", width=Cm(15)); D.add_picture("school-sheet.jpg", width=Cm(13))
+D.add_page_break()
 D.add_heading("Ý tưởng cốt lõi", 1)
 for x in ("Phép thuật là ánh sáng ở bên trong. Pháp sư càng sáng thì cái bóng của họ càng gầy mòn. Tun không có chút phép nào, nên cái bóng của cậu lớn lên trong mười sáu năm tối tuyệt đối.", "Vì thế kẻ địch càng mạnh, ánh sáng càng chói, cái bóng càng đậm. Mỗi trận có một cách thắng riêng, không phải chỉ là đấm mạnh hơn.", "Năm món nợ được trả đúng theo cách Tun từng bị đối xử. Trận cuối không kết thúc bằng cú đấm, mà bằng việc sự thật bị phơi bày trước một trăm nghìn người.", "Phần tình cảm: cái bóng khổ luyện mười năm vì Tun là người duy nhất từng chúc nó ngủ ngon."): D.add_paragraph(x, style="List Bullet")
 D.add_heading("Năm kẻ bắt nạt và cách Tun thắng", 1); table(["Tên", "Phép", "Chiêu đã mắt", "Vì sao cái bóng thắng", "Món nợ và cách trả", "Màu"], [list(r) for r in FIVE], [3, 2.8, 5.8, 6.2, 5.9, 2.7])

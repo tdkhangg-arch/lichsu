@@ -3,7 +3,7 @@
 import React from "react";
 import { Easing } from "remotion";
 
-export type Mood = "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi";
+export type Mood = "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi" | "khinh";     // khinh = cười nhếch mép
 export type Pose = {
   lean: number;            // thân nghiêng về phía trước (độ)
   aF: [number, number];    // tay trước: [cánh tay, cẳng tay] (độ, 0 = thẳng xuống, + = về phía trước)
@@ -95,6 +95,9 @@ export type Look = { ten: string; ao: string; quan: string; vien: string; giay: 
   toc?: (R: number, bob: number) => React.ReactNode;                         // tóc / mũ / kính vẽ đè lên đầu
   sau?: (R: number, bob: number) => React.ReactNode;                         // phần vẽ sau đầu
   than?: (q: TorsoAt, tw: number) => React.ReactNode; lung?: (q: TorsoAt) => React.ReactNode;   // chi tiết áo, đồ đeo lưng
+  vai?: number; co?: number; bang?: string;                                  // vai rộng (dáng chữ V), cơ bắp 0..1, màu băng quấn tay
+  to?: number; net?: string; iris?: string; mi?: boolean; de?: string;      // vóc người, màu nét, màu mắt, lông mi, màu đế giày
+  vat?: (q: TorsoAt) => React.ReactNode;                                     // vạt áo dài / váy, vẽ đè lên quần
   tat?: [string, string];                                                    // màu tất hai chân
   mat?: (mood: Mood, f: number) => React.ReactNode };                        // khuôn mặt riêng thay cho mặt mặc định
    // ong = ống quần dài tới đâu (0..1)
@@ -112,11 +115,14 @@ function Face({ look, mood, R, f }: { look: Look; mood: Mood; R: number; f: numb
     if (mood === "soc") return <g key={sx}><ellipse cx={cx} cy={eyeY} rx={13} ry={16} fill="#fff" stroke={DEN} strokeWidth={4} /><circle cx={cx + 2} cy={eyeY} r={4} fill={DEN} /></g>;
     if (blink) return <line key={sx} x1={cx - 8} y1={eyeY} x2={cx + 8} y2={eyeY} stroke={DEN} strokeWidth={4.5} strokeLinecap="round" />;
     const ry = mood === "quyet" || mood === "gian" ? 7 : 11;
-    return <g key={sx}><ellipse cx={cx} cy={eyeY} rx={7.5} ry={ry} fill={DEN} /><circle cx={cx - 2} cy={eyeY - 3} r={2.6} fill="#fff" /></g>;
+    const lid = mood === "khinh";
+    return <g key={sx}><ellipse cx={cx} cy={eyeY} rx={look.iris ? 8.5 : 7.5} ry={ry + (look.iris ? 1 : 0)} fill={look.iris ?? DEN} stroke={DEN} strokeWidth={look.iris ? 3 : 0} />{look.iris && <ellipse cx={cx + 0.5} cy={eyeY} rx={3.6} ry={ry * 0.55} fill={DEN} />}<circle cx={cx - 2} cy={eyeY - 3} r={2.6} fill="#fff" />
+      {lid && <path d={`M ${cx - 12} ${eyeY - 14} L ${cx + 12} ${eyeY - 14} L ${cx + 11} ${eyeY - 3} L ${cx - 11} ${eyeY - 4} Z`} fill={look.da ?? DA} />}{lid && <line x1={cx - 11} y1={eyeY - 4} x2={cx + 11} y2={eyeY - 3} stroke={DEN} strokeWidth={4.5} strokeLinecap="round" />}
+      {look.mi && <path d={`M ${cx + sx * 7} ${eyeY - 7} l ${sx * 8} -5 M ${cx + sx * 8} ${eyeY - 2} l ${sx * 8} -1`} stroke={DEN} strokeWidth={3.4} strokeLinecap="round" />}</g>;
   };
   const brow = (sx: number) => {
     const cx = sx * ex + R * 0.12, y = eyeY - 20;
-    const tilt = mood === "gian" || mood === "quyet" ? 8 : mood === "soc" ? -6 : mood === "dau" ? -4 : look.ten === "tun" ? 4 : 0;
+    const tilt = mood === "gian" || mood === "quyet" ? 8 : mood === "soc" ? -6 : mood === "dau" ? -4 : mood === "khinh" ? (sx < 0 ? 5 : -4) : look.ten === "tun" ? 4 : 0;
     return <line key={"b" + sx} x1={cx - sx * 11} y1={y + (mood === "soc" ? -8 : 0) + tilt} x2={cx + sx * 11} y2={y + (mood === "soc" ? -8 : 0) - tilt} stroke={DEN} strokeWidth={6} strokeLinecap="round" />;
   };
   const my = R * 0.42, mx = R * 0.12;
@@ -125,6 +131,7 @@ function Face({ look, mood, R, f }: { look: Look; mood: Mood; R: number; f: numb
   else if (mood === "soc" || mood === "dau") mouth = <ellipse cx={mx} cy={my + 2} rx={11} ry={13} fill="#5a1a22" stroke={DEN} strokeWidth={4} />;
   else if (mood === "cuoi") mouth = <path d={`M ${mx - 20} ${my - 4} Q ${mx} ${my - 2} ${mx + 20} ${my - 4} Q ${mx + 15} ${my + 18} ${mx} ${my + 18} Q ${mx - 15} ${my + 18} ${mx - 20} ${my - 4} Z`} fill="#5a1a22" stroke={DEN} strokeWidth={4} />;
   else if (mood === "choang") mouth = <path d={`M ${mx - 14} ${my + 4} Q ${mx - 7} ${my - 4} ${mx} ${my + 4} Q ${mx + 7} ${my + 12} ${mx + 14} ${my + 4}`} fill="none" stroke={DEN} strokeWidth={4.5} strokeLinecap="round" />;
+  else if (mood === "khinh") mouth = <path d={`M ${mx - 13} ${my + 5} Q ${mx + 4} ${my + 8} ${mx + 17} ${my - 5} l 4 -3`} fill="none" stroke={DEN} strokeWidth={5} strokeLinecap="round" />;
   else if (mood === "quyet") mouth = <line x1={mx - 12} y1={my + 2} x2={mx + 12} y2={my + 2} stroke={DEN} strokeWidth={5} strokeLinecap="round" />;
   else mouth = <path d={`M ${mx - 14} ${my} Q ${mx} ${my + 10} ${mx + 14} ${my}`} fill="none" stroke={DEN} strokeWidth={5} strokeLinecap="round" />;
   return <g>{eye(-1)}{eye(1)}{brow(-1)}{brow(1)}{mouth}
@@ -147,6 +154,7 @@ function Hair({ look, R, lag = 0 }: { look: Look; R: number; lag?: number }) {
 export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0, noShadow = false, flurry = 0 }:
   { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number; noShadow?: boolean; flurry?: number }) {
   const J = joints(p);
+  const DEN = look.net ?? "#1d1a1f", bk = look.to ?? 1, vai = look.vai ?? 1, co = look.co ?? 0, dv = (bk - 1) * 26 + (vai - 1) * 24, wide = (l: { x: number; y: number }[], k: number) => dv === 0 ? l : l.map(v => ({ x: v.x + k * dv, y: v.y }));
   const R = 43, DA = look.da ?? "#ffd9b8", tay = look.tay ?? 0.36;
   type Pt = { x: number; y: number };
   const stick = (pts: Pt[], w = 9, color = DEN, op = 1) =>
@@ -167,13 +175,13 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   const part = (pts: string, fill: string, key?: string) => <polygon key={key} points={pts} fill={fill} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />;
   const shade = (pts: string, o = 0.15) => <polygon points={pts} fill="#1a1030" opacity={o} />;
   const short = look.ong < 0.7;
-  const wThigh = (t: number) => short ? 15.5 + t * 6 : 15.5 - t * 3.4, wCalf = (t: number) => 9.5 + 2.2 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.45) / 0.5))) - 2.5 * t;
+  const wThigh = (t: number) => (short ? 15.5 + t * 6 : 15.5 - t * 3.4) * (1 + (bk - 1) * 0.7 + co * 0.12), wCalf = (t: number) => 9.5 + 2.2 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.45) / 0.5))) - 2.5 * t;
   const shoe = (l: Pt[], back = false) => { const e = l[2], k = l[1], ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI, lift = Math.max(0, Math.min(1, (-e.y - 1) / 26)), r = (ang - 90) * 0.75 * lift * lift * (3 - 2 * lift);   // chạm đất thì bàn chân nằm phẳng
     return <g transform={`translate(${e.x} ${e.y}) rotate(${r})`}>
       {!look.tat && <rect x={-8} y={-19} width={16} height={12} rx={3} fill="#fff" stroke={DEN} strokeWidth={3.5} />}
       <path d="M -12 2 L -11 -9 Q -10 -14 -3 -13 L 7 -13 Q 11 -7 20 -5 Q 27 -3 26 3 Z" fill={look.giay} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
-      <path d="M -13 2 L 27 2 Q 28 8 23 8 L -10 8 Q -14 8 -13 2 Z" fill={short ? "#2f7fe0" : "#fff"} stroke={DEN} strokeWidth={3.5} strokeLinejoin="round" />
-      <path d="M 3 -10 L 8 -5 M 8 -10 L 12 -4" stroke={short ? "#2f7fe0" : "#fff"} strokeWidth={2.6} strokeLinecap="round" />
+      <path d="M -13 2 L 27 2 Q 28 8 23 8 L -10 8 Q -14 8 -13 2 Z" fill={look.de ?? (short ? "#2f7fe0" : "#fff")} stroke={DEN} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M 3 -10 L 8 -5 M 8 -10 L 12 -4" stroke={look.de ?? (short ? "#2f7fe0" : "#fff")} strokeWidth={2.6} strokeLinecap="round" />
     </g>; };
   const leg = (l: Pt[], back = false) => { const c = spine(l), o = look.ong;
     return <g>
@@ -183,27 +191,30 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
       {short && <polyline points={tube(c, o - 0.05, o - 0.05, wThigh, false, false)} fill="none" stroke={DEN} strokeWidth={2} opacity={0.45} />}
       {back && shade(tube(c, 0, o, wThigh, false, true, true), 0.16)}
     </g>; };
-  const wArm = (t: number) => 9.2 - t * 2.4, wSleeve = (t: number) => tay > 0.6 ? 14.5 - t * 1.5 : 13.5 + t * 5;
+  const wArm = (t: number) => (9.2 - t * 2.4) * bk + co * (2.2 + 4.6 * Math.exp(-(((t - 0.24) / 0.15) ** 2)) + 4 * Math.exp(-(((t - 0.62) / 0.14) ** 2))), wSleeve = (t: number) => (bk + co * 0.28) * (tay > 0.6 ? 14.5 - t * 1.5 : 13.5 + t * 5);
   const arm = (a: Pt[], back = false) => { const c = spine(a), ang = Math.atan2(a[2].y - a[1].y, a[2].x - a[1].x) * 180 / Math.PI + ((back ? p.wB : p.wF) ?? 0);
     return <g>
       {part(tube(c, 0.1, 1, wArm), DA)}{shade(tube(c, 0.1, 0.95, wArm, true), 0.1)}
+      {look.bang && [0.7, 0.76, 0.82, 0.88].map(t => <g key={t}><polygon points={tube(c, t, t + 0.066, u => wArm(u) + 1.8, false, false)} fill={look.bang} stroke={DEN} strokeWidth={2.4} strokeLinejoin="round" /></g>)}
+      {co > 0.3 && (() => { const at = (t: number, k: number) => { const i = Math.min(c.length - 2, Math.floor(t * (c.length - 1))), u = c[i], v = c[i + 1], l = Math.hypot(v.x - u.x, v.y - u.y) || 1; return `${u.x - (v.y - u.y) / l * k * wArm(t)} ${u.y + (v.x - u.x) / l * k * wArm(t)}`; };      // nét cơ: vai, bắp tay, cẳng tay
+        return <path d={`M ${at(0.14, 0.75)} Q ${at(0.24, 0.1)} ${at(0.36, 0.55)} M ${at(0.4, -0.8)} Q ${at(0.46, -0.2)} ${at(0.52, 0.2)} M ${at(0.54, 0.6)} Q ${at(0.6, 0.15)} ${at(0.68, 0.3)}`} fill="none" stroke={DEN} strokeWidth={2.8} strokeLinecap="round" opacity={0.35 + co * 0.35} />; })()}
       <g transform={`translate(${a[2].x} ${a[2].y}) rotate(${ang})`}>
         <rect x={-10} y={-11.5} width={24} height={23} rx={9.5} fill={DA} stroke={DEN} strokeWidth={4.5} />
         <path d="M 9 -6 L 13 -6 M 9 0 L 13.5 0 M 9 6 L 13 6 M -3 -4 Q 3 -7 5 -1" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" fill="none" />
       </g>
       {part(tube(c, 0, tay, wSleeve, false, true, true), look.ao)}{shade(tube(c, 0.02, tay, wSleeve, true))}
-      {part(tube(c, tay - 0.015, tay + 0.07, () => tay > 0.6 ? 12.5 : 16, false, false), look.vien)}
+      {tay > 0.2 && part(tube(c, tay - 0.015, tay + 0.07, () => (tay > 0.6 ? 12.5 : 16) * (bk + co * 0.28), false, false), look.vien)}
       {back && shade(tube(c, 0, tay + 0.04, wSleeve, false, true, true), 0.16)}
       {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
     </g>; };
   // thân áo: vai rộng, eo thon, gấu áo phủ cạp quần; uốn chữ C theo độ nghiêng
   const bend = p.lean * 0.32 + (p.sp ?? 0), hem = p.hem ?? 0, tx = J.sh.x - J.hip.x, ty = J.sh.y - J.hip.y, tl = Math.hypot(tx, ty) || 1, ux = { x: tx / tl, y: ty / tl }, rt = { x: -ux.y, y: ux.x };   // ux: dọc lên, rt: sang phải
-  const B = (h: number, w: number): Pt => { const k = 4 * h * (1 - h); return { x: J.hip.x + ux.x * tl * h + rt.x * (w - bend * 0.5 * k + hem * Math.max(0, 0.45 - h) * 1.6), y: J.hip.y + ux.y * tl * h + rt.y * (w - bend * 0.5 * k + hem * Math.max(0, 0.45 - h) * 1.6) }; };
+  const B = (h: number, w0: number): Pt => { const w = w0 * bk * (1 + (vai - 1) * Math.max(0, Math.min(1.1, h * 1.15))); const k = 4 * h * (1 - h); return { x: J.hip.x + ux.x * tl * h + rt.x * (w - bend * 0.5 * k + hem * Math.max(0, 0.45 - h) * 1.6), y: J.hip.y + ux.y * tl * h + rt.y * (w - bend * 0.5 * k + hem * Math.max(0, 0.45 - h) * 1.6) }; };
   const q = (v: Pt) => `${v.x} ${v.y}`, tw = J.tw * 0.35;
   const shirt = `M ${q(B(-0.1, -23))} Q ${q(B(0.35, -20))} ${q(B(0.72, -30 + tw))} Q ${q(B(0.98, -33 + tw))} ${q(B(1.06, -11 + tw))} L ${q(B(1.06, 12 + tw))} Q ${q(B(1.0, 32 + tw))} ${q(B(0.72, 29 + tw))} Q ${q(B(0.35, 20))} ${q(B(-0.1, 23))} Q ${q(B(-0.17, 0))} ${q(B(-0.1, -23))} Z`;
   const shirtShade = `M ${q(B(-0.1, -23))} Q ${q(B(0.35, -20))} ${q(B(0.72, -30 + tw))} Q ${q(B(0.98, -33 + tw))} ${q(B(1.06, -11 + tw))} Q ${q(B(0.6, -14 + tw))} ${q(B(0.3, -8))} Q ${q(B(0.1, -4))} ${q(B(-0.13, -5))} Z`;
   const pelvis = `M ${q(B(0.12, -20))} L ${q(B(0.12, 20))} Q ${q(B(-0.1, 20))} ${q(B(-0.2, 7))} L ${q(B(-0.2, -7))} Q ${q(B(-0.1, -20))} ${q(B(0.12, -20))} Z`;
-  const neck = tube([mixP(J.sh, J.hip, 0.06), mixP(J.sh, J.head, 0.35), mixP(J.sh, J.head, 0.6)], 0, 1, () => 10, false, false);
+  const neck = tube([mixP(J.sh, J.hip, 0.06), mixP(J.sh, J.head, 0.35), mixP(J.sh, J.head, 0.6)], 0, 1, () => 10 * (1 + co * 0.5), false, false);
   // vệt mờ: tay trước và chân trước ở các frame trước
   // vệt mờ: dải thuôn nối vị trí nắm tay / bàn chân qua các frame trước, cộng một bóng tay mờ
   const trail = (pick: (q: ReturnType<typeof joints>) => { x: number; y: number }, w0: number) => {
@@ -227,9 +238,10 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
       <g transform={`scale(${1 / Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))} ${Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))})`}>
       <g transform={`rotate(${rot} ${J.hip.x} ${J.hip.y})`}>
         {smear}
-        {look.lung?.((h, w) => q(B(h, w)))}{arm(J.aB, true)}{leg(J.lB, true)}
+        {look.lung?.((h, w) => q(B(h, w)))}{arm(wide(J.aB, 1), true)}{leg(J.lB, true)}
         <path d={pelvis} fill={look.quan} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
         {leg(J.lF)}
+        {look.vat?.((h, w) => q(B(h, w)))}
         {part(neck, DA)}{shade(neck, 0.16)}
         <path d={shirt} fill={look.ao} stroke={DEN} strokeWidth={5} strokeLinejoin="round" />
         <path d={shirtShade} fill="#1a1030" opacity={0.15} />
@@ -252,7 +264,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         {/* đấm liên hoàn: nhiều cánh tay mờ toả ra phía trước */}
         {flurry > 0 && Array.from({ length: 5 }, (_, i) => { const h = Math.sin((Math.floor(flurry / 1.5) * 7 + i * 13) * 12.9898) * 43758.5453, r = h - Math.floor(h), g = 62 + r * 58, v = joints({ ...p, aF: [g, g + 8], st: 0.9 + r * 0.25 });
           return <g key={i} opacity={0.5}>{arm(v.aF)}</g>; })}
-        {arm(J.aF)}
+        {arm(wide(J.aF, -1))}
       </g>
       </g>
     </g>

@@ -33,4 +33,6 @@ Owner brief (Dec 2026): boy with zero magic at a magic school, five S-rank bulli
 shadow, returns for a spectacular payback. Length up to 19 min is fine; the owner puts story and hooks above runtime.
 Script: `script.py` (single source: English, Vietnamese, shot and effect notes), `build.py` writes `script.md` and the Word file.
 Rule of the film: magic is inner light, so bright mages have starved shadows; each enemy loses to the logic of their own power.
-Status: script waiting for the owner's approval. Hero is Tun, nickname Zero: an insult that ends as a legend. Names not checked for conflicts.
+Status: script approved by the owner (29 Dec 2026); cast drawn (`cast-sheet.jpg`, `school-sheet.jpg`, `zero-sheet.jpg`, code in
+`ba-nhung-vlog/vo/src/Cast.tsx`: `SHADOW`, `ROOK`, `BRAM`, `ISOLDE`, `WREN`, `CASSIAN`, `PROF`, `STUDENT.*`, `zero(k, coat, lens)`).
+Owner's wish: after seven years Zero's body is muscular and hard as steel. Next: voice and build chapter by chapter. Hero is Tun, nickname Zero: an insult that ends as a legend. Names not checked for conflicts.
