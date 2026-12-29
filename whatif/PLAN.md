@@ -16,7 +16,7 @@ Head of option B with the clothes of option A. Code: `ba-nhung-vlog/vo/src/Hero.
 - Teal bomber with orange trim, cream shirt, yellow star; navy jeans with rolled cuffs; orange sneakers.
 - One red sock, one yellow sock (small running detail).
 - Signature: the lenses light up when a power switches on. Blue = flight, gold = strength, purple = time, green = shadow.
-- Name not chosen yet (working name Oddie). Unused options A and C stay in `Chinh.tsx`.
+- Name (owner's choice): **Tun**, nicknamed **Zero** at the magic school because he has no magic. Unused options A and C stay in `Chinh.tsx`.
 
 ## First season ideas (not checked one by one against existing videos)
 1. What If Your Shadow Had Been Training Without You? (Lisbon) - recommended pilot
@@ -33,4 +33,4 @@ Owner brief (Dec 2026): boy with zero magic at a magic school, five S-rank bulli
 shadow, returns for a spectacular payback. Length up to 19 min is fine; the owner puts story and hooks above runtime.
 Script: `script.py` (single source: English, Vietnamese, shot and effect notes), `build.py` writes `script.md` and the Word file.
 Rule of the film: magic is inner light, so bright mages have starved shadows; each enemy loses to the logic of their own power.
-Status: script waiting for the owner's approval. Names (Glim, Suppose You, Vesper Academy, the five) not checked for conflicts.
+Status: script waiting for the owner's approval. Hero is Tun, nickname Zero: an insult that ends as a legend. Names not checked for conflicts.
