@@ -1,6 +1,6 @@
 # Âm thanh tự tổng hợp cho đoạn mẫu "năm chiêu, một con phố" (Shadow-Hop). python3 sfx_hop.py -> out/sfx_hop.wav
 import re
-W = eval(re.search(r"WARP.*?= (\[\[.*?\]\]);", open("src/Hop.tsx").read()).group(1)); LEN = round(730 + sum((b - a) * (k - 1) for a, b, k in W))
+W = eval(re.search(r"WARP.*?= (\[\[.*?\]\]);", open("src/Hop.tsx").read()).group(1)); LEN = round(752 + sum((b - a) * (k - 1) for a, b, k in W))
 exec(re.sub(r"DUR = 44100, 30, [^\n]*", f"DUR = 44100, 30, {LEN} / 30", open("sfx.py").read().split("\nHIT = 260")[0]))
 src = open("sfx_bay.py").read(); exec("def hum" + src.split("def hum")[1].split("\nL1, L2")[0])
 def tm(s):                                              # thời gian cảnh -> thời gian video (co giãn giống Hop.tsx)
@@ -47,7 +47,7 @@ d = D(484, 520); put(484, fade(sum(np.sin(2 * np.pi * f * t_(d)) for f in (261.6
 put(515, boom(0.7), 0.5); put(520, boom(1.4), 1.0); put(520, beam(tm(520), tm(557), 0.6)); put(522, wind(tm(522), tm(566), 0.5))
 for i in range(9): put(521 + i * 4.4, boom(0.8), 0.55)
 rubble(530, 575, 26, 0.5); put(570, whoosh(0.4, 3000, 500), 0.6); put(579, whoosh(0.5, 300, 7000), 1.0); hit(584, 1.3, 1.3); hit(592, 1.0); put(597, hum(tm(597), tm(609), 60, 240, 0.05, 0.8), 0.9); put(608, whoosh(D(608, 616), 300, 9000), 1.3)
-put(616, boom(3.4), 2.0); put(616, bassdrop(2.6), 1.5); put(616, crack(), 1.3); put(616, ring(), 0.5); rubble(618, 660, 60, 0.6); put(634, thump(80, 0.3), 0.7); put(646, fade(bp(noise(D(646, 730)), 250, 900) * 0.35, 1.0, 1.5)); put(690, fade(fire(D(690, 730), 0.4), 1.2, 0.6)); crackle(690, 728, 40, 0.4)
+put(616, boom(3.4), 2.0); put(616, bassdrop(2.6), 1.5); put(616, crack(), 1.3); put(616, ring(), 0.5); rubble(618, 660, 60, 0.6); put(634, thump(80, 0.3), 0.7); put(646, fade(bp(noise(D(646, 752)), 250, 900) * 0.35, 1.0, 1.5)); put(690, fade(fire(D(690, 752), 0.4), 1.2, 0.6)); crackle(690, 728, 40, 0.4)
 for s in CUT if "CUT" in globals() else (128, 254, 374, 478): put(s - 3, whoosh(0.28, 500, 7000), 0.9)
 # --- nhạc: trống taiko + dây trầm, im lúc bị đóng băng và lúc trọng lực ép, dâng cao ở trận cuối
 music = np.zeros(N); beat = 60 / 150
@@ -66,7 +66,7 @@ def run(a, b, root, g=1.0, dense=False):
         if k % 16 == 0: d = beat * 8; ch = [root * 2 * r for r in ((1, 1.189, 1.498) if k // 16 % 2 == 0 else (0.891, 1.122, 1.335))]; add(t0, fade(sum(np.sin(2 * np.pi * f * t_(d)) + 0.4 * np.sin(4 * np.pi * f * t_(d)) for f in ch) / 3, 0.15, 0.4), 0.22 * g)
         k += 1; t0 += beat / 2
 run(2, 86, 73.4); run(88, 126, 73.4, 0.8); run(130, 180, 82.4, 0.9); run(214, 252, 82.4); run(258, 283, 69.3, 0.9); run(336, 372, 82.4, 1.1, True); run(377, 441, 87.3); run(443, 476, 87.3, 1.1, True); run(482, 519, 98, 0.8); run(520, 583, 98, 1.1, True); run(585, 607, 110, 1.1, True)
-for k, ch in enumerate(((146.8, 185, 220), (196, 246.9, 293.7), (220, 277.2, 329.6), (293.7, 370, 440))): d = 1.5 if k == 3 else 0.95; s0 = tm(640) / FPS + k * 0.8; add(s0, fade(sum(np.sin(2 * np.pi * f * m * t_(d)) / m for f in ch for m in (1, 2, 3)) / 4, 0.04, 0.5), 0.5); add(s0, tom(60), 0.9)
+for k, ch in enumerate(((146.8, 185, 220), (196, 246.9, 293.7), (220, 277.2, 329.6), (293.7, 370, 440))): d = 1.5 if k == 3 else 0.95; s0 = tm(672) / FPS + k * 0.8; add(s0, fade(sum(np.sin(2 * np.pi * f * m * t_(d)) / m for f in ch for m in (1, 2, 3)) / 4, 0.04, 0.5), 0.5); add(s0, tom(60), 0.9)
 mix = mix + music * 0.62; mix[-int(0.4 * SR):] *= np.linspace(1, 0, int(0.4 * SR)); mix = np.tanh(mix * 0.6); mix /= np.abs(mix).max() / 0.92
 with wave.open("out/sfx_hop.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print("out/sfx_hop.wav", round(DUR, 2), "s", [round(float(np.sqrt((mix[i:i + SR] ** 2).mean())), 2) for i in range(0, N, SR)])
