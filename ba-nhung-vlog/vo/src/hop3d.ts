@@ -1,6 +1,7 @@
 // Phố phép thuật phá huỷ được cho phim "The Shadow". Mọi vật là hàm của thời gian cảnh s nên hư hại giữ nguyên đến hết trận.
 // Mỗi toà nhà được nứt sẵn kiểu Voronoi; mỗi mảnh biết mình bị chiêu nào phá, văng ra sao và nằm ở đâu.
 import * as THREE from "three";
+import { Quang } from "./quang";
 import { Bone, H, W, rnd, toon } from "./world3d";
 import { V3 } from "./sky3d";
 import { Troi } from "./troi";
@@ -22,7 +23,7 @@ type PB = Piece & { b: number; roof: boolean; cl: number; v0: number; vn: number
 export class Hop {
   r: THREE.WebGLRenderer; scene = new THREE.Scene(); sun = new THREE.DirectionalLight(0xfff0d0, 2.4); hemi = new THREE.HemisphereLight(0xffe2c4, 0x5a4a68, 1.5); glow = new THREE.PointLight(0xffffff, 0, 2600, 0);
   /** thời gian đã trôi (kể cả màn giao đấu chèn giữa) từ mốc T0 */ elf: (T0: number) => number = T0 => this.now - T0; now = 0; el(T0: number, s: number) { return s < T0 ? s - T0 : this.elf(T0) + s - this.now; }
-  upd: ((s: number) => void)[] = []; bones: THREE.Mesh[] = []; pcs: PB[] = []; atlas!: THREE.CanvasTexture; cob!: THREE.CanvasTexture; clus: V[] = []; troi = new Troi();
+  upd: ((s: number) => void)[] = []; bones: THREE.Mesh[] = []; pcs: PB[] = []; atlas!: THREE.CanvasTexture; cob!: THREE.CanvasTexture; clus: V[] = []; troi = new Troi(); q = new Quang(); pv: THREE.PerspectiveCamera | null = null; foc = 1500; bok = 1;
   constructor() {
     this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); this.r.setPixelRatio(1); this.r.setSize(W, H, false); this.r.setClearColor(0, 0);
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap; this.r.shadowMap.autoUpdate = false;
@@ -160,13 +161,13 @@ export class Hop {
     const tri = new THREE.BufferGeometry(); tri.setAttribute("position", new THREE.Float32BufferAttribute([-20, 0, 0, 20, 0, 0, 0, -52, 0], 3)); tri.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); const FL = this.inst(tri, 4 * 26, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })), rp = this.inst(new THREE.CylinderGeometry(1, 1, 1, 5), 4 * 26, lam("#4a3c50")); for (let i = 0; i < 104; i++) FL.setColorAt(i, Cc.set(["#e0525a", "#f0c04a", "#4aa8a0", "#6a86d8", "#f4ead8"][i % 5]));
     this.upd.push(s => { for (let g = 0; g < 4; g++) { const a = XS[g] + BW / 2, b = XS[g + 1] - BW / 2, br = [T.roof, T.iceBoom, T.grav + 8, T.cut1][g], t = Math.max(0, s - br) / 30, P = (u: number): V => { const y = 1010 - 640 * u * (1 - u), sw = clamp(t / 0.6), dx = -(1 - u) * 0; void dx; return [lerp(a, b, u) + sw * u * -0 + (sw > 0 ? (1 - u) * 300 * sm(sw) : 0), y * (1 - sm(sw) * (1 - u) * 0.98) + 8 * Math.sin(s * 0.12 + u * 9), BZ + BD / 2 - 30 + 10 * Math.sin(s * 0.1 + u * 7)]; }; for (let i = 0; i < 26; i++) { const p = P((i + 0.5) / 26), q = P(i / 26), r = P((i + 1) / 26), n = g * 26 + i; E.set(0.35 * Math.sin(s * 0.17 + i * 0.8), 0, 0); M4.compose(Vp.set(...p), Q.setFromEuler(E), Vs.set(1, 1, 1)); FL.setMatrixAt(n, M4); AX.set(r[0] - q[0], r[1] - q[1], r[2] - q[2]); const L = AX.length(); Q.setFromUnitVectors(Vp.set(0, 1, 0), AX.normalize()); M4.compose(Vp.set((q[0] + r[0]) / 2, (q[1] + r[1]) / 2, (q[2] + r[2]) / 2), Q, Vs.set(2.4, L, 2.4)); rp.setMatrixAt(n, M4); } } FL.instanceMatrix.needsUpdate = rp.instanceMatrix.needsUpdate = true; }); void H0;
   }
-  draw(s: number, cam: THREE.PerspectiveCamera, bones: Bone[], glow: { p: V3; c: string; i: number }, tone: { top: string; mid: string; low: string; sun: string; amb: string; k: number }, near: V3, cx: number, back: CanvasRenderingContext2D, front: CanvasRenderingContext2D) {
+  draw(s: number, cam: THREE.PerspectiveCamera, bones: Bone[], glow: { p: V3; c: string; i: number }, tone: { top: string; mid: string; low: string; sun: string; amb: string; k: number }, near: V3, cx: number, back: CanvasRenderingContext2D, front: CanvasRenderingContext2D, after?: (solid: HTMLCanvasElement) => void) {
     this.now = s; this.upd.forEach(f => f(s)); this.sun.target.position.set(cx, 0, -300); this.sun.position.set(cx + 1500, 2300, 1500); this.sun.color.set(tone.sun); this.sun.intensity = 3.1 * tone.k; this.hemi.color.set(tone.amb); this.hemi.intensity = 1.7 * tone.k; const fog = this.scene.fog as THREE.Fog; fog.color.set(tone.low);
     this.glow.position.set(...glow.p); this.glow.color.set(glow.c); this.glow.intensity = glow.i;
     this.bones.forEach((m, i) => { const b = bones[i]; m.visible = !!b; if (!b) return; const ax = b.a[0] - 960, ay = 860 - b.a[1], bx = b.b[0] - 960, by = 860 - b.b[1], L = Math.hypot(bx - ax, by - ay); m.position.set((ax + bx) / 2, (ay + by) / 2, b.z ?? 0); m.rotation.set(0, 0, Math.atan2(by - ay, bx - ax) - Math.PI / 2); m.scale.set(b.r, Math.max(b.r, L / 2), b.r); });
     const f = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); this.troi.draw(back, cam, s, tone);
-    cam.layers.set(0); this.r.clippingPlanes = []; this.r.shadowMap.needsUpdate = true; this.r.render(this.scene, cam); back.drawImage(this.r.domElement, 0, 0);
-    const nrm = f.clone().negate(), pt = new THREE.Vector3(...near).addScaledVector(nrm, 45); cam.layers.set(1); this.r.clippingPlanes = [new THREE.Plane().setFromNormalAndCoplanarPoint(nrm, pt)]; this.r.shadowMap.needsUpdate = false; this.r.render(this.scene, cam); front.clearRect(0, 0, W, H); front.drawImage(this.r.domElement, 0, 0);
+    cam.layers.set(0); this.r.clippingPlanes = []; this.r.shadowMap.needsUpdate = true; const K = this.bok * 16500 / this.foc; this.q.render(this.r, this.scene, cam, this.pv ?? cam, this.foc, K); back.drawImage(this.r.domElement, 0, 0); after?.(this.r.domElement);
+    const nrm = f.clone().negate(), pt = new THREE.Vector3(...near).addScaledVector(nrm, 45); cam.layers.set(1); this.r.clippingPlanes = [new THREE.Plane().setFromNormalAndCoplanarPoint(nrm, pt)]; this.r.shadowMap.needsUpdate = false; this.q.render(this.r, this.scene, cam, this.pv ?? cam, this.foc, K); front.clearRect(0, 0, W, H); front.drawImage(this.r.domElement, 0, 0);
   }
 }
 type RT3 = (x: number, y: number) => [number, number, number];
