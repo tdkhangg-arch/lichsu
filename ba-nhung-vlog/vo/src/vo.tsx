@@ -89,7 +89,15 @@ export function joints(p: Pose) {
   };
 }
 
-type Look = { ten: "teo" | "tun"; ao: string; quan: string; vien: string; giay: string; ong: number };   // ong = ống quần dài tới đâu (0..1)
+type TorsoAt = (h: number, w: number) => string;
+export type Look = { ten: string; ao: string; quan: string; vien: string; giay: string; ong: number;
+  da?: string; tay?: number; gau?: string;                                   // màu da, tay áo dài tới đâu (0..1), màu gấu quần
+  toc?: (R: number, bob: number) => React.ReactNode;                         // tóc / mũ / kính vẽ đè lên đầu
+  sau?: (R: number, bob: number) => React.ReactNode;                         // phần vẽ sau đầu
+  than?: (q: TorsoAt, tw: number) => React.ReactNode; lung?: (q: TorsoAt) => React.ReactNode;   // chi tiết áo, đồ đeo lưng
+  tat?: [string, string];                                                    // màu tất hai chân
+  mat?: (mood: Mood, f: number) => React.ReactNode };                        // khuôn mặt riêng thay cho mặt mặc định
+   // ong = ống quần dài tới đâu (0..1)
 export const TEO: Look = { ten: "teo", ao: "#2f7fe0", quan: "#8b8f99", vien: "#ffffff", giay: "#ffffff", ong: 0.5 };
 export const TUN: Look = { ten: "tun", ao: "#e8343b", quan: "#3b63b8", vien: "#ffd9d0", giay: "#2b2d3a", ong: 0.8 };
 
@@ -126,6 +134,7 @@ function Face({ look, mood, R, f }: { look: Look; mood: Mood; R: number; f: numb
 
 function Hair({ look, R, lag = 0 }: { look: Look; R: number; lag?: number }) {
   const bob = Math.max(-25, Math.min(25, lag * 7));
+  if (look.toc) return <>{look.toc(R, bob)}</>;
   if (look.ten === "teo")
     return <path transform={`rotate(${bob} 0 ${-R * 0.95})`} d={`M ${-R * 0.3} ${-R * 0.92} L ${-R * 0.22} ${-R * 1.34} L ${-R * 0.05} ${-R * 1.02} L ${R * 0.05} ${-R * 1.45} L ${R * 0.18} ${-R * 1.02} L ${R * 0.36} ${-R * 1.3} L ${R * 0.34} ${-R * 0.9} Z`} fill={DEN} stroke={DEN} strokeWidth={3} strokeLinejoin="round" />;
   return <g>
@@ -138,7 +147,7 @@ function Hair({ look, R, lag = 0 }: { look: Look; R: number; lag?: number }) {
 export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0, noShadow = false, flurry = 0 }:
   { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number; noShadow?: boolean; flurry?: number }) {
   const J = joints(p);
-  const R = 43;
+  const R = 43, DA = look.da ?? "#ffd9b8", tay = look.tay ?? 0.36;
   type Pt = { x: number; y: number };
   const stick = (pts: Pt[], w = 9, color = DEN, op = 1) =>
     <polyline points={pts.map(q => `${q.x},${q.y}`).join(" ")} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
@@ -159,22 +168,22 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   const shade = (pts: string, o = 0.15) => <polygon points={pts} fill="#1a1030" opacity={o} />;
   const short = look.ong < 0.7;
   const wThigh = (t: number) => short ? 15.5 + t * 6 : 15.5 - t * 3.4, wCalf = (t: number) => 9.5 + 2.2 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.45) / 0.5))) - 2.5 * t;
-  const shoe = (l: Pt[]) => { const e = l[2], k = l[1], ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI, lift = Math.max(0, Math.min(1, (-e.y - 1) / 26)), r = (ang - 90) * 0.75 * lift * lift * (3 - 2 * lift);   // chạm đất thì bàn chân nằm phẳng
+  const shoe = (l: Pt[], back = false) => { const e = l[2], k = l[1], ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI, lift = Math.max(0, Math.min(1, (-e.y - 1) / 26)), r = (ang - 90) * 0.75 * lift * lift * (3 - 2 * lift);   // chạm đất thì bàn chân nằm phẳng
     return <g transform={`translate(${e.x} ${e.y}) rotate(${r})`}>
-      <rect x={-8} y={-19} width={16} height={12} rx={3} fill="#fff" stroke={DEN} strokeWidth={3.5} />
+      <rect x={look.tat ? -9.5 : -8} y={look.tat ? -34 : -19} width={look.tat ? 19 : 16} height={look.tat ? 27 : 12} rx={3} fill={look.tat ? look.tat[back ? 1 : 0] : "#fff"} stroke={DEN} strokeWidth={3.5} />
       <path d="M -12 2 L -11 -9 Q -10 -14 -3 -13 L 7 -13 Q 11 -7 20 -5 Q 27 -3 26 3 Z" fill={look.giay} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
       <path d="M -13 2 L 27 2 Q 28 8 23 8 L -10 8 Q -14 8 -13 2 Z" fill={short ? "#2f7fe0" : "#fff"} stroke={DEN} strokeWidth={3.5} strokeLinejoin="round" />
       <path d="M 3 -10 L 8 -5 M 8 -10 L 12 -4" stroke={short ? "#2f7fe0" : "#fff"} strokeWidth={2.6} strokeLinecap="round" />
     </g>; };
   const leg = (l: Pt[], back = false) => { const c = spine(l), o = look.ong;
     return <g>
-      {part(tube(c, 0.3, 0.97, wCalf), DA)}{shade(tube(c, 0.3, 0.97, wCalf, true), 0.1)}{shoe(l)}
+      {part(tube(c, 0.3, 0.97, wCalf), DA)}{shade(tube(c, 0.3, 0.97, wCalf, true), 0.1)}{shoe(l, back)}
       {part(tube(c, 0, o, wThigh, false, true, true), look.quan)}{shade(tube(c, 0.04, o, wThigh, true))}
-      {!short && part(tube(c, o - 0.02, o + 0.07, () => 14.5, false, false), "#8fb0ea")}
+      {!short && part(tube(c, o - 0.02, o + 0.07, () => 14.5, false, false), look.gau ?? "#8fb0ea")}
       {short && <polyline points={tube(c, o - 0.05, o - 0.05, wThigh, false, false)} fill="none" stroke={DEN} strokeWidth={2} opacity={0.45} />}
       {back && shade(tube(c, 0, o, wThigh, false, true, true), 0.16)}
     </g>; };
-  const wArm = (t: number) => 9.2 - t * 2.4, wSleeve = (t: number) => 13.5 + t * 5;
+  const wArm = (t: number) => 9.2 - t * 2.4, wSleeve = (t: number) => tay > 0.6 ? 14.5 - t * 1.5 : 13.5 + t * 5;
   const arm = (a: Pt[], back = false) => { const c = spine(a), ang = Math.atan2(a[2].y - a[1].y, a[2].x - a[1].x) * 180 / Math.PI + ((back ? p.wB : p.wF) ?? 0);
     return <g>
       {part(tube(c, 0.1, 1, wArm), DA)}{shade(tube(c, 0.1, 0.95, wArm, true), 0.1)}
@@ -182,9 +191,9 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         <rect x={-10} y={-11.5} width={24} height={23} rx={9.5} fill={DA} stroke={DEN} strokeWidth={4.5} />
         <path d="M 9 -6 L 13 -6 M 9 0 L 13.5 0 M 9 6 L 13 6 M -3 -4 Q 3 -7 5 -1" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" fill="none" />
       </g>
-      {part(tube(c, 0, 0.36, wSleeve, false, true, true), look.ao)}{shade(tube(c, 0.02, 0.36, wSleeve, true))}
-      {part(tube(c, 0.345, 0.43, () => 16, false, false), look.vien)}
-      {back && shade(tube(c, 0, 0.4, wSleeve, false, true, true), 0.16)}
+      {part(tube(c, 0, tay, wSleeve, false, true, true), look.ao)}{shade(tube(c, 0.02, tay, wSleeve, true))}
+      {part(tube(c, tay - 0.015, tay + 0.07, () => tay > 0.6 ? 12.5 : 16, false, false), look.vien)}
+      {back && shade(tube(c, 0, tay + 0.04, wSleeve, false, true, true), 0.16)}
       {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
     </g>; };
   // thân áo: vai rộng, eo thon, gấu áo phủ cạp quần; uốn chữ C theo độ nghiêng
@@ -218,7 +227,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
       <g transform={`scale(${1 / Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))} ${Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))})`}>
       <g transform={`rotate(${rot} ${J.hip.x} ${J.hip.y})`}>
         {smear}
-        {arm(J.aB, true)}{leg(J.lB, true)}
+        {look.lung?.((h, w) => q(B(h, w)))}{arm(J.aB, true)}{leg(J.lB, true)}
         <path d={pelvis} fill={look.quan} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
         {leg(J.lF)}
         {part(neck, DA)}{shade(neck, 0.16)}
@@ -226,18 +235,19 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         <path d={shirtShade} fill="#1a1030" opacity={0.15} />
         <path d={`M ${q(B(-0.03, -22))} Q ${q(B(-0.1, 0))} ${q(B(-0.03, 22))}`} fill="none" stroke={DEN} strokeWidth={2} opacity={0.45} />
         <path d={`M ${q(B(0.22, 19))} Q ${q(B(0.27, 10))} ${q(B(0.2, 5))} M ${q(B(0.12, 20))} Q ${q(B(0.15, 13))} ${q(B(0.1, 9))}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" opacity={0.6} />
-        {look.ten === "teo"
+        {look.than ? look.than((h, w) => q(B(h, w)), tw) : look.ten === "teo"
           ? <path d={`M ${q(B(0.62, -24 + tw))} Q ${q(B(0.55, 2))} ${q(B(0.62, 24 + tw))} L ${q(B(0.5, 22))} Q ${q(B(0.43, 2))} ${q(B(0.5, -22))} Z`} fill={look.vien} stroke={DEN} strokeWidth={2.4} strokeLinejoin="round" />
           : <path d={`M ${q(B(0.72, 5))} L ${q(B(0.72, 20))} L ${q(B(0.54, 19))} L ${q(B(0.5, 12))} L ${q(B(0.54, 5))} Z M ${q(B(0.67, 5))} L ${q(B(0.67, 20))}`} fill="#c9252c" stroke={DEN} strokeWidth={2.6} strokeLinejoin="round" />}
         <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={DEN} strokeWidth={9.5} strokeLinecap="round" />
         <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={look.vien} strokeWidth={5.5} strokeLinecap="round" />
         <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.hd ?? p.lean * 0.35 - Math.max(-14, Math.min(14, headLag * 4))})`}>
-          <ellipse cx={-R * 0.93} cy={R * 0.14} rx={9} ry={11} fill={DA} stroke={DEN} strokeWidth={4.5} /><path d={`M ${-R * 0.98} ${R * 0.04} Q ${-R * 1.08} ${R * 0.16} ${-R * 0.95} ${R * 0.26}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" />
+          {look.sau?.(R, Math.max(-25, Math.min(25, headLag * 7)))}
+          {!look.mat && <><ellipse cx={-R * 0.93} cy={R * 0.14} rx={9} ry={11} fill={DA} stroke={DEN} strokeWidth={4.5} /><path d={`M ${-R * 0.98} ${R * 0.04} Q ${-R * 1.08} ${R * 0.16} ${-R * 0.95} ${R * 0.26}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" /></>}
           <path d={`M 0 ${-R} C ${R * 0.62} ${-R} ${R} ${-R * 0.6} ${R * 0.98} 0 C ${R * 0.96} ${R * 0.6} ${R * 0.55} ${R * 1.02} ${R * 0.1} ${R * 1.02} C ${-R * 0.5} ${R * 1.02} ${-R} ${R * 0.62} ${-R} 0 C ${-R} ${-R * 0.6} ${-R * 0.62} ${-R} 0 ${-R} Z`} fill={DA} stroke={DEN} strokeWidth={5} />
           <path d={`M ${-R * 0.5} ${-R * 0.82} C ${-R} ${-R * 0.5} ${-R * 1.05} ${R * 0.5} ${-R * 0.35} ${R * 0.9} C ${-R * 0.78} ${R * 0.45} ${-R * 0.82} ${-R * 0.3} ${-R * 0.5} ${-R * 0.82} Z`} fill="#1a1030" opacity={0.12} />
           <Hair look={look} R={R} lag={headLag} />
-          <g transform={`scale(${R / 50})`}><Face look={look} mood={p.mood ?? "lanh"} R={50} f={f} /></g>
-          <path d={`M ${R * 0.2} ${R * 0.08} Q ${R * 0.34} ${R * 0.17} ${R * 0.19} ${R * 0.2}`} fill="none" stroke={DEN} strokeWidth={3} strokeLinecap="round" />
+          <g transform={`scale(${R / 50})`}>{look.mat ? look.mat(p.mood ?? "lanh", f) : <Face look={look} mood={p.mood ?? "lanh"} R={50} f={f} />}</g>
+          {!look.mat && <path d={`M ${R * 0.2} ${R * 0.08} Q ${R * 0.34} ${R * 0.17} ${R * 0.19} ${R * 0.2}`} fill="none" stroke={DEN} strokeWidth={3} strokeLinecap="round" />}
         </g>
         {/* đấm liên hoàn: nhiều cánh tay mờ toả ra phía trước */}
         {flurry > 0 && Array.from({ length: 5 }, (_, i) => { const h = Math.sin((Math.floor(flurry / 1.5) * 7 + i * 13) * 12.9898) * 43758.5453, r = h - Math.floor(h), g = 62 + r * 58, v = joints({ ...p, aF: [g, g + 8], st: 0.9 + r * 0.25 });

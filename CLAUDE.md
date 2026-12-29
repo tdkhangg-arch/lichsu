@@ -130,3 +130,8 @@ A separate YouTube channel about real disasters around the world (name not chose
 history channel. Plan, channel name ideas and the first-season episode list: `disasters/PLAN.md`.
 Scripts in `disasters/scripts/`. Episode 1: Halifax Explosion (Canada, 1917), narration written.
 Reuse `index.html` and `tools/` for visuals, voice and music.
+
+## Fourth project: international "What If" channel (English, separate channel)
+Animated second-person "What If" stories for foreign viewers, new original protagonist, settings that change per story
+(not Vietnam, not Bà Nhung). Plan, protagonist options and pilot ideas: `whatif/PLAN.md`. Channel research:
+`ba-nhung-vlog/NGHIEN-CUU-KENH.md`. Animation code (2D rig in 3D sets, flying, fights): `ba-nhung-vlog/vo/`.

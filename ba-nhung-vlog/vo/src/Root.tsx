@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { DemoVo, FPS, HI, TOTAL } from "./DemoVo";
 import { Demo3D } from "./Demo3D";
 import { Bay, BAY } from "./Bay";
+import { Chinh } from "./Chinh";
 import { Mau } from "./Mau";
 import { Chuyen } from "./Chuyen";
 export const Root: React.FC = () => (<>
@@ -11,4 +12,5 @@ export const Root: React.FC = () => (<>
   <Composition id="BaNhung-Mau" component={Mau} durationInFrames={1} fps={FPS} width={1920} height={1080} />
   <Composition id="BaNhung-Chuyen" component={Chuyen} durationInFrames={TOTAL * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="BaNhung-Bay" component={Bay} durationInFrames={BAY * HI} fps={FPS * HI} width={1920} height={1080} />
+  <Composition id="WhatIf-NhanVat" component={Chinh} durationInFrames={1} fps={FPS} width={1920} height={1080} />
 </>);
