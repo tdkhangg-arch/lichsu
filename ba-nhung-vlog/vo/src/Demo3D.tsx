@@ -48,7 +48,7 @@ function View({ s, c, children }: { s: number; c: Cam3; children?: (at: (x: numb
       <g transform={bb(tun.x)}><Arc T={TUN_T} s={s} a={112} b={118} face={-1} c2="#ff8a5a" w={24} /><Arc T={TUN_T} s={s} a={169} b={177} face={-1} foot n={9} w={40} c2="#ff5a4a" /></g>
       <g transform={bb(teo.x)}><g filter={aura ? "url(#aura)" : undefined}><Fighter noShadow look={TEO} p={teo.p} x={teo.x} y={G} face={1} scale={SC} f={si} glow={glow} vy={teo.vy} headLag={teo.vLean} /></g></g>
       <g transform={bb(tun.x)}><g style={{ filter: night }}><Fighter noShadow look={TUN} p={tun.p} x={tun.x} y={G} face={-1} scale={SC} f={si} vy={tun.vy} headLag={tun.vLean}
-        hitSquash={s >= HIT && s < HIT + HOLD ? 0.16 : s >= 300 && s < 305 ? 0.18 * (305 - s) / 5 : 0} /></g><Stars f={s} x={1712} y={G - 300} /></g>
+        hitSquash={s >= HIT && s < HIT + HOLD ? 0.16 : s >= 300 && s < 305 ? 0.18 * (305 - s) / 5 : 0} /></g><Stars f={s} x={tun.x - joints(tun.p).head.x * SC} y={G + (joints(tun.p).head.y - 52) * SC} /></g>
       <g transform={bb(teo.x)}><Energy s={s} x={fist.x} y={fist.y} /><Charge f={s} x={fist.x} y={fist.y} />
         <Spark f={s} x={fist.x + 40} y={fist.y} start={129} /><Spark f={s} x={fist.x + 40} y={fist.y} start={141} /><Spark f={s} x={1340} y={G - 250} start={410} /></g>
       <g transform={bb(1060)}><Spark f={s} x={1060} y={G - 330} start={HIT} big /></g>
