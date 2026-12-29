@@ -27,3 +27,10 @@ Head of option B with the clothes of option A. Code: `ba-nhung-vlog/vo/src/Hero.
 6. What If Your Grandfather's Lighthouse Kept Something In? (Scotland)
 7. What If Every Door Opened One Day Later? (Prague)
 8. What If the Desert Remembered Every Footprint? (Morocco)
+
+## Film 1: "What If Your Shadow Trained While Everyone Bullied You?" (`whatif/01-shadow/`)
+Owner brief (Dec 2026): boy with zero magic at a magic school, five S-rank bullies, pushed into an abyss, trained by his own
+shadow, returns for a spectacular payback. Length up to 19 min is fine; the owner puts story and hooks above runtime.
+Script: `script.py` (single source: English, Vietnamese, shot and effect notes), `build.py` writes `script.md` and the Word file.
+Rule of the film: magic is inner light, so bright mages have starved shadows; each enemy loses to the logic of their own power.
+Status: script waiting for the owner's approval. Names (Glim, Suppose You, Vesper Academy, the five) not checked for conflicts.
