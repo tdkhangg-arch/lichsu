@@ -13,6 +13,14 @@ export type Pose = {
   y?: number;              // nâng hông (âm = cao lên)
   rot?: number;            // xoay cả người quanh hông
   mood?: Mood;
+  // lớp cơ học cơ thể, do springTrack tính ra (không đặt tay):
+  hx?: number;             // hông dồn trọng tâm trước/sau
+  tw?: number;             // vai vặn (đi trễ sau hông)
+  sp?: number;             // độ cong cột sống thêm vào
+  hd?: number;             // góc đầu (đi trễ, tự giữ thăng bằng)
+  wF?: number; wB?: number;   // cổ tay trễ
+  st?: number;             // tay vươn dài khi đấm nhanh
+  hem?: number;            // vạt áo đung đưa
 };
 export type Key = { f: number; p: Pose; x?: number; e?: (t: number) => number };
 
@@ -64,18 +72,18 @@ function xAt(keys: Key[], f: number): number {
 // toạ độ khớp (đơn vị con rối, chân chạm đất ở y = 0, hướng mặt sang phải)
 const HIP = 108, L1 = 56, L2 = 54, HX = 9;          // hông cao, đùi, cẳng chân, nửa bề rộng hông
 export function joints(p: Pose) {
-  const hip = { x: 0, y: -HIP + (p.y ?? 0) };
+  const hip = { x: p.hx ?? 0, y: -HIP + (p.y ?? 0) };
   const L = 78;
   const sh = { x: hip.x + Math.sin(rad(p.lean)) * L, y: hip.y - Math.cos(rad(p.lean)) * L };
   const seg = (o: { x: number; y: number }, ang: number, len: number) => ({ x: o.x + Math.sin(rad(ang)) * len, y: o.y + Math.cos(rad(ang)) * len });
   const limb = (o: { x: number; y: number }, u: number, f: number, l1: number, l2: number) => { const m = seg(o, u, l1); return [o, m, seg(m, f, l2)]; };
   const reach = Math.max(-1, Math.min(1, Math.sin(rad(p.aF[0])) * 0.6 + Math.sin(rad(p.aF[1])) * 0.4 - Math.sin(rad(p.aB[0])) * 0.3));
-  const tw = reach * 12;                                       // độ vặn mình
-  const sF = { x: sh.x - 18 + tw, y: sh.y + 12 }, sB = { x: sh.x + 19 - tw * 0.6, y: sh.y + 10 };   // nhìn chếch: vai gần bên trái, vai xa bên phải
+  const tw = p.tw ?? reach * 12, ks = p.st ?? 1;                                       // độ vặn mình
+  const sF = { x: sh.x - 18 + tw, y: sh.y + 12 - Math.max(0, tw) * 0.45 }, sB = { x: sh.x + 19 - tw * 0.6, y: sh.y + 10 };   // nhìn chếch: vai gần bên trái, vai xa bên phải
   return {
     hip, sh,
     head: { x: sh.x + Math.sin(rad(p.lean)) * 57, y: sh.y - Math.cos(rad(p.lean)) * 57 },
-    aF: limb(sF, p.aF[0], p.aF[1], 48, 47), aB: limb(sB, p.aB[0], p.aB[1], 48, 47),
+    aF: limb(sF, p.aF[0], p.aF[1], 48 * ks, 47 * ks), aB: limb(sB, p.aB[0], p.aB[1], 48, 47),
     lF: limb({ x: hip.x + HX - tw * 0.35, y: hip.y }, p.lF[0], p.lF[1], L1, L2), lB: limb({ x: hip.x - HX + tw * 0.35, y: hip.y }, p.lB[0], p.lB[1], L1, L2),
     tw,
   };
@@ -151,7 +159,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   const shade = (pts: string, o = 0.15) => <polygon points={pts} fill="#1a1030" opacity={o} />;
   const short = look.ong < 0.7;
   const wThigh = (t: number) => short ? 15.5 + t * 6 : 15.5 - t * 3.4, wCalf = (t: number) => 9.5 + 2.2 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.45) / 0.5))) - 2.5 * t;
-  const shoe = (l: Pt[]) => { const e = l[2], k = l[1], ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI, r = e.y > -8 ? 0 : (ang - 90) * 0.75;   // chạm đất thì bàn chân nằm phẳng
+  const shoe = (l: Pt[]) => { const e = l[2], k = l[1], ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI, lift = Math.max(0, Math.min(1, (-e.y - 1) / 26)), r = (ang - 90) * 0.75 * lift * lift * (3 - 2 * lift);   // chạm đất thì bàn chân nằm phẳng
     return <g transform={`translate(${e.x} ${e.y}) rotate(${r})`}>
       <rect x={-8} y={-19} width={16} height={12} rx={3} fill="#fff" stroke={DEN} strokeWidth={3.5} />
       <path d="M -12 2 L -11 -9 Q -10 -14 -3 -13 L 7 -13 Q 11 -7 20 -5 Q 27 -3 26 3 Z" fill={look.giay} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
@@ -167,7 +175,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
       {back && shade(tube(c, 0, o, wThigh, false, true, true), 0.16)}
     </g>; };
   const wArm = (t: number) => 9.2 - t * 2.4, wSleeve = (t: number) => 13.5 + t * 5;
-  const arm = (a: Pt[], back = false) => { const c = spine(a), ang = Math.atan2(a[2].y - a[1].y, a[2].x - a[1].x) * 180 / Math.PI;
+  const arm = (a: Pt[], back = false) => { const c = spine(a), ang = Math.atan2(a[2].y - a[1].y, a[2].x - a[1].x) * 180 / Math.PI + ((back ? p.wB : p.wF) ?? 0);
     return <g>
       {part(tube(c, 0.1, 1, wArm), DA)}{shade(tube(c, 0.1, 0.95, wArm, true), 0.1)}
       <g transform={`translate(${a[2].x} ${a[2].y}) rotate(${ang})`}>
@@ -180,8 +188,8 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
       {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
     </g>; };
   // thân áo: vai rộng, eo thon, gấu áo phủ cạp quần; uốn chữ C theo độ nghiêng
-  const bend = p.lean * 0.32, tx = J.sh.x - J.hip.x, ty = J.sh.y - J.hip.y, tl = Math.hypot(tx, ty) || 1, ux = { x: tx / tl, y: ty / tl }, rt = { x: -ux.y, y: ux.x };   // ux: dọc lên, rt: sang phải
-  const B = (h: number, w: number): Pt => { const k = 4 * h * (1 - h); return { x: J.hip.x + ux.x * tl * h + rt.x * (w - bend * 0.5 * k), y: J.hip.y + ux.y * tl * h + rt.y * (w - bend * 0.5 * k) }; };
+  const bend = p.lean * 0.32 + (p.sp ?? 0), hem = p.hem ?? 0, tx = J.sh.x - J.hip.x, ty = J.sh.y - J.hip.y, tl = Math.hypot(tx, ty) || 1, ux = { x: tx / tl, y: ty / tl }, rt = { x: -ux.y, y: ux.x };   // ux: dọc lên, rt: sang phải
+  const B = (h: number, w: number): Pt => { const k = 4 * h * (1 - h); return { x: J.hip.x + ux.x * tl * h + rt.x * (w - bend * 0.5 * k + hem * Math.max(0, 0.45 - h) * 1.6), y: J.hip.y + ux.y * tl * h + rt.y * (w - bend * 0.5 * k + hem * Math.max(0, 0.45 - h) * 1.6) }; };
   const q = (v: Pt) => `${v.x} ${v.y}`, tw = J.tw * 0.35;
   const shirt = `M ${q(B(-0.1, -23))} Q ${q(B(0.35, -20))} ${q(B(0.72, -30 + tw))} Q ${q(B(0.98, -33 + tw))} ${q(B(1.06, -11 + tw))} L ${q(B(1.06, 12 + tw))} Q ${q(B(1.0, 32 + tw))} ${q(B(0.72, 29 + tw))} Q ${q(B(0.35, 20))} ${q(B(-0.1, 23))} Q ${q(B(-0.17, 0))} ${q(B(-0.1, -23))} Z`;
   const shirtShade = `M ${q(B(-0.1, -23))} Q ${q(B(0.35, -20))} ${q(B(0.72, -30 + tw))} Q ${q(B(0.98, -33 + tw))} ${q(B(1.06, -11 + tw))} Q ${q(B(0.6, -14 + tw))} ${q(B(0.3, -8))} Q ${q(B(0.1, -4))} ${q(B(-0.13, -5))} Z`;
@@ -223,7 +231,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
           : <path d={`M ${q(B(0.72, 5))} L ${q(B(0.72, 20))} L ${q(B(0.54, 19))} L ${q(B(0.5, 12))} L ${q(B(0.54, 5))} Z M ${q(B(0.67, 5))} L ${q(B(0.67, 20))}`} fill="#c9252c" stroke={DEN} strokeWidth={2.6} strokeLinejoin="round" />}
         <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={DEN} strokeWidth={9.5} strokeLinecap="round" />
         <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={look.vien} strokeWidth={5.5} strokeLinecap="round" />
-        <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.lean * 0.35 - Math.max(-14, Math.min(14, headLag * 4))})`}>
+        <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.hd ?? p.lean * 0.35 - Math.max(-14, Math.min(14, headLag * 4))})`}>
           <ellipse cx={-R * 0.93} cy={R * 0.14} rx={9} ry={11} fill={DA} stroke={DEN} strokeWidth={4.5} /><path d={`M ${-R * 0.98} ${R * 0.04} Q ${-R * 1.08} ${R * 0.16} ${-R * 0.95} ${R * 0.26}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" />
           <path d={`M 0 ${-R} C ${R * 0.62} ${-R} ${R} ${-R * 0.6} ${R * 0.98} 0 C ${R * 0.96} ${R * 0.6} ${R * 0.55} ${R * 1.02} ${R * 0.1} ${R * 1.02} C ${-R * 0.5} ${R * 1.02} ${-R} ${R * 0.62} ${-R} 0 C ${-R} ${-R * 0.6} ${-R * 0.62} ${-R} 0 ${-R} Z`} fill={DA} stroke={DEN} strokeWidth={5} />
           <path d={`M ${-R * 0.5} ${-R * 0.82} C ${-R} ${-R * 0.5} ${-R * 1.05} ${R * 0.5} ${-R * 0.35} ${R * 0.9} C ${-R * 0.78} ${R * 0.45} ${-R * 0.82} ${-R * 0.3} ${-R * 0.5} ${-R * 0.82} Z`} fill="#1a1030" opacity={0.12} />
@@ -254,29 +262,35 @@ const unpack = (v: Vec, mood?: Mood): Pose => ({ lean: v[0], aF: [v[1], v[2]], a
 //            thân  tayT1 tayT2 tayS1 tayS2 chânT1 chânT2 chânS1 chânS2  hông  xoay
 const W =    [0.55, 0.95, 0.85, 0.7,  0.65, 0.8,   0.75,  0.8,   0.75,   0.6,  0.9];   // tần số riêng (rad/frame)
 const ZETA = [0.85, 0.55, 0.5,  0.6,  0.55, 0.75,  0.7,   0.75,  0.7,    0.7,  0.8];   // hệ số tắt dần (< 1 thì vọt quá rồi rung)
+export const SUB = 4;                                   // mỗi frame cảnh chia 4 bước: xuất 60 hình/giây vẫn mượt
 export type Track = { p: Pose; vy: number; vLean: number; x: number }[];
+const clampA = (x: number, m: number) => Math.max(-m, Math.min(m, x));
 export function springTrack(target: (f: number) => { p: Pose; x: number }, total: number, snap: number[] = []): Track {
-  const out: Track = [];
+  const out: Track = [], dt = 1 / SUB;
   let s = pack(target(0).p), v = s.map(() => 0);
-  for (let f = 0; f < total; f++) {
-    const tg = target(f);
-    const T = pack(tg.p);
-    if (snap.includes(f)) { s = T.slice(); v = v.map(() => 0); }       // cắt cảnh / dịch chuyển tức thời
-    for (let k = 0; k < 4; k++) {                                         // 4 bước con mỗi frame cho ổn định
-      const dt = 0.25;
-      for (let i = 0; i < s.length; i++) {
-        const a = W[i] * W[i] * (T[i] - s[i]) - 2 * ZETA[i] * W[i] * v[i];
-        v[i] += a * dt; s[i] += v[i] * dt;
-      }
-    }
-    out.push({ p: unpack(s, tg.p.mood), vy: v[9], vLean: v[0], x: tg.x });
+  // trạng thái phụ: [x thế giới, hông, vặn vai, cột sống, đầu, cổ tay trước, cổ tay sau, vạt áo]
+  const w2 = [0.95, 0.42, 0.62, 0.36, 0.42, 0.75, 0.75, 0.38], z2 = [0.95, 0.75, 0.55, 0.5, 0.5, 0.5, 0.5, 0.3];
+  let e: number[] = [], ve: number[] = [];
+  const reachOf = (p: Vec) => Math.max(-1, Math.min(1, Math.sin(rad(p[1])) * 0.6 + Math.sin(rad(p[2])) * 0.4 - Math.sin(rad(p[3])) * 0.3));
+  for (let i = 0; i < total * SUB; i++) {
+    const f = i / SUB, tg = target(f), T = pack(tg.p), ahead = target(Math.min(total - 1, f + 2)).x, cut = !i || snap.includes(f);
+    if (cut) { s = T.slice(); v = v.map(() => 0); }
+    for (let k = 0; k < s.length; k++) { v[k] += (W[k] * W[k] * (T[k] - s[k]) - 2 * ZETA[k] * W[k] * v[k]) * dt; s[k] += v[k] * dt; }
+    const vx = cut ? 0 : ve[0];
+    const E = [ahead, clampA(s[0] * 0.55, 26) + (tg.p.hx ?? 0), reachOf(T) * 15, clampA(-v[0] * 2.2, 16), s[0] * 0.18 - clampA(v[0] * 2.5, 16), clampA(-v[2] * 1.6, 42), clampA(-v[4] * 1.6, 42), clampA(-(vx * 0.7 + v[0] * 1.8), 20)];
+    if (cut) { e = E.slice(); e[0] = tg.x; ve = E.map(() => 0); }
+    for (let k = 0; k < E.length; k++) { ve[k] += (w2[k] * w2[k] * (E[k] - e[k]) - 2 * z2[k] * w2[k] * ve[k]) * dt; e[k] += ve[k] * dt; }
+    const p = unpack(s, tg.p.mood);
+    // cẳng tay, cẳng chân bị kéo trễ theo bắp tay, đùi: vung như roi
+    p.aF[1] -= clampA(v[1] * 1.5, 34); p.aB[1] -= clampA(v[3] * 1.3, 30); p.lF[1] -= clampA(v[5] * 0.9, 26); p.lB[1] -= clampA(v[7] * 0.9, 26);
+    Object.assign(p, { hx: e[1], tw: e[2], sp: e[3], hd: e[4], wF: e[5], wB: e[6], hem: e[7], st: 1 + Math.min(0.14, Math.max(0, Math.abs(v[2]) + Math.abs(v[1]) - 8) * 0.006) });
+    out.push({ p, vy: v[9], vLean: v[0], x: e[0] });
   }
   return out;
 }
 
-
 // ---------- chân bám đất: bàn chân đứng yên trên mặt đất, đầu gối tự gập (IK 2 khớp), di chuyển thì bước từng chân ----------
-function ik(h: { x: number; y: number }, t: { x: number; y: number }, l1 = L1, l2 = L2): [number, number] {
+export function ik(h: { x: number; y: number }, t: { x: number; y: number }, l1 = L1, l2 = L2): [number, number] {
   const dx = t.x - h.x, dy = t.y - h.y;
   const d = Math.max(5, Math.min(l1 + l2 - 0.01, Math.hypot(dx, dy)));
   const th = Math.atan2(dx, dy) * 180 / Math.PI;
@@ -285,11 +299,11 @@ function ik(h: { x: number; y: number }, t: { x: number; y: number }, l1 = L1, l
   const kx = h.x + Math.sin(rad(thigh)) * l1, ky = h.y + Math.cos(rad(thigh)) * l1;
   return [thigh, Math.atan2(t.x - kx, t.y - ky) * 180 / Math.PI];
 }
-export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: number, foot: 0 | 1) => boolean, stepFrames = 5, thresh = 30): Track {
+export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: number, foot: 0 | 1) => boolean, stepFrames = 6.5, thresh = 38): Track {
   const st = [0, 1].map(() => ({ planted: NaN, from: 0, to: 0, start: -99, active: false }));
-  return T.map((fr, f) => {
-    const J = joints(fr.p);
-    const fk = [J.lF[2], J.lB[2]];
+  return T.map((fr, i) => {
+    const f = i / SUB, J = joints(fr.p), J0 = joints({ ...fr.p, hx: 0 });      // chỗ đặt chân không phụ thuộc hông đang lắc
+    const fk = [J0.lF[2], J0.lB[2]];
     const hips = [J.lF[0], J.lB[0]];
     const res: [number, number][] = [fr.p.lF, fr.p.lB];
     for (const k of [0, 1] as const) {
@@ -300,11 +314,11 @@ export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: n
       if (!S.active && !other.active && Math.abs(desired - S.planted) > thresh) {
         S.active = true; S.start = f; S.from = S.planted; 
         // đoán chỗ thân sẽ tới để đặt chân đón trước, nhờ vậy đi nhanh chân vẫn không bị kéo lê
-        const ahead = T[Math.min(T.length - 1, f + stepFrames)].x - fr.x;
+        const ahead = T[Math.min(T.length - 1, Math.round(i + stepFrames * SUB))].x - fr.x;
         S.to = desired + ahead * 1.5;
       }
       let wx = S.planted, lift = 0;
-      if (S.active) { const t = (f - S.start) / stepFrames, e = t * t * (3 - 2 * t); wx = S.from + (S.to - S.from) * e; lift = Math.sin(Math.PI * t) * 24 * scale; }
+      if (S.active) { const t = (f - S.start) / stepFrames, e = t * t * (3 - 2 * t); wx = S.from + (S.to - S.from) * e; lift = Math.sin(Math.PI * t) ** 1.2 * 20 * scale; }
       const target = { x: (wx - fr.x) / (face * scale), y: -lift / scale };
       res[k] = ik(hips[k], target);
     }
@@ -315,12 +329,8 @@ export function plantFeet(T: Track, face: 1 | -1, scale: number, grounded: (f: n
 
 // tư thế ở thời điểm lẻ: nội suy giữa hai frame của track
 export function sample(T: Track, t: number) {
-  const n = T.length - 1, i = Math.max(0, Math.min(n, Math.floor(t))), j = Math.min(n, i + 1), u = Math.max(0, Math.min(1, t - i));
-  const a = T[i], b = T[j];
-  if (u === 0 || i === j) return a;
-  const m = (x: number, y: number) => x + (y - x) * u;
-  const m2 = (x: [number, number], y: [number, number]): [number, number] => [m(x[0], y[0]), m(x[1], y[1])];
-  return { x: m(a.x, b.x), vy: m(a.vy, b.vy), vLean: m(a.vLean, b.vLean),
-    p: { lean: m(a.p.lean, b.p.lean), aF: m2(a.p.aF, b.p.aF), aB: m2(a.p.aB, b.p.aB), lF: m2(a.p.lF, b.p.lF), lB: m2(a.p.lB, b.p.lB),
-         y: m(a.p.y ?? 0, b.p.y ?? 0), rot: m(a.p.rot ?? 0, b.p.rot ?? 0), mood: u < 0.5 ? a.p.mood : b.p.mood } };
+  const n = T.length - 1, k = Math.max(0, Math.min(n, t * SUB)), i = Math.floor(k), a = T[i], b = T[Math.min(n, i + 1)], u = k - i;
+  const m = (x = 0, y = 0) => x + (y - x) * u, m2 = (x: [number, number], y: [number, number]): [number, number] => [m(x[0], y[0]), m(x[1], y[1])], q = a.p, r = b.p;
+  return { x: m(a.x, b.x), vy: m(a.vy, b.vy), vLean: m(a.vLean, b.vLean), p: { lean: m(q.lean, r.lean), aF: m2(q.aF, r.aF), aB: m2(q.aB, r.aB), lF: m2(q.lF, r.lF), lB: m2(q.lB, r.lB), y: m(q.y, r.y), rot: m(q.rot, r.rot),
+    hx: m(q.hx, r.hx), tw: m(q.tw, r.tw), sp: m(q.sp, r.sp), hd: m(q.hd, r.hd), wF: m(q.wF, r.wF), wB: m(q.wB, r.wB), st: m(q.st, r.st), hem: m(q.hem, r.hem), mood: u < 0.5 ? q.mood : r.mood } as Pose };
 }

@@ -3,7 +3,7 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import { Fighter, Pose, TEO, TUN, fistWorld, joints, sample } from "./vo";
-import { Arc, C, Charge, Energy, FONT, G, HIT, HOLD, LAT, Manga, S0, S1, SC, SHAKE, Spark, SpeedLines, Stars, TEO_T, TUN_T, Title, camAt, rnd, sceneT } from "./DemoVo";
+import { Arc, C, Charge, HI, Energy, FONT, G, HIT, HOLD, LAT, Manga, S0, S1, SC, SHAKE, Spark, SpeedLines, Stars, TEO_T, TUN_T, Title, camAt, rnd, sceneT } from "./DemoVo";
 import { Bone, Cam3, makeCamera, project, world } from "./world3d";
 
 // góc quay quanh võ sĩ: yaw (vòng ngang), pitch (cao thấp), nối với CAM 2D cũ (tâm, zoom, nghiêng)
@@ -101,16 +101,16 @@ function Frame({ f }: { f: number }) {
 }
 
 export const Demo3D: React.FC = () => {
-  const f = useCurrentFrame(), s = sceneT(f), si = Math.floor(s + 1e-6);
+  const f = useCurrentFrame() / HI, s = sceneT(f), si = Math.floor(s + 1e-6);
   // số mẫu nhoè theo tốc độ: đoạn êm 1–2 mẫu cho nhanh, đoạn mạnh nhiều mẫu
-  const N = si >= HIT && si < HIT + HOLD ? 1 : s >= HIT && s < 308 ? 6 : (s >= 75 && s < 200) || s >= 400 && s < 414 ? 4 : s < 45 || (s >= S0 && s < HIT) ? 3 : 2;
+  const N = si >= HIT && si < HIT + HOLD ? 1 : s >= HIT && s < 308 ? 4 : (s >= 75 && s < 200) || s < 12 ? 2 : s >= S1 && s < HIT ? 3 : 1;
   const filter = si === HIT ? "invert(1) grayscale(1) contrast(4)" : si === HIT + 1 ? "grayscale(1) contrast(5)" : "none";
   return <AbsoluteFill style={{ background: "#1d1a1f" }}>
     <svg width={0} height={0} style={{ position: "absolute" }}><defs><filter id="aura" x="-60%" y="-40%" width="220%" height="180%">
       <feMorphology in="SourceAlpha" operator="dilate" radius={9 + 3 * Math.sin(s * 0.9)} result="d" /><feGaussianBlur in="d" stdDeviation={10} result="b" />
       <feFlood floodColor="#ffd21f" /><feComposite in2="b" operator="in" result="g" /><feMerge><feMergeNode in="g" /><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter></defs></svg>
-    <AbsoluteFill style={{ filter }}>{Array.from({ length: N }, (_, i) => <AbsoluteFill key={i} style={{ opacity: 1 / (i + 1) }}><Frame f={f + (i / N) * 0.55} /></AbsoluteFill>)}</AbsoluteFill>
+    <AbsoluteFill style={{ filter }}>{Array.from({ length: N }, (_, i) => <AbsoluteFill key={i} style={{ opacity: 1 / (i + 1) }}><Frame f={f + (i / N) * 0.36} /></AbsoluteFill>)}</AbsoluteFill>
     {f >= S0 && s < S1 && <><div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 96, background: "#000" }} /><div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 96, background: "#000" }} /></>}
     {s < 408 && <div style={{ position: "absolute", left: 28, bottom: 24, fontFamily: FONT, fontWeight: 800, fontSize: 30, color: "#fff", background: "rgba(29,26,31,0.75)", borderRadius: 14, padding: "8px 18px" }}>Nhân vật 2D · Cảnh 3D</div>}
   </AbsoluteFill>;

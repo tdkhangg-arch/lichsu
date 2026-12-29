@@ -1,9 +1,9 @@
 // Demo 15 giây "Tèo đấu Tũn": thử góc máy, máy quay ảo, vệt mờ, impact frame, rung, sóng xung kích, whip pan, bụi, mảnh văng.
 import React from "react";
 import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
-import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld, springTrack, plantFeet, sample, joints } from "./vo";
+import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld, springTrack, plantFeet, sample, joints, ik, SUB, Track } from "./vo";
 
-export const FPS = 30, SCENE = 450, TOTAL = 466;   // SCENE = thời gian cảnh, TOTAL = sau khi kéo dài slow-motion
+export const HI = 2, FPS = 30, SCENE = 450, TOTAL = 466;   // SCENE = thời gian cảnh, TOTAL = sau khi kéo dài slow-motion
 export const G = 860;           // mặt đất trong toạ độ cảnh
 export const SC = 1.55;         // tỉ lệ võ sĩ
 export const S0 = 250, S1 = 258, SLOW = 3;   // đoạn slow-motion (thời gian cảnh)
@@ -17,46 +17,57 @@ const run = (from: number, to: number, x0: number, x1: number): Key[] => {
   for (let f = from; f <= to; f += 5) ks.push({ f, p: (f - from) / 5 % 2 ? P.chay2 : P.chay1, x: x0 + (x1 - x0) * (f - from) / (to - from), e: lin });
   return ks;
 };
+const DA: Pose = { ...P.thu, lean: -4, aF: [-22, 108], aB: [48, 150], y: 12, mood: "gian" };       // lấy đà: thu tay, ngả sau, chùng gối
 const TEO_K: Key[] = [
-  { f: 0, p: P.thu, x: 600 }, { f: 74, p: P.thuThap, x: 600 },
-  ...run(78, 108, 600, 800),
-  { f: 110, p: P.thu, x: 800 }, { f: 114, p: P.thuTay, x: 795, e: outQ }, { f: 124, p: P.thuTay, x: 790 },
-  { f: 128, p: P.dam, x: 815, e: outB }, { f: 134, p: P.thu, x: 805 }, { f: 140, p: P.dam, x: 830, e: outB }, { f: 147, p: P.thu, x: 815 },
-  { f: 162, p: P.thu, x: 790 }, { f: 168, p: { ...P.cuiNe, y: 52, lean: 48 }, x: 690, e: outQ }, { f: 194, p: { ...P.cuiNe, y: 52, lean: 48 }, x: 695 },
-  { f: 204, p: P.laydo, x: 720, e: outQ }, { f: 252, p: { ...P.laydo, y: 36, lean: 34 }, x: 710, e: lin },
-  { f: 257, p: { ...P.laydo, y: 24, lean: 36 }, x: 790, e: inQ }, { f: HIT, p: P.mocLen, x: 935, e: outQ }, { f: HIT + 18, p: { ...P.mocLen, y: -10 }, x: 960 },
+  { f: 0, p: P.thu, x: 600 }, { f: 74, p: P.thuThap, x: 600 }, { f: 75, p: P.thuThap, x: 380 },
+  ...run(78, 108, 380, 770),
+  { f: 110, p: P.thu, x: 800 }, { f: 114, p: P.thuTay, x: 795, e: outQ }, { f: 120, p: P.thuTay, x: 785 }, { f: 125, p: DA, x: 785 },
+  { f: 129, p: P.dam, x: 815, e: outB }, { f: 132, p: P.dam, x: 818 }, { f: 137, p: DA, x: 802 }, { f: 141, p: P.dam, x: 830, e: outB }, { f: 145, p: P.dam, x: 832 }, { f: 152, p: P.thu, x: 815 },
+  { f: 162, p: P.thu, x: 790 }, { f: 168, p: { ...P.cuiNe, y: 52, lean: 48 }, x: 640, e: outQ }, { f: 194, p: { ...P.cuiNe, y: 52, lean: 48 }, x: 640 },
+  { f: 204, p: P.laydo, x: 690, e: outQ }, { f: 252, p: { ...P.laydo, y: 36, lean: 34 }, x: 678, e: lin },
+  { f: 257, p: { ...P.laydo, y: 24, lean: 36 }, x: 755, e: inQ }, { f: HIT, p: P.mocLen, x: 920, e: outQ }, { f: HIT + 18, p: { ...P.mocLen, y: -10 }, x: 960 },
   { f: 300, p: P.thu, x: 990 }, { f: 330, p: P.thang, x: 990, e: outB }, { f: 372, p: P.thang, x: 990 },
   { f: 382, p: P.dung, x: 990 }, { f: 400, p: P.dung, x: 1150, e: lin }, { f: 410, p: { ...P.dam, mood: "cuoi" }, x: 1155, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi" }, x: 1155 },
 ];
 const TUN_K: Key[] = [
-  { f: 0, p: P.thu, x: 1320 }, { f: 74, p: P.thuThap, x: 1320 },
-  ...run(78, 108, 1320, 1120),
-  { f: 110, p: P.thu, x: 1120 }, { f: 116, p: P.dam, x: 1095, e: outB }, { f: 124, p: P.thu, x: 1115 },
-  { f: 130, p: P.nguaNe, x: 1135, e: outQ }, { f: 152, p: P.nguaNe, x: 1145 }, { f: 160, p: P.thu, x: 1125 },
+  { f: 0, p: P.thu, x: 1320 }, { f: 74, p: P.thuThap, x: 1320 }, { f: 75, p: P.thuThap, x: 1540 },
+  ...run(78, 108, 1540, 1150),
+  { f: 109, p: P.thu, x: 1120 }, { f: 113, p: DA, x: 1128 }, { f: 117, p: P.dam, x: 1095, e: outB }, { f: 120, p: P.dam, x: 1096 }, { f: 127, p: P.thu, x: 1115 },
+  { f: 131, p: P.nguaNe, x: 1135, e: outQ }, { f: 152, p: P.nguaNe, x: 1145 }, { f: 160, p: P.thu, x: 1125 },
   { f: 168, p: P.daLayDa, x: 1125, e: inQ }, { f: 176, p: P.daXoay, x: 1100, e: Easing.out(Easing.exp) }, { f: 186, p: P.daXoay, x: 1100 }, { f: 196, p: P.thu, x: 1115 },
   { f: 210, p: { ...P.thu, mood: "soc" }, x: 1115 }, { f: 252, p: { ...P.thu, mood: "soc" }, x: 1115 }, { f: HIT - 1, p: { ...P.thu, mood: "soc" }, x: 1115 },
   { f: HIT, p: { ...P.bay, rot: 0, y: -10 }, x: 1120, e: lin },
   { f: 280, p: { ...P.bay, rot: 170, y: -150 }, x: 1430, e: lin }, { f: 299, p: { ...P.bay, rot: 340, y: 10 }, x: 1715, e: lin },
   { f: 306, p: { ...P.ngoi, mood: "dau", rot: 360 }, x: 1730 }, { f: 340, p: { ...P.ngoi, rot: 360 }, x: 1730 },
-  { f: 372, p: { ...P.dungDay, rot: 360 }, x: 1730 }, { f: 382, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1730 }, { f: 400, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1530, e: lin },
+  { f: 356, p: { ...P.dungDay, lean: 46, aF: [38, 30], aB: [30, 25], y: 48, rot: 360 }, x: 1728 }, { f: 372, p: { ...P.dungDay, rot: 360 }, x: 1730 }, { f: 382, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1730 }, { f: 400, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1530, e: lin },
   { f: 410, p: { ...P.dam, mood: "cuoi", rot: 360 }, x: 1525, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi", rot: 360 }, x: 1525 },
 ];
 
 // tư thế đích = khung khoá + chu kỳ chạy liên tục + thở/lắc nhẹ khi đứng
-const RUN = [78, 108];
+const RUN = [78, 108], CYC = 13;
+const runPhase = (f: number, ph: number) => (f - RUN[0]) / CYC + ph / 6;
 function target(keys: Key[], f: number, ph: number) {
   const r = poseAt(keys, f);
   let p = { ...r.p };
-  if (f >= RUN[0] && f < RUN[1]) {
-    const a = (f - RUN[0]) / 10 * Math.PI * 2 + ph, s = Math.sin(a), c = Math.cos(a);
-    p = { ...P.chay1, aF: [10 - 55 * s, 70 - 50 * s], aB: [10 + 55 * s, 70 + 50 * s], lF: [5 + 42 * s, -40 + 35 * c - 20 * s], lB: [5 - 42 * s, -40 - 35 * c + 20 * s], y: -6 - 6 * Math.abs(c), lean: 26 + 3 * c, mood: "quyet" };
+  if (f >= RUN[0] && f < RUN[1]) {                // chạy: tay đánh ngược pha chân, người nảy theo bước (chân: runLegs)
+    const a = runPhase(f, ph) * Math.PI * 2, s = Math.cos(a);
+    p = { ...P.chay1, aF: [2 - 52 * s, 78 - 40 * s], aB: [2 + 52 * s, 78 + 40 * s], y: 2 - 9 * Math.sin(2 * a - 0.6), lean: 24 + 3 * Math.sin(2 * a), mood: "quyet" };
   } else if (f >= 382 && f < 402) {                 // đi bộ: tay đánh nhẹ, người nhún theo bước (chân do IK bước)
-    const a = (f - 382) / 12 * Math.PI * 2 + ph, s = Math.sin(a);
-    p = { ...p, aF: [12 + 22 * s, 18 + 18 * s], aB: [12 - 22 * s, 18 - 18 * s], y: -3 * Math.abs(Math.cos(a)), lean: 6 + 2 * Math.cos(2 * a) };
+    const a = (f - 382) / 13 * Math.PI * 2 + ph, s = Math.sin(a);
+    p = { ...p, aF: [8 + 24 * s, 20 + 20 * s], aB: [8 - 24 * s, 20 - 20 * s], y: 3 - 3 * Math.cos(2 * a), lean: 6 + 2 * Math.cos(2 * a), hx: 4 * Math.sin(2 * a) };
+  } else if (f >= HIT && f < 299 && p.rot) {        // văng đi: tay chân quờ quạng
+    p.aF = [p.aF[0] + 30 * Math.sin(f * 0.55), p.aF[1] + 38 * Math.sin(f * 0.55 - 0.9)]; p.aB = [p.aB[0] + 34 * Math.sin(f * 0.5 + 2), p.aB[1] + 40 * Math.sin(f * 0.5 + 1.1)];
+    p.lF = [p.lF[0] + 24 * Math.sin(f * 0.45 + 1), p.lF[1] + 30 * Math.sin(f * 0.45)]; p.lB = [p.lB[0] - 24 * Math.sin(f * 0.45 + 1), p.lB[1] - 30 * Math.sin(f * 0.45)];
   } else {
-    p.y = (p.y ?? 0) + 2.2 * Math.sin(f * 0.17 + ph);
-    p.lean += 1.6 * Math.sin(f * 0.11 + ph);
-    p.aF = [p.aF[0] + 2 * Math.sin(f * 0.13 + ph), p.aF[1]];
+    // thủ thế thì nhún nhảy đổi trọng tâm như võ sĩ thật; tư thế khác chỉ thở nhẹ
+    const g = Math.exp(-(((p.aF[0] - 36) / 14) ** 2)) * (p.rot && p.rot !== 360 ? 0 : 1), w = f * 0.4 + ph * 1.7;
+    p.y = (p.y ?? 0) + 2 * Math.sin(f * 0.15 + ph) + g * (8 + 5.5 * Math.sin(w));
+    p.hx = g * 8 * Math.sin(w / 2);
+    p.lean += 1.6 * Math.sin(f * 0.11 + ph) + g * 3 * Math.sin(w / 2 + 0.6);
+    p.aF = [p.aF[0] + (2 + 6 * g) * Math.sin(w / 2 - 0.5), p.aF[1] + 7 * g * Math.sin(w - 0.9)];
+    p.aB = [p.aB[0] + (2 + 5 * g) * Math.sin(w / 2 + 0.9), p.aB[1] + 6 * g * Math.sin(w + 0.4)];
+    if (p.lean < -25) { p.aF = [p.aF[0] + 26 * Math.sin(f * 0.62), p.aF[1] + 30 * Math.sin(f * 0.62 - 0.8)]; p.aB = [p.aB[0] + 26 * Math.sin(f * 0.62 + 2.4), p.aB[1] + 30 * Math.sin(f * 0.62 + 1.6)]; p.lean += 4 * Math.sin(f * 0.31); }      // ngửa né: quạt tay giữ thăng bằng
+    if (keys === TEO_K && f >= 326 && f < 376) { const h = Math.sin(f * 0.42); p.y = 7 + 8 * h; p.aF = [p.aF[0] + 10 * h, p.aF[1] + 12 * Math.sin(f * 0.42 - 0.7)]; }      // ăn mừng: nhún, lắc nắm tay
   }
   return { p, x: r.x };
 }
@@ -66,14 +77,29 @@ const TEO_S = springTrack(f => target(TEO_K, ft(f), 0), SCENE, [45, 75, 200]);
 const TUN_S = springTrack(f => target(TUN_K, ft(f), 1.7), SCENE, [45, 75, 200]);
 // chân bám đất khi đứng/đánh trên mặt đất; khi chạy, nhảy, bay, đá thì để chân theo động tác
 const onGround = (T: typeof TEO_S, air: [number, number][]) => (f: number, foot: 0 | 1) => {
-  const p = T[f].p;
+  const p = T[Math.round(f * SUB)].p;
   if (f >= RUN[0] - 2 && f < RUN[1] + 2) return false;
   if (air.some(([a, b]) => f >= a && f < b)) return false;
   if (foot === 0 && p.lF[0] > 70) return false;        // chân đang đá
   return (p.y ?? 0) > -14 && Math.min(Math.abs(p.rot ?? 0), Math.abs((p.rot ?? 0) - 360)) < 4;
 };
-export const TEO_T = plantFeet(TEO_S, 1, SC, onGround(TEO_S, [[HIT - 3, HIT + 22]]));
-export const TUN_T = plantFeet(TUN_S, -1, SC, onGround(TUN_S, [[166, 190], [HIT, 306]]));
+// chân chạy: bàn chân chạm đất trước thân, đứng yên trên đất khi thân lướt qua, đạp ra sau rồi co gối đưa lên
+const STANCE = 0.38;
+function runLegs(T: Track, face: 1 | -1, ph: number): Track {
+  return T.map((fr, i) => {
+    const f = i / SUB, k = Math.max(0, Math.min(1, (f - RUN[0] + 2) / 4, (RUN[1] + 3 - f) / 5)); if (!k) return fr;
+    const v = Math.abs(T[Math.min(T.length - 1, i + 2)].x - T[Math.max(0, i - 2)].x) / (4 / SUB) / SC, half = v * CYC * STANCE / 2, J = joints(fr.p);
+    const path = (u0: number) => { const u = ((u0 % 1) + 1) % 1;
+      if (u < STANCE) return { x: half - 2 * half * u / STANCE, y: 0 };
+      const K = [[STANCE, -half, 0], [0.52, -half - 26, 30], [0.68, -18, 52], [0.86, half + 24, 26], [1, half, 0]]; let j = 0; while (u > K[j + 1][0]) j++;
+      const [a, b] = [K[j], K[j + 1]], t = (u - a[0]) / (b[0] - a[0]), P0 = K[Math.max(0, j - 1)], P3 = K[Math.min(4, j + 2)];
+      const cr = (q: number) => 0.5 * (2 * a[q] + (b[q] - P0[q]) * t + (2 * P0[q] - 5 * a[q] + 4 * b[q] - P3[q]) * t * t + (3 * a[q] - P0[q] - 3 * b[q] + P3[q]) * t ** 3); return { x: cr(1), y: -Math.max(0, cr(2)) }; };
+    const u = runPhase(f, ph), hx = (J.lF[0].x + J.lB[0].x) / 2, q1 = path(u), q2 = path(u + 0.5), bl = (o: [number, number], n: [number, number]): [number, number] => [o[0] + (n[0] - o[0]) * k, o[1] + (n[1] - o[1]) * k];
+    return { ...fr, p: { ...fr.p, lF: bl(fr.p.lF, ik(J.lF[0], { x: hx + q1.x, y: q1.y })), lB: bl(fr.p.lB, ik(J.lB[0], { x: hx + q2.x, y: q2.y })) } };
+  });
+}
+export const TEO_T = plantFeet(runLegs(TEO_S, 1, 0), 1, SC, onGround(TEO_S, [[HIT - 3, HIT + 22]]));
+export const TUN_T = plantFeet(runLegs(TUN_S, -1, 1.7), -1, SC, onGround(TUN_S, [[166, 190], [HIT, 306]]));
 
 // ---------- máy quay: [frame, tâm x, tâm y, zoom, xoay, cắt cảnh?] ----------
 type Cam = { f: number; cx: number; cy: number; z: number; r: number; cut?: boolean; e?: (t: number) => number };
