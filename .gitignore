@@ -5,3 +5,4 @@ __pycache__/
 episodes/*/*.mp4
 episodes/*/episode.timed.json
 node_modules/
+whatif/*/build/

@@ -53,3 +53,14 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
   shadow holds out a hand before the combined attack.
 - Every line has an expression note in `expr.py` (same order as `script.py`). New moods in `vo.tsx`: so, buon, khoc, kinh, gao, haha,
   nghi, diu, ngan, lecuoi, mong, docuoi. Sheets: `mood-sheet.jpg`, `gauge-scene.jpg` (code in `Cast.tsx`: `Gauge`, `MoodSheet`).
+
+## Giọng đọc phim 1 (đã thu 29/12/2026)
+- Bộ giọng chủ kênh duyệt: xem `PICK`/`AUDITION` trong `01-shadow/voices.py` (ElevenLabs eleven_v4, 1 take). 179/179 câu; 17,1 phút lời, ghép sát 18:46.
+- `cut_voices.py` cắt đoạn thu thành từng câu (`build/audio/NNN.wav`, git-ignored) và ghi `timing.json` (mốc từng chữ, dùng cho khẩu hình + phụ đề). `listen.py` ghép bản nghe cả phim.
+- File âm thanh gốc nằm trong flow "The Shadow - film voices" trên ElevenLabs; container mới thì tải lại từ đó, không thu lại.
+
+## Yêu cầu dựng hình của chủ kênh (29/12/2026)
+- Chuyển động mềm, có lấy đà, có trọng lượng; không được giống rô bốt/con rối.
+- Chiêu của từng nhân vật hoành tráng, có hook: phun lửa, đóng băng, bay lượn, lao xuống đáp đất nứt nền.
+- Nhà cửa/môi trường bị phá theo đúng kiểu từng chiêu (lửa cháy sập mái, băng phủ rồi vỡ, trọng lực lún nền nứt tường, chỉ cắt cột, tia nắng xuyên nhà); hư hại giữ nguyên đến hết trận.
+- Làm đoạn mẫu cho duyệt trước, rồi mới dựng cả phim.
