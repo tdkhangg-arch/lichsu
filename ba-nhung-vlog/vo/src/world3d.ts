@@ -125,10 +125,10 @@ export class World3D {
     // đống thùng giấy
     const cg = box(94, 94, 94), tape = box(96, 95, 18);
     const base = [[820, 0, 20], [920, 0, -30], [1022, 0, 30], [868, 95, 0], [970, 95, 5], [918, 190, 0], [850, 0, -130], [960, 0, -140], [905, 95, -130]];
-    base.forEach(([x, y, z], i) => { const m = mesh(cg, i % 2 ? "#d9a05a" : "#cf9450", 4, true), t = mesh(tape, "#f0d6a0", 0, true); m.add(t); m.rotation.order = "YXZ"; this.scene.add(m);
+    base.forEach(([x0, y, z], i) => { const x = x0 + 120, m = mesh(cg, i % 2 ? "#d9a05a" : "#cf9450", 4, true), t = mesh(tape, "#f0d6a0", 0, true); m.add(t); m.rotation.order = "YXZ"; this.scene.add(m);
       const vx = 230 + rnd(i) * 420, vy = 420 + rnd(i + 3) * 480, vz = (rnd(i + 11) - 0.36) * 900, g = 1900, T = (vy + Math.sqrt(vy * vy + 2 * g * y)) / g, vb = vy * 0.32 + 60, T2 = 2 * vb / g;
       const q = [Math.round((rnd(i + 21) - 0.5) * 6), Math.round((rnd(i + 31) - 0.5) * 6)], yaw0 = (rnd(i + 40) - 0.5) * 0.3, yaw1 = yaw0 + (rnd(i + 41) - 0.5) * 4;
-      this.upd.push(u => { const t = Math.max(0, (u - CRASH) / 30), A = T + T2, k = clamp(t / A), e = 1 - (1 - k) ** 1.6, tt = Math.min(t, T) + 0.45 * clamp(t - T, 0, T2);
+      this.upd.push(u => { const t = Math.max(0, (u - CRASH + 3) / 30), A = T + T2, k = clamp(t / A), e = 1 - (1 - k) ** 1.6, tt = Math.min(t, T) + 0.45 * clamp(t - T, 0, T2);
         const h = t < T ? y + vy * t - g * t * t / 2 : t < A ? vb * (t - T) - g * (t - T) ** 2 / 2 : 0;
         m.position.set(x + vx * tt, 47 + Math.max(0, h) + 22 * Math.sin(Math.PI * k), z + vz * tt); m.rotation.set(q[0] * Math.PI / 2 * e, yaw0 + (yaw1 - yaw0) * e, q[1] * Math.PI / 2 * e); }); });
   }
@@ -137,7 +137,7 @@ export class World3D {
     const stone = new THREE.DodecahedronGeometry(1, 0), puff = new THREE.IcosahedronGeometry(1, 2), stick = box(8, 60, 8);
     // sỏi bay lên khi gồng lực
     for (let i = 0; i < 26; i++) { const r = 9 + rnd(i) * 13, a = rnd(i + 50) * Math.PI * 2, R = 90 + rnd(i + 60) * 330, m = mesh(stone, "#a8683c", 0, true), o = new THREE.Mesh(stone, inkM); o.scale.setScalar(1 + 3.4 / r); o.layers.enable(1); m.add(o); m.scale.setScalar(r); this.scene.add(m);
-      this.upd.push(u => { m.visible = u > 214 && u < HIT; const k = clamp((u - 214 - rnd(i) * 14) / 34); m.position.set(-240 + Math.cos(a + u * 0.012) * R, r * 0.6 + k * (30 + rnd(i + 8) * (Math.sin(a) > -0.25 ? 70 : 330)) + 7 * Math.sin(u * 0.4 + i), Math.sin(a + u * 0.012) * R * 0.8); m.rotation.set(u * 0.07 + i, u * 0.05, 0); }); }
+      this.upd.push(u => { m.visible = u > 214 && u < HIT; const k = clamp((u - 214 - rnd(i) * 14) / 34); m.position.set(-240 + Math.cos(a + u * 0.012) * R, r * 0.6 + k * (30 + rnd(i + 8) * (Math.sin(a + 3) > -0.3 ? 60 : 330)) + 7 * Math.sin(u * 0.4 + i), Math.sin(a + u * 0.012) * R * 0.8); m.rotation.set(u * 0.07 + i, u * 0.05, 0); }); }
     // đá văng ở cú móc, vài viên bay sát ống kính
     for (let i = 0; i < 38; i++) { const r = 12 + rnd(i + 70) * 26, m = mesh(stone, i % 3 ? "#c07a48" : "#8f5836", 0, true), o = new THREE.Mesh(stone, inkM); o.scale.setScalar(1 + 4 / r); o.layers.enable(1); m.add(o); m.scale.set(r, r * 0.8, r); this.scene.add(m);
       const a = rnd(i + 80) * Math.PI * 2, v = 220 + rnd(i + 90) * 620, vx = Math.cos(a) * v, vz = Math.sin(a) * v * (i % 7 === 0 ? 1.7 : 1), vy = 520 + rnd(i + 100) * 850, g = 1900, T = 2 * vy / g;
