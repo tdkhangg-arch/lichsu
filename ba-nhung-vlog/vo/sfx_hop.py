@@ -25,7 +25,7 @@ def twang(f, d=0.7): return np.sin(2 * np.pi * f * t_(d) + 4 * np.exp(-t_(d) * 9
 def hit(s, g=1.0, big=1.0): put(s, boom(1.2 * big), g); put(s, thump(105, 0.4), 1.2 * g); put(s, crack(), 0.8 * g)
 # --- ROOK
 put(12, hum(tm(12), tm(33), 70, 190, 0.02, 0.5), 0.6); put(14, fire(D(14, 34), 0.35)); put(33, whoosh(0.5, 200, 3000), 1.2); put(34, bassdrop(0.9), 0.8); put(34, fire(D(34, 74), 1.0)); put(35, boom(0.9), 0.7); put(36, wind(tm(36), tm(76), 0.5))
-put(78, whoosh(0.5, 300, 5000), 0.9); hit(86, 1.0); put(88, whoosh(0.5, 2500, 300), 0.7); hit(100, 0.8); put(104, fade(lp(noise(D(104, 128)), 260) * 5, 0.05, 0.4), 0.8); rubble(106, 128, 40, 0.8); crackle(40, 260, 170, 0.35); put(74, fire(D(74, 128), 0.35)); put(128, fade(fire(D(128, 254), 0.14), 0.3, 1.5))
+put(78, whoosh(0.5, 300, 5000), 0.9); hit(86, 1.0); put(88, whoosh(0.5, 2500, 300), 0.7); hit(100, 0.8); put(98, fade(lp(noise(D(98, 128)), 260) * 5, 0.05, 0.4), 0.8); rubble(106, 128, 40, 0.8); crackle(40, 260, 170, 0.35); put(74, fire(D(74, 128), 0.35)); put(128, fade(fire(D(128, 254), 0.14), 0.3, 1.5))
 # --- ISOLDE
 put(138, whoosh(0.5, 2000, 8000), 0.5); put(154, thump(80, 0.4), 1.2); put(154, crack(), 0.9)
 for i in range(26): put(155 + i, bp(noise(0.09), 1800, 9000) * env(int(0.09 * SR), 0.0005, 0.025) * 2, 0.55); put(155 + i, sweep(1400 + i * 90, 2600 + i * 90, 0.08, 0.03), 0.25)
