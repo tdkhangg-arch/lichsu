@@ -52,7 +52,7 @@ def pop():                  return sweep(500, 1200, 0.1, 0.04) * 0.8
 HIT = 260
 put(10, bassdrop(0.8), 0.7); put(8, whoosh(0.3, 400, 5000), 0.7); put(10, crack(), 0.4)        # chữ đập vào
 put(45, shing(), 0.7)                                                                             # cận mắt
-for fr in range(78, 109, 5): put(fr, step(), 0.9); put(fr + 2, step(), 0.7)                       # chạy
+for k in range(5): put(78 + 6.5 * k, step(), 0.9); put(80.8 + 6.5 * k, step(), 0.7)                       # chạy
 put(78, whoosh(1.0, 200, 1800), 0.5)
 put(114, whoosh(0.2, 500, 4000), 0.6); put(118, clack(), 1.0); put(118, thump(), 0.6)              # chặn đòn
 put(126, whoosh(0.18, 700, 5000), 0.8); put(129, thump(140, 0.2), 0.8); put(129, click(), 0.8)      # đấm 1
