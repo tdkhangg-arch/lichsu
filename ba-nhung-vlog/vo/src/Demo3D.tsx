@@ -22,7 +22,7 @@ function bonesOf(p: Pose, x: number, face: 1 | -1): Bone[] {
   const J = joints(p), r = (p.rot ?? 0) * Math.PI / 180;
   const w = (q: { x: number; y: number }): [number, number] => { const dx = q.x - J.hip.x, dy = q.y - J.hip.y; return [x + face * (J.hip.x + dx * Math.cos(r) - dy * Math.sin(r)) * SC, G + (J.hip.y + dx * Math.sin(r) + dy * Math.cos(r)) * SC]; };
   const L = (l: { x: number; y: number }[], k: number): Bone[] => [{ a: w(l[0]), b: w(l[1]), r: k }, { a: w(l[1]), b: w(l[2]), r: k * 0.75 }];
-  return [{ a: w(J.head), b: w(J.head), r: 76 }, { a: w(J.hip), b: w(J.sh), r: 38 }, ...L(J.aF, 14), ...L(J.aB, 14), ...L(J.lF, 16), ...L(J.lB, 16)];
+  return [{ a: w(J.head), b: w(J.head), r: 64 }, { a: w(J.hip), b: w(J.sh), r: 38 }, ...L(J.aF, 14), ...L(J.aB, 14), ...L(J.lF, 16), ...L(J.lB, 16)];
 }
 
 const cvs: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1920, height: 1080 };
@@ -48,7 +48,7 @@ function View({ s, c, children }: { s: number; c: Cam3; children?: (at: (x: numb
       <g transform={bb(tun.x)}><Arc T={TUN_T} s={s} a={112} b={118} face={-1} c2="#ff8a5a" w={24} /><Arc T={TUN_T} s={s} a={169} b={177} face={-1} foot n={9} w={40} c2="#ff5a4a" /></g>
       <g transform={bb(teo.x)}><g filter={aura ? "url(#aura)" : undefined}><Fighter noShadow look={TEO} p={teo.p} x={teo.x} y={G} face={1} scale={SC} f={si} glow={glow} vy={teo.vy} headLag={teo.vLean} /></g></g>
       <g transform={bb(tun.x)}><g style={{ filter: night }}><Fighter noShadow look={TUN} p={tun.p} x={tun.x} y={G} face={-1} scale={SC} f={si} vy={tun.vy} headLag={tun.vLean}
-        hitSquash={s >= HIT && s < HIT + HOLD ? 0.16 : s >= 300 && s < 305 ? 0.18 * (305 - s) / 5 : 0} /></g><Stars f={s} x={1730} y={G - 340} /></g>
+        hitSquash={s >= HIT && s < HIT + HOLD ? 0.16 : s >= 300 && s < 305 ? 0.18 * (305 - s) / 5 : 0} /></g><Stars f={s} x={1712} y={G - 300} /></g>
       <g transform={bb(teo.x)}><Energy s={s} x={fist.x} y={fist.y} /><Charge f={s} x={fist.x} y={fist.y} />
         <Spark f={s} x={fist.x + 40} y={fist.y} start={129} /><Spark f={s} x={fist.x + 40} y={fist.y} start={141} /><Spark f={s} x={1340} y={G - 250} start={410} /></g>
       <g transform={bb(1060)}><Spark f={s} x={1060} y={G - 330} start={HIT} big /></g>

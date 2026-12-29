@@ -10,7 +10,7 @@ const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const opts = { serveUrl, id: process.env.COMP || "BaNhung-Vo-Demo", browserExecutable, chromiumOptions: { gl: "swangle" }, timeoutInMilliseconds: 180000 };
 const composition = await selectComposition(opts);
 if (mode === "still") {
-  for (const f of frames) await renderStill({ ...opts, composition, frame: Number(f), output: `out/still-${f}.jpg`, imageFormat: "jpeg", scale: 0.5 });
+  for (const f of frames) await renderStill({ ...opts, composition, frame: Number(f), output: `out/still-${f}.jpg`, imageFormat: "jpeg", scale: Number(process.env.SCALE || 0.5) });
 } else {
   await renderMedia({ ...opts, composition, codec: "h264", outputLocation: process.env.OUT || "out/demo-silent.mp4", concurrency: Number(process.env.CC || 4), frameRange: process.env.TO ? [Number(process.env.FROM || 0), Number(process.env.TO)] : null, timeoutInMilliseconds: 180000, muted: true });
 }

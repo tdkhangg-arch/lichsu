@@ -26,7 +26,7 @@ const TEO_K: Key[] = [
   { f: 204, p: P.laydo, x: 720, e: outQ }, { f: 252, p: { ...P.laydo, y: 36, lean: 34 }, x: 710, e: lin },
   { f: 257, p: { ...P.laydo, y: 24, lean: 36 }, x: 790, e: inQ }, { f: HIT, p: P.mocLen, x: 935, e: outQ }, { f: HIT + 18, p: { ...P.mocLen, y: -10 }, x: 960 },
   { f: 300, p: P.thu, x: 990 }, { f: 330, p: P.thang, x: 990, e: outB }, { f: 372, p: P.thang, x: 990 },
-  { f: 382, p: P.dung, x: 990 }, { f: 400, p: P.dung, x: 1125, e: lin }, { f: 410, p: { ...P.dam, mood: "cuoi" }, x: 1130, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi" }, x: 1130 },
+  { f: 382, p: P.dung, x: 990 }, { f: 400, p: P.dung, x: 1150, e: lin }, { f: 410, p: { ...P.dam, mood: "cuoi" }, x: 1155, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi" }, x: 1155 },
 ];
 const TUN_K: Key[] = [
   { f: 0, p: P.thu, x: 1320 }, { f: 74, p: P.thuThap, x: 1320 },
@@ -38,8 +38,8 @@ const TUN_K: Key[] = [
   { f: HIT, p: { ...P.bay, rot: 0, y: -10 }, x: 1120, e: lin },
   { f: 280, p: { ...P.bay, rot: 170, y: -150 }, x: 1430, e: lin }, { f: 299, p: { ...P.bay, rot: 340, y: 10 }, x: 1715, e: lin },
   { f: 306, p: { ...P.ngoi, mood: "dau", rot: 360 }, x: 1730 }, { f: 340, p: { ...P.ngoi, rot: 360 }, x: 1730 },
-  { f: 372, p: { ...P.dungDay, rot: 360 }, x: 1730 }, { f: 382, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1730 }, { f: 400, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1555, e: lin },
-  { f: 410, p: { ...P.dam, mood: "cuoi", rot: 360 }, x: 1550, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi", rot: 360 }, x: 1550 },
+  { f: 372, p: { ...P.dungDay, rot: 360 }, x: 1730 }, { f: 382, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1730 }, { f: 400, p: { ...P.dung, mood: "cuoi", rot: 360 }, x: 1530, e: lin },
+  { f: 410, p: { ...P.dam, mood: "cuoi", rot: 360 }, x: 1525, e: outB }, { f: 450, p: { ...P.dam, mood: "cuoi", rot: 360 }, x: 1525 },
 ];
 
 // tư thế đích = khung khoá + chu kỳ chạy liên tục + thở/lắc nhẹ khi đứng
@@ -295,7 +295,7 @@ function World({ s, c, sx = 0, sy = 0 }: { s: number; c: C; sx?: number; sy?: nu
     <Energy s={s} x={fist.x} y={fist.y} /><Charge f={s} x={fist.x} y={fist.y} />
     <Spark f={s} x={fistT.x - 24} y={fistT.y} start={118} /><Spark f={s} x={fist.x + 40} y={fist.y} start={129} /><Spark f={s} x={fist.x + 40} y={fist.y} start={141} />
     <Spark f={s} x={1060} y={G - 330} start={HIT} big /><Spark f={s} x={1700} y={G - 120} start={300} big /><Spark f={s} x={1345} y={G - 250} start={410} />
-    <Stars f={s} x={1730} y={G - 340} />
+    <Stars f={s} x={1712} y={G - 300} />
   </g>;
 }
 
