@@ -4,6 +4,7 @@ import { DemoVo, FPS, HI, TOTAL } from "./DemoVo";
 import { Demo3D } from "./Demo3D";
 import { Bay, BAY } from "./Bay";
 import { CastSheet, SchoolSheet, ZeroSheet, MoodSheet, GaugeScene } from "./Cast";
+import { HopDemo, LEN } from "./Hop";
 import { HeroSheet } from "./Hero";
 import { Chinh } from "./Chinh";
 import { Mau } from "./Mau";
@@ -21,4 +22,5 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Zero" component={ZeroSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Mood" component={MoodSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Gauge" component={GaugeScene} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+  <Composition id="Shadow-Hop" component={HopDemo} durationInFrames={LEN * HI} fps={FPS * HI} width={1920} height={1080} />
 </>);

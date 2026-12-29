@@ -64,3 +64,4 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - Chiêu của từng nhân vật hoành tráng, có hook: phun lửa, đóng băng, bay lượn, lao xuống đáp đất nứt nền.
 - Nhà cửa/môi trường bị phá theo đúng kiểu từng chiêu (lửa cháy sập mái, băng phủ rồi vỡ, trọng lực lún nền nứt tường, chỉ cắt cột, tia nắng xuyên nhà); hư hại giữ nguyên đến hết trận.
 - Làm đoạn mẫu cho duyệt trước, rồi mới dựng cả phim.
+- Đoạn mẫu "năm chiêu, một con phố" (26 giây): mã ở `ba-nhung-vlog/vo/src/Hop.tsx` (diễn, chiêu, máy quay, co giãn thời gian `WARP`), `src/hop3d.ts` (phố phá được, mỗi viên gạch là hàm của thời gian), `sfx_hop.py` (tiếng động + nhạc). Xuất: `COMP=Shadow-Hop OUT=out/hop.mp4 node render.mjs video`, rồi `python3 sfx_hop.py` và ghép tiếng.
