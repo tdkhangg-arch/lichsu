@@ -72,8 +72,13 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - Đề xuất kịch bản chờ duyệt: `01-shadow/khoa-hoc-va-nhip-cau.md`.
 
 ## Phong cách mới từ 29/12/2026 (chủ kênh yêu cầu, tham khảo cách làm của kênh Mr. Blank, không sao chép nhân vật hay cảnh)
-- **Nhân vật 2D vẽ tay** (`vo/src/muc.ts`, `nguoi.ts`): màu loang cọ nước, bóng mềm lạnh, viền mực dày mỏng, nét trong mảnh, má gạch chéo, viền sáng phân phe (Zero cyan, Rook cam, Cái Bóng xanh lá). Rook và quân địch tô đen, mắt và miệng sáng. Tay chân uốn cong C/S; tóc, vạt áo, đuôi băng tay trễ theo sau; chớp mắt; đổi nét mặt chạy dần.
+- **Nhân vật 2D vẽ tay** (`vo/src/muc.ts`, `nguoi.ts`): màu loang cọ nước, bóng mềm lạnh, viền mực dày mỏng, nét trong mảnh, má gạch chéo, viền sáng phân phe (Zero cyan, Rook cam, Cái Bóng xanh lá). Rook mặc đầy đủ quần áo có màu như bản gốc (chủ kênh chốt 29/12/2026), không tô đen; chỉ Cái Bóng là dáng đen viền xanh. Tay chân uốn cong C/S; tóc, vạt áo, đuôi băng tay trễ theo sau; chớp mắt; đổi nét mặt chạy dần.
 - **Bối cảnh 3D** (`canh.ts`, `quang.ts`): tô phẳng loang màu, viền mực tự động từ chiều sâu, sương ba lớp, đám đông nhân bản. Lửa phẳng ba màu (`lualinh.ts: ngon`).
 - **Động tác**: lấy đà, bung 2-3 khung, giữ dáng. Đấm liên hoàn vẽ nhiều tay hình quạt, vệt chém trắng cyan. Khung va chạm trắng, đen, đỏ thẫm.
 - **Bối cảnh phải đổi liên tục theo trận.** Kế hoạch trận Rook: phố đang cháy (bầy chó, bóng trồi lên) → mái nhà đêm trăng (bóng tóm chó giữa không trung) → xuyên mái rơi vào đại sảnh lâu đài (phượng hoàng lao dọc hành lang, một đấm) → sàn sập xuống hang dung nham (áo cháy, im lặng, thổi tắt ngọn lửa cuối) → búng tay, Rook bay ngược lên qua từng tầng, ra tận bầu trời.
 - Tham khảo YouTube: chỉ xem được ảnh bìa và 3 khung hình qua i.ytimg.com, video bị chặn.
+
+## Trận 1 bản vẽ tay (Shadow-Tran, 72 giây)
+- `vo/src/Tran.tsx` (kịch bản, 53 góc máy), `cho.ts` (chó lửa), `phuong.ts` (phượng hoàng), `canh.ts` (mái nhà, đại sảnh có sàn sập + 3 cột vỡ + cờ, hang dung nham có xương rồng), `sfx_tran.py`, `tran.sh`. Ảnh soát quái: `Shadow-BangThu`.
+- Bối cảnh: 0 phố cháy, 19,3 mái nhà đêm trăng, 33,4 đại sảnh, 40,45 hang dung nham, 61,95 bay ngược lên đại sảnh. Câu 95 dùng đủ: xuyên ba cột, dừng trong chính lá cờ của mình.
+- Lưu ý từ lỗi cũ: bàn tay buông xuôi phải dùng aF [-34,-12]; không giơ một ngón tay sát mặt.
