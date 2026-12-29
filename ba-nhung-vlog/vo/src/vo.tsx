@@ -97,7 +97,7 @@ export type Look = { ten: string; ao: string; quan: string; vien: string; giay: 
   toc?: (R: number, bob: number) => React.ReactNode;                         // tóc / mũ / kính vẽ đè lên đầu
   sau?: (R: number, bob: number) => React.ReactNode;                         // phần vẽ sau đầu
   than?: (q: TorsoAt, tw: number) => React.ReactNode; lung?: (q: TorsoAt) => React.ReactNode;   // chi tiết áo, đồ đeo lưng
-  vai?: number; co?: number; bang?: string;                                  // vai rộng (dáng chữ V), cơ bắp 0..1, màu băng quấn tay
+  tran?: boolean; vai?: number; co?: number; bang?: string;                                  // vai rộng (dáng chữ V), cơ bắp 0..1, màu băng quấn tay
   to?: number; net?: string; iris?: string; mi?: boolean; de?: string;      // vóc người, màu nét, màu mắt, lông mi, màu đế giày
   vat?: (q: TorsoAt) => React.ReactNode;                                     // vạt áo dài / váy, vẽ đè lên quần
   tat?: [string, string];                                                    // màu tất hai chân
@@ -224,7 +224,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   const wArm = (t: number) => (9.2 - t * 2.4) * bk + co * (2.2 + 4.6 * Math.exp(-(((t - 0.24) / 0.15) ** 2)) + 4 * Math.exp(-(((t - 0.62) / 0.14) ** 2))), wSleeve = (t: number) => (bk + co * 0.28) * (tay > 0.6 ? 14.5 - t * 1.5 : 13.5 + t * 5);
   const arm = (a: Pt[], back = false) => { const c = spine(a), ang = Math.atan2(a[2].y - a[1].y, a[2].x - a[1].x) * 180 / Math.PI + ((back ? p.wB : p.wF) ?? 0);
     return <g>
-      {part(tube(c, 0.1, 1, wArm), DA)}{shade(tube(c, 0.1, 0.95, wArm, true), 0.1)}
+      {look.tran && part(tube(c, 0, 0.34, t => 17.5 - 22 * (t - 0.13) ** 2 * 9), DA)}{part(tube(c, look.tran ? 0.04 : 0.1, 1, wArm), DA)}{look.tran && <polygon points={tube(c, 0.02, 0.24, () => 13)} fill={DA} />}{shade(tube(c, 0.1, 0.95, wArm, true), 0.1)}{look.tran && <polygon points={tube(c, 0.06, 0.16, () => 3.4)} fill="#fff" opacity={0.3} />}
       {look.bang && [0.7, 0.76, 0.82, 0.88].map(t => <g key={t}><polygon points={tube(c, t, t + 0.066, u => wArm(u) + 1.8, false, false)} fill={look.bang} stroke={DEN} strokeWidth={2.4} strokeLinejoin="round" /></g>)}
       {co > 0.3 && (() => { const at = (t: number, k: number) => { const i = Math.min(c.length - 2, Math.floor(t * (c.length - 1))), u = c[i], v = c[i + 1], l = Math.hypot(v.x - u.x, v.y - u.y) || 1; return `${u.x - (v.y - u.y) / l * k * wArm(t)} ${u.y + (v.x - u.x) / l * k * wArm(t)}`; };      // nét cơ: vai, bắp tay, cẳng tay
         return <path d={`M ${at(0.14, 0.75)} Q ${at(0.24, 0.1)} ${at(0.36, 0.55)} M ${at(0.4, -0.8)} Q ${at(0.46, -0.2)} ${at(0.52, 0.2)} M ${at(0.54, 0.6)} Q ${at(0.6, 0.15)} ${at(0.68, 0.3)}`} fill="none" stroke={DEN} strokeWidth={2.8} strokeLinecap="round" opacity={0.35 + co * 0.35} />; })()}
@@ -232,7 +232,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         <rect x={-10} y={-11.5} width={24} height={23} rx={9.5} fill={DA} stroke={DEN} strokeWidth={4.5} />
         <path d="M 9 -6 L 13 -6 M 9 0 L 13.5 0 M 9 6 L 13 6 M -3 -4 Q 3 -7 5 -1" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" fill="none" />
       </g>
-      {part(tube(c, 0, tay, wSleeve, false, true, true), look.ao)}{shade(tube(c, 0.02, tay, wSleeve, true))}
+      {!look.tran && <>{part(tube(c, 0, tay, wSleeve, false, true, true), look.ao)}{shade(tube(c, 0.02, tay, wSleeve, true))}</>}
       {tay > 0.2 && part(tube(c, tay - 0.015, tay + 0.07, () => (tay > 0.6 ? 12.5 : 16) * (bk + co * 0.28), false, false), look.vien)}
       {back && shade(tube(c, 0, tay + 0.04, wSleeve, false, true, true), 0.16)}
       {!back && glow > 0 && <circle cx={a[2].x} cy={a[2].y} r={22 + 10 * glow} fill="#ffe14a" opacity={0.45 * glow} />}
@@ -275,13 +275,13 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
         {part(neck, DA)}{shade(neck, 0.16)}
         <path d={shirt} fill={look.ao} stroke={DEN} strokeWidth={5} strokeLinejoin="round" />
         <path d={shirtShade} fill="#1a1030" opacity={0.15} />
-        <path d={`M ${q(B(-0.03, -22))} Q ${q(B(-0.1, 0))} ${q(B(-0.03, 22))}`} fill="none" stroke={DEN} strokeWidth={2} opacity={0.45} />
-        <path d={`M ${q(B(0.22, 19))} Q ${q(B(0.27, 10))} ${q(B(0.2, 5))} M ${q(B(0.12, 20))} Q ${q(B(0.15, 13))} ${q(B(0.1, 9))}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" opacity={0.6} />
+        {!look.tran && <><path d={`M ${q(B(-0.03, -22))} Q ${q(B(-0.1, 0))} ${q(B(-0.03, 22))}`} fill="none" stroke={DEN} strokeWidth={2} opacity={0.45} />
+        <path d={`M ${q(B(0.22, 19))} Q ${q(B(0.27, 10))} ${q(B(0.2, 5))} M ${q(B(0.12, 20))} Q ${q(B(0.15, 13))} ${q(B(0.1, 9))}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" opacity={0.6} /></>}
         {look.than ? look.than((h, w) => q(B(h, w)), tw) : look.ten === "teo"
           ? <path d={`M ${q(B(0.62, -24 + tw))} Q ${q(B(0.55, 2))} ${q(B(0.62, 24 + tw))} L ${q(B(0.5, 22))} Q ${q(B(0.43, 2))} ${q(B(0.5, -22))} Z`} fill={look.vien} stroke={DEN} strokeWidth={2.4} strokeLinejoin="round" />
           : <path d={`M ${q(B(0.72, 5))} L ${q(B(0.72, 20))} L ${q(B(0.54, 19))} L ${q(B(0.5, 12))} L ${q(B(0.54, 5))} Z M ${q(B(0.67, 5))} L ${q(B(0.67, 20))}`} fill="#c9252c" stroke={DEN} strokeWidth={2.6} strokeLinejoin="round" />}
-        <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={DEN} strokeWidth={9.5} strokeLinecap="round" />
-        <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={look.vien} strokeWidth={5.5} strokeLinecap="round" />
+        {!look.tran && <><path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={DEN} strokeWidth={9.5} strokeLinecap="round" />
+        <path d={`M ${q(B(1.07, -13 + tw))} Q ${q(B(0.93, 1 + tw))} ${q(B(1.07, 14 + tw))}`} fill="none" stroke={look.vien} strokeWidth={5.5} strokeLinecap="round" /></>}
         <g transform={`translate(${J.head.x} ${J.head.y}) rotate(${p.hd ?? p.lean * 0.35 - Math.max(-14, Math.min(14, headLag * 4))})`}>
           {look.sau?.(R, Math.max(-25, Math.min(25, headLag * 7)))}
           {!look.mat && <><ellipse cx={-R * 0.93} cy={R * 0.14} rx={9} ry={11} fill={DA} stroke={DEN} strokeWidth={4.5} /><path d={`M ${-R * 0.98} ${R * 0.04} Q ${-R * 1.08} ${R * 0.16} ${-R * 0.95} ${R * 0.26}`} fill="none" stroke={DEN} strokeWidth={2.4} strokeLinecap="round" /></>}

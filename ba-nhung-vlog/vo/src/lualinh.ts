@@ -1,0 +1,11 @@
+// Lưỡi lửa vẽ khối (kiểu cel): mỗi con vật lửa là chồng lưỡi lửa ba lớp đỏ, cam, vàng rồi tới lõi trắng, nên dáng rõ mà mép vẫn cháy.
+type G2 = CanvasRenderingContext2D; type XY = readonly [number, number];
+export const MAU = [["#d8380c", "#ff8a18", "#ffd85a"], ["#b02e10", "#ee7418", "#ffc050"]];
+export class Lop { p = [new Path2D(), new Path2D(), new Path2D()];
+  /** lưỡi lửa thuôn từ gốc tới ngọn, cong theo bend */
+  blade(x: number, y: number, a: number, len: number, w: number, bend = 0) { [[1, 1], [0.8, 0.64], [0.56, 0.34]].forEach(([l, k], i) => { const L = len * l, W = w * k, c = Math.cos(a), s = Math.sin(a), nx = -s, ny = c, X = (u: number, v: number): [number, number] => [x + c * u * L + nx * (v * W + bend * L * u * u), y + s * u * L + ny * (v * W + bend * L * u * u)], q = this.p[i]; q.moveTo(...X(-0.06, -0.5)); q.bezierCurveTo(...X(0.18, -0.95), ...X(0.55, -0.55), ...X(1, 0)); q.bezierCurveTo(...X(0.62, 0.3), ...X(0.3, 0.85), ...X(-0.06, 0.5)); q.closePath(); }); }
+  /** dải lửa thuôn theo đường cong bất kỳ */
+  ribbon(P: XY[], w: (u: number) => number) { const n = P.length - 1; if (n < 2) return; [1, 0.64, 0.32].forEach((k, i) => { const A: [number, number][] = [], B: [number, number][] = []; for (let j = 0; j <= n; j++) { const a = P[Math.max(0, j - 1)], b = P[Math.min(n, j + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, r = w(j / n) * k; A.push([P[j][0] - dy / l * r, P[j][1] + dx / l * r]); B.unshift([P[j][0] + dy / l * r, P[j][1] - dx / l * r]); } const q = this.p[i], Q = [...A, ...B]; q.moveTo(...Q[0]); for (let j = 1; j < Q.length; j++) { const m = Q[j - 1], v = Q[j]; q.quadraticCurveTo(m[0], m[1], (m[0] + v[0]) / 2, (m[1] + v[1]) / 2); } q.closePath(); }); }
+  fill(g: G2, tone = 0, a = 1) { g.save(); this.p.forEach((q, i) => { g.globalAlpha = a * [0.86, 0.95, 1][i]; g.fillStyle = MAU[tone][i]; g.fill(q, "nonzero"); }); g.restore(); } }
+/** khối trơn qua các điểm */
+export function tron(P: XY[]): Path2D { const q = new Path2D(), n = P.length, m = (i: number): [number, number] => { const a = P[i % n], b = P[(i + 1) % n]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }; q.moveTo(...m(n - 1)); for (let i = 0; i < n; i++) q.quadraticCurveTo(P[i][0], P[i][1], ...m(i)); q.closePath(); return q; }
