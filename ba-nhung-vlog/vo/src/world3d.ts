@@ -4,10 +4,10 @@ import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export type Cam3 = { cx: number; cy: number; z: number; r: number; yaw: number; pitch: number };
-export type Bone = { a: [number, number]; b: [number, number]; r: number };
+export type Bone = { a: [number, number]; b: [number, number]; r: number; z?: number };
 export const W = 1920, H = 1080, G = 860;
 const FOV = 35, F = H / 2 / Math.tan((FOV / 2) * Math.PI / 180), INK = 0x1d1a1f, HIT = 260, CRASH = 300;
-const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), rad = (d: number) => d * Math.PI / 180;
 
 export function makeCamera(c: Cam3) {
@@ -25,10 +25,10 @@ export function project(cam: THREE.PerspectiveCamera, x: number, y: number) {
 
 const grad = (() => { const t = new THREE.DataTexture(new Uint8Array([120, 190, 255]), 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 const mats = new Map<string, THREE.MeshToonMaterial>();
-const toon = (color: number | string) => { const k = String(color); if (!mats.has(k)) mats.set(k, new THREE.MeshToonMaterial({ color, gradientMap: grad })); return mats.get(k)!; };
-const inkM = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+export const toon = (color: number | string) => { const k = String(color); if (!mats.has(k)) mats.set(k, new THREE.MeshToonMaterial({ color, gradientMap: grad })); return mats.get(k)!; };
+export const inkM = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 const hulls = new Map<string, THREE.BufferGeometry>();
-function hull(g: THREE.BufferGeometry, w: number) {                    // vỏ đen phình ra w: thành nét viền
+export function hull(g: THREE.BufferGeometry, w: number) {                    // vỏ đen phình ra w: thành nét viền
   const key = g.uuid + w; if (hulls.has(key)) return hulls.get(key)!;
   let h = g.clone(); h.deleteAttribute("uv"); h.deleteAttribute("normal"); h = mergeVertices(h, 0.01); h.computeVertexNormals();
   const p = h.attributes.position, n = h.attributes.normal;
@@ -45,9 +45,10 @@ const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
 
 export class World3D {
   r: THREE.WebGLRenderer; scene = new THREE.Scene(); sun = new THREE.DirectionalLight(0xfff0d0, 2.4); hemi = new THREE.HemisphereLight(0xffe2c4, 0xb98a78, 1.5);
-  fist = new THREE.PointLight(0xffc93a, 0, 1100, 0); upd: ((s: number) => void)[] = []; bones: THREE.Mesh[] = [];
+  fist = new THREE.PointLight(0xffc93a, 0, 1100, 0); upd: ((s: number) => void)[] = []; bones: THREE.Mesh[] = []; crash = CRASH;
   front = [new THREE.Plane(new THREE.Vector3(0, 0, 1), -14)];
-  constructor() {
+  constructor(crash = CRASH) {
+    this.crash = crash;
     this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     this.r.setPixelRatio(1); this.r.setSize(W, H, false); this.r.setClearColor(0, 0);
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.shadowMap.autoUpdate = false;
@@ -128,7 +129,7 @@ export class World3D {
     base.forEach(([x0, y, z], i) => { const x = x0 + 120, m = mesh(cg, i % 2 ? "#d9a05a" : "#cf9450", 4, true), t = mesh(tape, "#f0d6a0", 0, true); m.add(t); m.rotation.order = "YXZ"; this.scene.add(m);
       const vx = 230 + rnd(i) * 420, vy = 420 + rnd(i + 3) * 480, vz = (rnd(i + 11) - 0.36) * 900, g = 1900, T = (vy + Math.sqrt(vy * vy + 2 * g * y)) / g, vb = vy * 0.32 + 60, T2 = 2 * vb / g;
       const q = [Math.round((rnd(i + 21) - 0.5) * 6), Math.round((rnd(i + 31) - 0.5) * 6)], yaw0 = (rnd(i + 40) - 0.5) * 0.3, yaw1 = yaw0 + (rnd(i + 41) - 0.5) * 4;
-      this.upd.push(u => { const t = Math.max(0, (u - CRASH + 3) / 30), A = T + T2, k = clamp(t / A), e = 1 - (1 - k) ** 1.6, tt = Math.min(t, T) + 0.45 * clamp(t - T, 0, T2);
+      this.upd.push(u => { const t = Math.max(0, (u - this.crash + 3) / 30), A = T + T2, k = clamp(t / A), e = 1 - (1 - k) ** 1.6, tt = Math.min(t, T) + 0.45 * clamp(t - T, 0, T2);
         const h = t < T ? y + vy * t - g * t * t / 2 : t < A ? vb * (t - T) - g * (t - T) ** 2 / 2 : 0;
         m.position.set(x + vx * tt, 47 + Math.max(0, h) + 22 * Math.sin(Math.PI * k), z + vz * tt); m.rotation.set(q[0] * Math.PI / 2 * e, yaw0 + (yaw1 - yaw0) * e, q[1] * Math.PI / 2 * e); }); });
   }
@@ -156,9 +157,9 @@ export class World3D {
     const dust = (x: number, z: number, at: number, n: number, v: number, size: number, ring = false, dur = 26) => { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(puff, dustM); m.layers.enable(1); this.scene.add(m); const a = ring ? i / n * Math.PI * 2 : rnd(i + at) * Math.PI * 2, sp = v * (ring ? 0.85 + 0.3 * rnd(i) : 0.25 + rnd(i + at + 3)), up = 14 + rnd(i + at + 7) * 60;
       this.upd.push(u => { const t = (u - at) / dur; m.visible = t > 0 && t < 1; if (!m.visible) return; const e = 1 - (1 - t) ** 2.2, r = size * (0.6 + rnd(i + 9) * 0.7) * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.14)); m.position.set(x + Math.cos(a) * sp * e, r * 0.5 + up * e, z + Math.sin(a) * sp * e); m.scale.set(r, r * 0.85, r); }); } };
     for (let k = 0; k < 6; k++) { dust(-350 + k * 34, 10, 79 + k * 5, 4, 70, 20); dust(350 - k * 34, 10, 79 + k * 5, 4, 70, 20); }
-    dust(-160, 0, 109, 7, 110, 26); dust(160, 0, 109, 7, 110, 26); dust(-10, 0, HIT + 1, 30, 640, 58, true, 30); dust(-10, 0, HIT + 1, 14, 190, 60); dust(790, 10, CRASH, 22, 330, 66, false, 34); dust(140, 0, 170, 6, 100, 22); dust(-270, 0, 167, 6, 120, 22);
+    dust(-160, 0, 109, 7, 110, 26); dust(160, 0, 109, 7, 110, 26); dust(-10, 0, HIT + 1, 30, 640, 58, true, 30); dust(-10, 0, HIT + 1, 14, 190, 60); dust(790, 10, this.crash, 22, 330, 66, false, 34); dust(140, 0, 170, 6, 100, 22); dust(-270, 0, 167, 6, 120, 22);
     for (let i = 0; i < 16; i++) { const m = mesh(stick, "#e0b070", 2, true); this.scene.add(m); const vx = 60 + rnd(i) * 700, vy = 380 + rnd(i + 5) * 700, vz = (rnd(i + 6) - 0.4) * 900, T = (vy + Math.sqrt(vy * vy + 2 * 1900 * 60)) / 1900;
-      this.upd.push(u => { const t = (u - CRASH) / 30, q = clamp(t, 0, T); m.visible = t > 0; m.position.set(800 + vx * q, 64 + vy * q - 950 * q * q, vz * q); m.rotation.set(t < T ? q * 11 + i : Math.PI / 2, i, t < T ? q * 9 : 0); }); }
+      this.upd.push(u => { const t = (u - this.crash) / 30, q = clamp(t, 0, T); m.visible = t > 0; m.position.set(800 + vx * q, 64 + vy * q - 950 * q * q, vz * q); m.rotation.set(t < T ? q * 11 + i : Math.PI / 2, i, t < T ? q * 9 : 0); }); }
   }
 
   render(s: number, cam: THREE.PerspectiveCamera, bones: Bone[], fist: { x: number; y: number }, glow: number, back: CanvasRenderingContext2D, front: CanvasRenderingContext2D) {
@@ -168,7 +169,7 @@ export class World3D {
     this.sun.color.set(dk ? 0x9a86ff : 0xfff0d0); this.sun.intensity = dk ? 1.15 : 2.4; this.hemi.color.set(dk ? 0x9a6ad0 : 0xffe2c4); this.hemi.groundColor.set(dk ? 0x5a2a5a : 0xb98a78); this.hemi.intensity = dk ? 1.05 : 1.5;
     (this.scene.fog as THREE.Fog).color.set(dk ? 0x8a3a6a : 0xffc890);
     const boom = s >= HIT && s < HIT + 10 ? 1 - (s - HIT) / 10 : 0; this.fist.intensity = glow * 3.2 + boom * 5; this.fist.position.set(fist.x - 960, G - fist.y, 60);
-    this.bones.forEach((m, i) => { const b = bones[i]; m.visible = !!b; if (!b) return; const ax = b.a[0] - 960, ay = G - b.a[1], bx = b.b[0] - 960, by = G - b.b[1], L = Math.hypot(bx - ax, by - ay); m.position.set((ax + bx) / 2, Math.max(4, (ay + by) / 2), 0); m.rotation.set(0, 0, Math.atan2(by - ay, bx - ax) - Math.PI / 2); m.scale.set(b.r, Math.max(b.r, L / 2), b.r); });
+    this.bones.forEach((m, i) => { const b = bones[i]; m.visible = !!b; if (!b) return; const ax = b.a[0] - 960, ay = G - b.a[1], bx = b.b[0] - 960, by = G - b.b[1], L = Math.hypot(bx - ax, by - ay); m.position.set((ax + bx) / 2, Math.max(4, (ay + by) / 2), b.z ?? 0); m.rotation.set(0, 0, Math.atan2(by - ay, bx - ax) - Math.PI / 2); m.scale.set(b.r, Math.max(b.r, L / 2), b.r); });
     const g = back.createLinearGradient(0, 0, 0, H); (dk ? [["#3a1a58", 0], ["#b0406a", 0.62], ["#e0705a", 1]] : [["#ff8f5a", 0], ["#ffc07c", 0.5], ["#ffdca0", 1]]).forEach(([c, o]) => g.addColorStop(o as number, c as string));
     back.fillStyle = g; back.fillRect(0, 0, W, H);
     cam.layers.set(0); this.r.clippingPlanes = []; this.r.shadowMap.needsUpdate = true; this.r.render(this.scene, cam); back.drawImage(this.r.domElement, 0, 0);

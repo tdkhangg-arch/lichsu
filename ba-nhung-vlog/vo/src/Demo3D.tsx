@@ -18,7 +18,7 @@ function orbAt(f: number) {
 }
 
 // khung xương -> khối ẩn để đổ bóng 3D thật
-function bonesOf(p: Pose, x: number, face: 1 | -1): Bone[] {
+export function bonesOf(p: Pose, x: number, face: 1 | -1): Bone[] {
   const J = joints(p), r = (p.rot ?? 0) * Math.PI / 180;
   const w = (q: { x: number; y: number }): [number, number] => { const dx = q.x - J.hip.x, dy = q.y - J.hip.y; return [x + face * (J.hip.x + dx * Math.cos(r) - dy * Math.sin(r)) * SC, G + (J.hip.y + dx * Math.sin(r) + dy * Math.cos(r)) * SC]; };
   const L = (l: { x: number; y: number }[], k: number): Bone[] => [{ a: w(l[0]), b: w(l[1]), r: k }, { a: w(l[1]), b: w(l[2]), r: k * 0.75 }];

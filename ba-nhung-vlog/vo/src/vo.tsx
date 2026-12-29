@@ -135,8 +135,8 @@ function Hair({ look, R, lag = 0 }: { look: Look; R: number; lag?: number }) {
 }
 
 // một võ sĩ; ghosts = tư thế các frame trước để vẽ vệt mờ
-export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0, noShadow = false }:
-  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number; noShadow?: boolean }) {
+export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0, noShadow = false, flurry = 0 }:
+  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number; noShadow?: boolean; flurry?: number }) {
   const J = joints(p);
   const R = 43;
   type Pt = { x: number; y: number };
@@ -239,6 +239,9 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
           <g transform={`scale(${R / 50})`}><Face look={look} mood={p.mood ?? "lanh"} R={50} f={f} /></g>
           <path d={`M ${R * 0.2} ${R * 0.08} Q ${R * 0.34} ${R * 0.17} ${R * 0.19} ${R * 0.2}`} fill="none" stroke={DEN} strokeWidth={3} strokeLinecap="round" />
         </g>
+        {/* đấm liên hoàn: nhiều cánh tay mờ toả ra phía trước */}
+        {flurry > 0 && Array.from({ length: 5 }, (_, i) => { const h = Math.sin((Math.floor(flurry / 1.5) * 7 + i * 13) * 12.9898) * 43758.5453, r = h - Math.floor(h), g = 62 + r * 58, v = joints({ ...p, aF: [g, g + 8], st: 0.9 + r * 0.25 });
+          return <g key={i} opacity={0.5}>{arm(v.aF)}</g>; })}
         {arm(J.aF)}
       </g>
       </g>
