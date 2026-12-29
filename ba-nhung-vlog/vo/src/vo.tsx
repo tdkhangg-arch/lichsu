@@ -170,14 +170,14 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   const wThigh = (t: number) => short ? 15.5 + t * 6 : 15.5 - t * 3.4, wCalf = (t: number) => 9.5 + 2.2 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.45) / 0.5))) - 2.5 * t;
   const shoe = (l: Pt[], back = false) => { const e = l[2], k = l[1], ang = Math.atan2(e.y - k.y, e.x - k.x) * 180 / Math.PI, lift = Math.max(0, Math.min(1, (-e.y - 1) / 26)), r = (ang - 90) * 0.75 * lift * lift * (3 - 2 * lift);   // chạm đất thì bàn chân nằm phẳng
     return <g transform={`translate(${e.x} ${e.y}) rotate(${r})`}>
-      <rect x={look.tat ? -9.5 : -8} y={look.tat ? -34 : -19} width={look.tat ? 19 : 16} height={look.tat ? 27 : 12} rx={3} fill={look.tat ? look.tat[back ? 1 : 0] : "#fff"} stroke={DEN} strokeWidth={3.5} />
+      {!look.tat && <rect x={-8} y={-19} width={16} height={12} rx={3} fill="#fff" stroke={DEN} strokeWidth={3.5} />}
       <path d="M -12 2 L -11 -9 Q -10 -14 -3 -13 L 7 -13 Q 11 -7 20 -5 Q 27 -3 26 3 Z" fill={look.giay} stroke={DEN} strokeWidth={4.5} strokeLinejoin="round" />
       <path d="M -13 2 L 27 2 Q 28 8 23 8 L -10 8 Q -14 8 -13 2 Z" fill={short ? "#2f7fe0" : "#fff"} stroke={DEN} strokeWidth={3.5} strokeLinejoin="round" />
       <path d="M 3 -10 L 8 -5 M 8 -10 L 12 -4" stroke={short ? "#2f7fe0" : "#fff"} strokeWidth={2.6} strokeLinecap="round" />
     </g>; };
   const leg = (l: Pt[], back = false) => { const c = spine(l), o = look.ong;
     return <g>
-      {part(tube(c, 0.3, 0.97, wCalf), DA)}{shade(tube(c, 0.3, 0.97, wCalf, true), 0.1)}{shoe(l, back)}
+      {part(tube(c, 0.3, 0.97, wCalf), DA)}{shade(tube(c, 0.3, 0.97, wCalf, true), 0.1)}{look.tat && part(tube(c, 0.76, 0.97, () => 10.5, false, false), look.tat[back ? 1 : 0])}{shoe(l, back)}
       {part(tube(c, 0, o, wThigh, false, true, true), look.quan)}{shade(tube(c, 0.04, o, wThigh, true))}
       {!short && part(tube(c, o - 0.02, o + 0.07, () => 14.5, false, false), look.gau ?? "#8fb0ea")}
       {short && <polyline points={tube(c, o - 0.05, o - 0.05, wThigh, false, false)} fill="none" stroke={DEN} strokeWidth={2} opacity={0.45} />}

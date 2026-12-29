@@ -10,10 +10,13 @@ and no Vietnamese village setting. Each story picks its own place and time. Repl
 - Look: 2D character (code rig in `ba-nhung-vlog/vo/src/vo.tsx`) inside 3D toon sets (three.js), 60 fps.
 - Original plots, titles, characters. YouTube limits generic, repetitive, mass-produced content: every film needs its own world and idea.
 
-## Protagonist options (drawn in `ba-nhung-vlog/vo/src/Chinh.tsx`)
-A. Juno: messy brown hair with a white streak, flight goggles, teal bomber. Goggles come down when the power switches on; lens colour = power. Recommended.
-B. Oddie: blue curls, round glasses, mustard sweater, one red sock and one blue sock.
-C. Paper: paper bag on the head, marker face that changes with emotion, red coat.
+## Protagonist (chosen by the owner, 29 Dec 2026): `whatif/hero-sheet.jpg`
+Head of option B with the clothes of option A. Code: `ba-nhung-vlog/vo/src/Hero.tsx` (`HERO`, `hero(lensColour)`).
+- Curly blue hair, dark red round glasses, calm friendly face.
+- Teal bomber with orange trim, cream shirt, yellow star; navy jeans with rolled cuffs; orange sneakers.
+- One red sock, one yellow sock (small running detail).
+- Signature: the lenses light up when a power switches on. Blue = flight, gold = strength, purple = time, green = shadow.
+- Name not chosen yet (working name Oddie). Unused options A and C stay in `Chinh.tsx`.
 
 ## First season ideas (not checked one by one against existing videos)
 1. What If Your Shadow Had Been Training Without You? (Lisbon) - recommended pilot
