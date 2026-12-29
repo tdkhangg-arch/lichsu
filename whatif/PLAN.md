@@ -36,3 +36,12 @@ Rule of the film: magic is inner light, so bright mages have starved shadows; ea
 Status: script approved by the owner (29 Dec 2026); cast drawn (`cast-sheet.jpg`, `school-sheet.jpg`, `zero-sheet.jpg`, code in
 `ba-nhung-vlog/vo/src/Cast.tsx`: `SHADOW`, `ROOK`, `BRAM`, `ISOLDE`, `WREN`, `CASSIAN`, `PROF`, `STUDENT.*`, `zero(k, coat, lens)`).
 Owner's wish: after seven years Zero's body is muscular and hard as steel. Next: voice and build chapter by chapter. Hero is Tun, nickname Zero: an insult that ends as a legend. Names not checked for conflicts.
+
+### Overlap check for film 1 (29 Dec 2026, web search only; YouTube is poorly indexed, so not exhaustive)
+- Very close outer frame, both about two weeks old: Bonko "What If You Only Trained Your BODY in a Magic School?" (o7p107MD95M,
+  only zero-magic student, touches a "Lumen Stone", nothing happens) and Niko, same title (oSgkWVO6w-c).
+- Shadow theme: only Shorts found ("What If Your Shadow Came to Life?", "...Had a Secret Life?") and one playlist blurb
+  ("Grandma, grandpa, your shadow... who has been secretly training you?"); no full film found.
+- Not found: our combination (shadow raised by the hero's lack of light, each S-rank beaten by the logic of their own power,
+  the bullies' shadows testifying).
+- Keep: shadow first in title, thumbnail and cold open. Avoid: zero-magic or body training as the selling point.
