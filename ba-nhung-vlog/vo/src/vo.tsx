@@ -126,8 +126,8 @@ function Hair({ look, R, lag = 0 }: { look: Look; R: number; lag?: number }) {
 }
 
 // một võ sĩ; ghosts = tư thế các frame trước để vẽ vệt mờ
-export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0 }:
-  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number }) {
+export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose[], glow = 0, vy = 0, hitSquash = 0, headLag = 0, noShadow = false }:
+  { look: Look; p: Pose; x: number; y: number; face: 1 | -1; scale?: number; f: number; ghosts?: Pose[]; glow?: number; vy?: number; hitSquash?: number; headLag?: number; noShadow?: boolean }) {
   const J = joints(p);
   const R = 50;
   const stick = (pts: { x: number; y: number }[], w = 9, color = DEN, op = 1) =>
@@ -180,7 +180,7 @@ export function Fighter({ look, p, x, y, face, scale = 1, f, ghosts = [] as Pose
   const rot = p.rot ?? 0;
   return (
     <g transform={`translate(${x} ${y}) scale(${face * scale} ${scale})`}>
-      <ellipse cx={0} cy={6} rx={60 * Math.max(0.4, 1 + (p.y ?? 0) / 120)} ry={11} fill="#000" opacity={0.18} transform={`scale(${1 / face} 1)`} />
+      {!noShadow && <ellipse cx={0} cy={6} rx={60 * Math.max(0.4, 1 + (p.y ?? 0) / 120)} ry={11} fill="#000" opacity={0.18} transform={`scale(${1 / face} 1)`} />}
       {/* co giãn: kéo dài khi bật lên / rơi nhanh, ép bẹt khi bị đánh trúng; giữ chân trên mặt đất */}
       <g transform={`scale(${1 / Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))} ${Math.max(0.8, Math.min(1.25, 1 + Math.min(0.18, Math.abs(vy) * 0.012) - hitSquash))})`}>
       <g transform={`rotate(${rot} ${J.hip.x} ${J.hip.y})`}>

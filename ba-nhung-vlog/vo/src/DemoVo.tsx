@@ -4,11 +4,11 @@ import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import { Fighter, Key, P, Pose, TEO, TUN, poseAt, fistWorld, springTrack, plantFeet, sample, joints } from "./vo";
 
 export const FPS = 30, SCENE = 450, TOTAL = 466;   // SCENE = thời gian cảnh, TOTAL = sau khi kéo dài slow-motion
-const G = 860;           // mặt đất trong toạ độ cảnh
-const SC = 1.55;         // tỉ lệ võ sĩ
-const S0 = 250, S1 = 258, SLOW = 3;   // đoạn slow-motion (thời gian cảnh)
-const HIT = 260;         // frame cú móc trúng
-const FONT = "Inter, Arial, sans-serif";
+export const G = 860;           // mặt đất trong toạ độ cảnh
+export const SC = 1.55;         // tỉ lệ võ sĩ
+export const S0 = 250, S1 = 258, SLOW = 3;   // đoạn slow-motion (thời gian cảnh)
+export const HIT = 260;         // frame cú móc trúng
+export const FONT = "Inter, Arial, sans-serif";
 const outB = Easing.out(Easing.back(1.7)), inQ = Easing.in(Easing.quad), outQ = Easing.out(Easing.quad), lin = (t: number) => t;
 
 // ---------- vũ đạo ----------
@@ -60,7 +60,7 @@ function target(keys: Key[], f: number, ph: number) {
   }
   return { p, x: r.x };
 }
-const HOLD = 4;                                   // hit-stop: khựng 4 frame đúng lúc trúng
+export const HOLD = 4;                                   // hit-stop: khựng 4 frame đúng lúc trúng
 const ft = (f: number) => (f >= HIT && f < HIT + HOLD ? HIT : f);
 const TEO_S = springTrack(f => target(TEO_K, ft(f), 0), SCENE, [45, 75, 200]);
 const TUN_S = springTrack(f => target(TUN_K, ft(f), 1.7), SCENE, [45, 75, 200]);
@@ -72,8 +72,8 @@ const onGround = (T: typeof TEO_S, air: [number, number][]) => (f: number, foot:
   if (foot === 0 && p.lF[0] > 70) return false;        // chân đang đá
   return (p.y ?? 0) > -14 && Math.min(Math.abs(p.rot ?? 0), Math.abs((p.rot ?? 0) - 360)) < 4;
 };
-const TEO_T = plantFeet(TEO_S, 1, SC, onGround(TEO_S, [[HIT - 3, HIT + 22]]));
-const TUN_T = plantFeet(TUN_S, -1, SC, onGround(TUN_S, [[166, 190], [HIT, 306]]));
+export const TEO_T = plantFeet(TEO_S, 1, SC, onGround(TEO_S, [[HIT - 3, HIT + 22]]));
+export const TUN_T = plantFeet(TUN_S, -1, SC, onGround(TUN_S, [[166, 190], [HIT, 306]]));
 
 // ---------- máy quay: [frame, tâm x, tâm y, zoom, xoay, cắt cảnh?] ----------
 type Cam = { f: number; cx: number; cy: number; z: number; r: number; cut?: boolean; e?: (t: number) => number };
@@ -88,7 +88,7 @@ const CAM: Cam[] = [
   { f: 330, cx: 1340, cy: 640, z: 1.05, r: 0 }, { f: 380, cx: 1340, cy: 640, z: 1.05, r: 0 },
   { f: 410, cx: 1345, cy: 620, z: 1.45, r: 0, e: outQ }, { f: 450, cx: 1345, cy: 620, z: 1.5, r: 0 },
 ];
-function camAt(f: number) {
+export function camAt(f: number) {
   let i = 0; while (i < CAM.length - 1 && CAM[i + 1].f <= f) i++;
   const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
   if (a === b || b.cut) return a;
@@ -97,8 +97,8 @@ function camAt(f: number) {
 }
 
 // rung: [frame bắt đầu, số frame, biên độ]
-const SHAKE: [number, number, number][] = [[10, 5, 10], [118, 4, 8], [141, 3, 5], [HIT, 12, 34], [300, 9, 22], [332, 5, 12], [410, 3, 6]];
-const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const SHAKE: [number, number, number][] = [[10, 5, 10], [118, 4, 8], [141, 3, 5], [HIT, 12, 34], [300, 9, 22], [332, 5, 12], [410, 3, 6]];
+export const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // nhãn cho người duyệt
 const NHAN: [number, string][] = [[0, "Toàn cảnh, chữ đập vào"], [45, "Chia đôi màn hình kiểu manga"], [75, "Lao vào nhau: speed lines + bụi"],
@@ -147,7 +147,7 @@ function Dust({ f, x, start, n = 10, spread = 1 }: { f: number; x: number; start
   })}</g>;
 }
 
-function Spark({ f, x, y, start, big = false }: { f: number; x: number; y: number; start: number; big?: boolean }) {
+export function Spark({ f, x, y, start, big = false }: { f: number; x: number; y: number; start: number; big?: boolean }) {
   const t = f - start; if (t < 0 || t > (big ? 18 : 9)) return null;
   const n = big ? 18 : 9, L = (big ? 140 : 70) * Math.min(1, t / 3);
   return <g>
@@ -159,7 +159,7 @@ function Spark({ f, x, y, start, big = false }: { f: number; x: number; y: numbe
   </g>;
 }
 
-function SpeedLines({ f, on, radial = false }: { f: number; on: boolean; radial?: boolean }) {
+export function SpeedLines({ f, on, radial = false }: { f: number; on: boolean; radial?: boolean }) {
   if (!on) return null;
   return <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
     {Array.from({ length: 34 }, (_, i) => {
@@ -172,7 +172,7 @@ function SpeedLines({ f, on, radial = false }: { f: number; on: boolean; radial?
   </svg>;
 }
 
-function Charge({ f, x, y }: { f: number; x: number; y: number }) {
+export function Charge({ f, x, y }: { f: number; x: number; y: number }) {
   if (f < 206 || f >= HIT) return null;
   return <g>{Array.from({ length: 14 }, (_, i) => {
     const ph = ((f * 0.08 + rnd(i)) % 1), a = rnd(i + 20) * Math.PI * 2, r = 220 * (1 - ph);
@@ -180,13 +180,13 @@ function Charge({ f, x, y }: { f: number; x: number; y: number }) {
   })}</g>;
 }
 
-function Stars({ f, x, y }: { f: number; x: number; y: number }) {
+export function Stars({ f, x, y }: { f: number; x: number; y: number }) {
   if (f < 304 || f > 375) return null;
   return <g>{[0, 1, 2].map(i => { const a = f * 0.18 + i * 2.1;
     return <path key={i} transform={`translate(${x + Math.cos(a) * 80} ${y + Math.sin(a) * 22})`} d="M 0 -16 L 4 -4 L 16 -4 L 6 4 L 10 16 L 0 8 L -10 16 L -6 4 L -16 -4 L -4 -4 Z" fill="#ffe14a" stroke="#1d1a1f" strokeWidth={3} />; })}</g>;
 }
 
-function Title({ f }: { f: number }) {
+export function Title({ f }: { f: number }) {
   const slam = (start: number, end: number, text: string, color: string, size: number, y = 300) => {
     if (f < start || f > end) return null;
     const t = f - start, s = t < 6 ? 2.4 - 1.4 * Easing.out(Easing.back(2))(t / 6) : 1, op = Math.min(1, (end - f) / 6);
@@ -202,19 +202,20 @@ function Title({ f }: { f: number }) {
 const SHIFT = (S1 - S0) * (SLOW - 1);
 export const sceneT = (f: number) => (f < S0 ? f : f < S0 + (S1 - S0) * SLOW ? S0 + (f - S0) / SLOW : f - SHIFT);
 
-type C = { cx: number; cy: number; z: number; r: number };
+export type C = { cx: number; cy: number; z: number; r: number; proj?: (x: number, y: number) => { x: number; y: number } };
 // toạ độ cảnh -> toạ độ màn hình (để đặt chữ manga đúng chỗ va chạm)
 function toScreen(c: C, x: number, y: number) {
+  if (c.proj) return c.proj(x, y);                      // cảnh 3D: chiếu qua máy quay thật
   const a = (c.r * Math.PI) / 180, dx = (x - c.cx) * c.z, dy = (y - c.cy) * c.z;
   return { x: 960 + dx * Math.cos(a) - dy * Math.sin(a), y: 540 + dx * Math.sin(a) + dy * Math.cos(a) };
 }
 
 // chữ tượng thanh kiểu manga, nền gai nổ
-function Manga({ s, c, at, dur = 16, x, y, text, size = 120, color = "#ffe14a", rot = -10, burst = "#fff" }:
+export function Manga({ s, c, at, dur = 16, x, y, text, size = 120, color = "#ffe14a", rot = -10, burst = "#fff" }:
   { s: number; c: C; at: number; dur?: number; x: number; y: number; text: string; size?: number; color?: string; rot?: number; burst?: string }) {
   const t = s - at; if (t < 0 || t > dur) return null;
   const q = toScreen(c, x, y);
-  const px = Math.max(size * 1.6, Math.min(1920 - size * 1.6, q.x)), py = Math.max(size * 1.25, Math.min(1080 - size, q.y));
+  const mx = size * Math.max(1.6, text.length * 0.56), px = Math.max(mx, Math.min(1920 - mx, q.x)), py = Math.max(size * 1.25, Math.min(1080 - size, q.y));
   const k = t < 4 ? 0.3 + 0.95 * Easing.out(Easing.back(2.5))(t / 4) : 1.25 - 0.25 * Math.min(1, (t - 4) / 3);
   const op = Math.min(1, (dur - t) / 4), W = size * text.length * 0.36 + size * 0.35, H = size * 0.66;
   const pts = Array.from({ length: 26 }, (_, i) => { const a = i / 26 * Math.PI * 2, r = i % 2 ? 1 : 1.22 + rnd(i + at) * 0.22; return `${Math.cos(a) * W * r},${Math.sin(a) * H * r}`; }).join(" ");
@@ -225,7 +226,7 @@ function Manga({ s, c, at, dur = 16, x, y, text, size = 120, color = "#ffe14a", 
 }
 
 // vệt sáng thuôn nối vị trí nắm tay / bàn chân trong n frame vừa qua (quỹ đạo đòn đánh)
-function Arc({ T, s, a, b, face, foot = false, n = 9, w = 34, c1 = "#ffffff", c2 = "#5fd8ff" }:
+export function Arc({ T, s, a, b, face, foot = false, n = 9, w = 34, c1 = "#ffffff", c2 = "#5fd8ff" }:
   { T: typeof TEO_T; s: number; a: number; b: number; face: 1 | -1; foot?: boolean; n?: number; w?: number; c1?: string; c2?: string }) {
   if (s < a || s > b + 5) return null;
   const pts = Array.from({ length: n * 2 }, (_, i) => { const t = Math.max(a, Math.min(b, s) - i / 2 + 0); const q = sample(T, t); const J = joints(q.p); const h = foot ? J.lF[2] : J.aF[2];
@@ -239,7 +240,7 @@ function Arc({ T, s, a, b, face, foot = false, n = 9, w = 34, c1 = "#ffffff", c2
 }
 
 // vòng xoáy năng lượng + tia điện quanh nắm tay
-function Energy({ s, x, y }: { s: number; x: number; y: number }) {
+export function Energy({ s, x, y }: { s: number; x: number; y: number }) {
   if (s < 206 || s >= HIT + 2) return null;
   const k = Math.min(1, (s - 206) / 40);
   return <g transform={`translate(${x} ${y})`}>
@@ -298,7 +299,7 @@ function World({ s, c, sx = 0, sy = 0 }: { s: number; c: C; sx?: number; sy?: nu
   </g>;
 }
 
-const LAT = [[1070, -40], [985, 210], [1040, 330], [905, 610], [965, 730], [850, 1120]];   // đường tia chớp chia đôi màn hình
+export const LAT = [[1070, -40], [985, 210], [1040, 330], [905, 610], [965, 730], [850, 1120]];   // đường tia chớp chia đôi màn hình
 function Split({ s }: { s: number }) {
   const t = s - 45, slide = 1 - Easing.out(Easing.exp)(Math.min(1, t / 9)), push = 3.3 + t * 0.012;
   const line = LAT.map(p => p.join(",")).join(" ");
