@@ -3,7 +3,9 @@
 import React from "react";
 import { Easing } from "remotion";
 
-export type Mood = "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi" | "khinh";     // khinh = cười nhếch mép
+// bộ nét mặt mở rộng: sợ, buồn, khóc, kinh hoàng, gào giận, cười ngạo nghễ, nghi ngờ, dịu dàng, ngán, cười trong nước mắt, hy vọng, đơ cười
+export type MoodX = "so" | "buon" | "khoc" | "kinh" | "gao" | "haha" | "nghi" | "diu" | "ngan" | "lecuoi" | "mong" | "docuoi";
+export type Mood = "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi" | "khinh" | MoodX;     // khinh = cười nhếch mép
 export type Pose = {
   lean: number;            // thân nghiêng về phía trước (độ)
   aF: [number, number];    // tay trước: [cánh tay, cẳng tay] (độ, 0 = thẳng xuống, + = về phía trước)
@@ -104,7 +106,35 @@ export type Look = { ten: string; ao: string; quan: string; vien: string; giay: 
 export const TEO: Look = { ten: "teo", ao: "#2f7fe0", quan: "#8b8f99", vien: "#ffffff", giay: "#ffffff", ong: 0.5 };
 export const TUN: Look = { ten: "tun", ao: "#e8343b", quan: "#3b63b8", vien: "#ffd9d0", giay: "#2b2d3a", ong: 0.8 };
 
+type FX = { e: "o" | "wide" | "tiny" | "half" | "arc" | "tight" | "soft" | "big"; b: [number, number]; m: string; x?: string };      // b = [nghiêng mày, nâng mày]
+const FXS: Record<MoodX, FX> = {
+  so: { e: "tiny", b: [-8, -7], m: "wave", x: "sweat" }, buon: { e: "soft", b: [-8, -2], m: "frown", x: "" }, khoc: { e: "tight", b: [-9, 0], m: "wail", x: "tears" }, kinh: { e: "tiny", b: [-10, -11], m: "gape", x: "gloom" },
+  gao: { e: "o", b: [11, 5], m: "roar", x: "vein" }, haha: { e: "arc", b: [3, -6], m: "laugh", x: "" }, nghi: { e: "half", b: [5, 0], m: "side", x: "" }, diu: { e: "soft", b: [-3, -5], m: "smile", x: "" },
+  ngan: { e: "half", b: [0, 2], m: "flat", x: "" }, lecuoi: { e: "arc", b: [-6, -4], m: "smileopen", x: "tears" }, mong: { e: "big", b: [-4, -8], m: "smileopen", x: "" }, docuoi: { e: "tiny", b: [-3, -4], m: "stiff", x: "sweat" } };
+export function FaceX({ look, mood, ink = "#1d1a1f", white = "#fff", dark = "#5a1a22" }: { look: Look; mood: MoodX; ink?: string; white?: string; dark?: string }) {
+  const F = FXS[mood], iris = look.iris ?? ink, lw = { stroke: ink, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }, C = (sx: number) => sx * 16 + 6, Y = -2.5;
+  const eye = (sx: number) => { const x = C(sx); switch (F.e) {
+    case "tiny": return <g key={sx}><ellipse cx={x} cy={Y} rx={13} ry={16} fill={white} {...lw} strokeWidth={4} /><circle cx={x + 1} cy={Y} r={3.4} fill={ink} /></g>;
+    case "arc": return <path key={sx} d={`M ${x - 10} ${Y + 4} Q ${x} ${Y - 11} ${x + 10} ${Y + 4}`} fill="none" {...lw} strokeWidth={5} />;
+    case "tight": return <path key={sx} d={`M ${x - 10} ${Y - 3} Q ${x} ${Y + 8} ${x + 10} ${Y - 3}`} fill="none" {...lw} strokeWidth={5} />;
+    case "half": return <g key={sx}><path d={`M ${x - 10} ${Y - 2} A 10 10 0 0 0 ${x + 10} ${Y - 2} Z`} fill={look.iris ? iris : ink} {...lw} strokeWidth={3} /><line x1={x - 12} y1={Y - 2} x2={x + 12} y2={Y - 2} {...lw} strokeWidth={5} /></g>;
+    default: { const r = F.e === "big" ? [10.5, 14] : F.e === "o" ? [9, 9] : [8.5, 11]; return <g key={sx}><ellipse cx={x} cy={Y} rx={r[0]} ry={r[1]} fill={iris} {...lw} strokeWidth={look.iris ? 3 : 0} />{look.iris && <ellipse cx={x} cy={Y} rx={3.8} ry={r[1] * 0.5} fill={ink} />}<circle cx={x - 3} cy={Y - r[1] * 0.38} r={F.e === "big" ? 4 : 2.8} fill={white} />{F.e !== "o" && <circle cx={x + 3} cy={Y + r[1] * 0.4} r={2.2} fill={white} />}{F.e === "soft" && <path d={`M ${x - 11} ${Y - 8} Q ${x} ${Y - 14} ${x + 11} ${Y - 8}`} fill="none" {...lw} strokeWidth={4} />}</g>; } } };
+  const brow = (sx: number) => { const x = C(sx), y = Y - 21 + F.b[1], t = F.b[0] * (mood === "nghi" ? (sx < 0 ? 1 : -0.6) : 1), k = mood === "nghi" ? (sx < 0 ? 5 : -5) : 0; return <line key={"b" + sx} x1={x - sx * 11} y1={y + t + k} x2={x + sx * 11} y2={y - t + k} {...lw} strokeWidth={6} />; };
+  const M: Record<string, React.ReactNode> = {
+    wave: <path d="M -11 25 q 4 -6 8 0 t 8 0 t 8 0 t 8 0" fill="none" {...lw} strokeWidth={4.5} />, frown: <path d="M -7 28 Q 6 17 19 28" fill="none" {...lw} strokeWidth={5} />,
+    wail: <path d="M -11 31 Q -13 14 6 14 Q 25 14 23 31 Q 6 24 -11 31 Z" fill={dark} {...lw} strokeWidth={4} />, gape: <path d="M -5 15 Q 6 9 17 15 L 19 36 Q 6 43 -7 36 Z" fill={dark} {...lw} strokeWidth={4} />,
+    roar: <g><path d="M -15 13 Q 6 8 27 13 Q 29 40 6 40 Q -17 40 -15 13 Z" fill={dark} {...lw} strokeWidth={4.5} /><path d="M -11 14 Q 6 10 23 14 L 21 20 Q 6 17 -9 20 Z" fill={white} /><path d="M -7 35 Q 6 40 19 35 L 15 31 Q 6 34 -3 31 Z" fill={white} /></g>,
+    laugh: <g><path d="M -18 12 Q 6 17 30 12 Q 28 42 6 42 Q -16 42 -18 12 Z" fill={dark} {...lw} strokeWidth={4.5} /><path d="M -14 14 Q 6 18 26 14 L 24 20 Q 6 23 -12 20 Z" fill={white} /><path d="M -5 38 Q 6 28 17 38 Q 6 43 -5 38 Z" fill="#e8737c" /></g>,
+    side: <path d="M -4 24 Q 8 21 20 25" fill="none" {...lw} strokeWidth={5} />, flat: <path d="M -5 24 L 17 24" {...lw} strokeWidth={5} />, smile: <path d="M -8 20 Q 6 32 20 20" fill="none" {...lw} strokeWidth={5} />,
+    smileopen: <path d="M -11 17 Q 6 20 23 17 Q 20 36 6 36 Q -8 36 -11 17 Z" fill={dark} {...lw} strokeWidth={4.5} />, stiff: <g><path d="M -14 15 Q 6 25 26 13 Q 26 30 6 31 Q -12 31 -14 15 Z" fill={white} {...lw} strokeWidth={4} /><path d="M -12 22 Q 6 29 25 20 M -3 20 L -3 29 M 6 21 L 6 31 M 15 19 L 15 29" fill="none" stroke={ink} strokeWidth={2} /></g> };
+  return <g>{F.x === "gloom" && <g stroke="#4a4f8a" strokeWidth={3} opacity={0.5}>{[-26, -17, -8, 1, 10, 19, 28].map(x => <line key={x} x1={x} y1={-44} x2={x} y2={-24 + (x % 2) * 5} />)}</g>}
+    {eye(-1)}{eye(1)}{brow(-1)}{brow(1)}{M[F.m]}{!["so", "kinh"].includes(mood) && [-22, 34].map(x => <ellipse key={x} cx={x} cy={13} rx={10} ry={6.5} fill="#ff9aa8" opacity={ink === "#1d1a1f" ? 0.55 : 0} />)}
+    {F.x === "tears" && [-1, 1].map(k => <path key={k} d={`M ${C(k) + k * 7} 6 Q ${C(k) + k * 15} 20 ${C(k) + k * 9} 32 Q ${C(k) + k * 2} 24 ${C(k) + k * 7} 6 Z`} fill="#8fd8ff" stroke="#3f8fe0" strokeWidth={2.4} />)}
+    {F.x === "sweat" && <path d="M 40 -30 Q 50 -14 42 -9 Q 33 -12 40 -30 Z" fill="#8fd8ff" stroke="#3f8fe0" strokeWidth={2.6} />}
+    {F.x === "vein" && <path d="M 29 -36 q 6 3 5 10 M 44 -34 q -6 3 -5 9 M 28 -21 q 6 -2 7 -8 M 45 -20 q -5 -2 -7 -8" fill="none" stroke="#d4213d" strokeWidth={4} strokeLinecap="round" />}</g>;
+}
 function Face({ look, mood, R, f }: { look: Look; mood: Mood; R: number; f: number }) {
+  if (mood in FXS) return <FaceX look={look} mood={mood as MoodX} />;
   const eyeY = -R * 0.05, ex = R * 0.32;
   const blink = f % 87 < 3 && mood !== "soc";
   const eye = (sx: number) => {

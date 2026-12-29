@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { DemoVo, FPS, HI, TOTAL } from "./DemoVo";
 import { Demo3D } from "./Demo3D";
 import { Bay, BAY } from "./Bay";
-import { CastSheet, SchoolSheet, ZeroSheet } from "./Cast";
+import { CastSheet, SchoolSheet, ZeroSheet, MoodSheet, GaugeScene } from "./Cast";
 import { HeroSheet } from "./Hero";
 import { Chinh } from "./Chinh";
 import { Mau } from "./Mau";
@@ -19,4 +19,6 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Cast" component={CastSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-School" component={SchoolSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Zero" component={ZeroSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+  <Composition id="Shadow-Mood" component={MoodSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+  <Composition id="Shadow-Gauge" component={GaugeScene} durationInFrames={1} fps={FPS} width={1920} height={1080} />
 </>);

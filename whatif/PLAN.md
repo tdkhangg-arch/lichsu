@@ -45,3 +45,11 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - Not found: our combination (shadow raised by the hero's lack of light, each S-rank beaten by the logic of their own power,
   the bullies' shadows testifying).
 - Keep: shadow first in title, thumbnail and cold open. Avoid: zero-magic or body training as the selling point.
+
+### Owner's changes (29 Dec 2026, later)
+- The measuring crystal is now the Grand Gauge, a ten-storey brass machine built by the Mage Association. Hidden second needle:
+  it measures the shadow, passes SS on Zero's return and wrecks the machine ("It had just been measuring the wrong one of you").
+- Whenever Zero appears, everybody else's shadow trembles and hides while the people notice nothing; they stop shaking when his
+  shadow holds out a hand before the combined attack.
+- Every line has an expression note in `expr.py` (same order as `script.py`). New moods in `vo.tsx`: so, buon, khoc, kinh, gao, haha,
+  nghi, diu, ngan, lecuoi, mong, docuoi. Sheets: `mood-sheet.jpg`, `gauge-scene.jpg` (code in `Cast.tsx`: `Gauge`, `MoodSheet`).

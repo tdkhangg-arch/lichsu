@@ -1,7 +1,7 @@
 // Dàn nhân vật phim 1 "The Shadow": Cái Bóng, năm hạng S (bản trưởng thành + bản học sinh), giáo sư.
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { Fighter, Look, Mood, P, Pose } from "./vo";
+import { FaceX, Fighter, Look, Mood, MoodX, P, Pose } from "./vo";
 import { ODDIE } from "./Chinh";
 import { HERO, hero } from "./Hero";
 const K = "#1d1a1f", st = { stroke: K, strokeWidth: 4.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -17,7 +17,7 @@ export const SHADOW: Look = { ten: "shadow", ao: SH, quan: SH, vien: SH, giay: S
   sau: R => <g>{[[-1.02, -0.25, 0.34], [-1.0, 0.22, 0.28], [-0.8, -0.72, 0.4]].map(([x, y, r], i) => <circle key={i} cx={R * x} cy={R * y} r={R * r} fill={SH} stroke="#2f9f70" strokeWidth={4.5} />)}</g>,
   toc: (R, b) => <g transform={`rotate(${b * 0.3})`}>{[[-0.72, -0.72, 0.4], [-0.3, -1.06, 0.44], [0.26, -1.1, 0.46], [0.74, -0.8, 0.38], [0.92, -0.42, 0.24]].map(([x, y, r], i) => <circle key={i} cx={R * x} cy={R * y} r={R * r} fill={SH} stroke="#2f9f70" strokeWidth={4.5} />)}<path d={pth(R, ["M", -0.85, -0.5, "Q", -0.3, -0.75, 0, -0.62, "Q", 0.5, -0.8, 0.86, -0.5, "L", 0.7, -1, "L", -0.6, -1, "Z"])} fill={SH} />
     {[-0.2, 0.44].map(x => <g key={x}><circle cx={R * x} cy={-R * 0.05} r={R * 0.46} fill={GR} opacity={0.22} /><circle cx={R * x} cy={-R * 0.05} r={R * 0.27} fill="none" stroke={GR} strokeWidth={6} /></g>)}<path d={pth(R, ["M", 0.09, -0.08, "L", 0.15, -0.08, "M", -0.49, -0.08, "L", -0.92, -0.02])} stroke={GR} strokeWidth={5} /></g>,
-  mat: m => <g fill="none" stroke={GR} strokeWidth={5} strokeLinecap="round">{m === "gian" ? <path d="M -8 24 L 20 24" /> : m === "soc" ? <ellipse cx={6} cy={24} rx={6} ry={8} /> : <path d="M -8 20 Q 8 31 22 17" />}{[-10, 22].map(x => m === "cuoi" ? <path key={x} d={`M ${x - 6} 0 Q ${x} -9 ${x + 6} 0`} /> : <circle key={x} cx={x} cy={-3} r={3.4} fill="#fff" stroke="none" />)}</g>,
+  mat: m => ["so", "buon", "khoc", "kinh", "gao", "haha", "nghi", "diu", "ngan", "lecuoi", "mong", "docuoi"].includes(m) ? <FaceX look={{} as Look} mood={m as MoodX} ink={GR} white="#17122a" dark="#0c2a1f" /> : <g fill="none" stroke={GR} strokeWidth={5} strokeLinecap="round">{m === "gian" ? <path d="M -8 24 L 20 24" /> : m === "soc" ? <ellipse cx={6} cy={24} rx={6} ry={8} /> : <path d="M -8 20 Q 8 31 22 17" />}{[-10, 22].map(x => m === "cuoi" ? <path key={x} d={`M ${x - 6} 0 Q ${x} -9 ${x + 6} 0`} /> : <circle key={x} cx={x} cy={-3} r={3.4} fill="#fff" stroke="none" />)}</g>,
   than: q => <g fill="none" stroke="#2f9f70" strokeWidth={3}><path d={`M ${q(1.0, 2)} L ${q(-0.13, 5)}`} /><path d={`M ${q(0.7, 14)} l 4 -9 l 4 9 l 9 1 l -7 6 l 2 9 l -8 -5 l -8 5 l 2 -9 l -7 -6 Z`} stroke={GR} /></g> };
 
 // ---------- ROOK: lửa ----------
@@ -103,3 +103,54 @@ export const ZeroSheet: React.FC = () => <AbsoluteFill style={{ background: "#0c
   {Array.from({ length: 11 }, (_, i) => { const a = -1.9 + i * 0.38; return <line key={i} x1={1560 + Math.cos(a) * 46} y1={604 + Math.sin(a) * 46} x2={1560 + Math.cos(a) * (i % 2 ? 120 : 84)} y2={604 + Math.sin(a) * (i % 2 ? 120 : 84)} stroke="#fff" strokeWidth={7} strokeLinecap="round" />; })}
   <rect x={1180} y={985} width={740} height={95} fill="#0b0812" opacity={0.7} />
   <T x={1550} y={1048} s={42} c={GR} w={900}>ZERO MAGIC. SOLID STEEL.</T></svg></AbsoluteFill>;
+
+// ---------- BẢNG BIỂU CẢM theo hành trình cảm xúc ----------
+const ARC: [string, Look, string, [Mood, string][]][] = [
+  ["TUN, AGE 13-16", STUDENT.TUN, "#d8e6ff", [["mong", "first day"], ["buon", "zero"], ["khoc", "the photo"], ["so", "the cliff"], ["kinh", "one finger"], ["diu", "goodnight"]]],
+  ["ZERO, AGE 23", ZERO_COAT, "#c9efe6", [["ngan", "the laughing"], ["nghi", "the statue"], ["khinh", "long way up"], ["gao", "the punch"], ["so", "fading shadow"], ["lecuoi", "goodnight, Tun"]]],
+  ["THE SHADOW", SHADOW, "#1d3a33", [["nghi", "who, me?"], ["gao", "not tonight"], ["haha", "11,000 fails"], ["buon", "the secret"], ["diu", "stand up"], ["lecuoi", "sunset"]]],
+  ["CASSIAN", CASSIAN, "#ffe9b0", [["cuoi", "the charm"], ["khinh", "the push"], ["docuoi", "you fell"], ["haha", "goodbye"], ["kinh", "the big one"], ["khoc", "the mop"]]],
+  ["ROOK", ROOK, "#ffd2b8", [["khinh", "fifty hounds"], ["haha", "the photo"], ["gao", "the phoenix"], ["docuoi", "snap, snap"], ["so", "one spark"], ["dau", "One."]]],
+  ["BRAM", BRAM, "#ddd0ff", [["ngan", "bored"], ["quyet", "kneel"], ["nghi", "a question?"], ["gao", "the hammer"], ["kinh", "two fingers"], ["buon", "manners"]]],
+  ["ISOLDE", ISOLDE, "#cfeafa", [["khinh", "a thousand"], ["ngan", "nail check"], ["nghi", "he cleans them?"], ["kinh", "behind you"], ["so", "the mirrors"], ["khoc", "a good look"]]],
+  ["WREN", WREN, "#ffc9d2", [["khinh", "threads"], ["haha", "dance!"], ["docuoi", "it isn't dancing"], ["gao", "let go!"], ["kinh", "like a fish"], ["buon", "the bow"]]]];
+export const MoodSheet: React.FC = () => <AbsoluteFill style={{ background: "#fbf7ef" }}><svg width={1920} height={1080}><defs><clipPath id="hc"><circle r={70} /></clipPath></defs>
+  {ARC.map(([n, l, bg, list], i) => <g key={n} transform={`translate(${i % 2 * 960 + 10} ${Math.floor(i / 2) * 268 + 8})`}><rect width={940} height={254} rx={20} fill={bg} /><T x={22} y={42} s={30} a="start" c={l === SHADOW ? GR : "#1d1a1f"} w={900}>{n}</T>
+    {list.map(([m, t], j) => <g key={j} transform={`translate(${86 + j * 154} 136)`}><circle r={70} fill={l === SHADOW ? "#0f1a1c" : "#ffffffaa"} /><g clipPath="url(#hc)"><Fighter noShadow look={l} p={{ ...P.dung, mood: m, hd: 0 }} x={-2} y={l === CASSIAN || l === ROOK || l === ISOLDE ? 300 : 294} face={1} scale={1.17} f={10} /></g><circle r={70} fill="none" stroke={l === SHADOW ? "#2f9f70" : "#1d1a1f"} strokeWidth={4} /><T x={0} y={98} s={18} c={l === SHADOW ? "#fff" : "#1d1a1f"} w={700}>{t}</T></g>)}</g>)}
+</svg></AbsoluteFill>;
+
+// ---------- cái bóng run sợ của người thường + ĐẠI THƯỚC ----------
+const shade2 = (c: string): Look => ({ ten: "bong", ao: c, quan: c, vien: c, giay: c, de: c, ong: 0.8, gau: c, da: c, tay: 0.8, net: c, toc: () => null, than: () => null,
+  mat: () => <g>{[-10, 22].map(x => <g key={x}><ellipse cx={x} cy={-3} rx={12} ry={15} fill="#fff" /><circle cx={x + 2} cy={1} r={4} fill={c} /></g>)}<path d="M -9 25 q 4 -6 8 0 t 8 0 t 8 0 t 8 0" fill="none" stroke="#fff" strokeWidth={4.5} strokeLinecap="round" /></g> });
+const civ = (ao: string, quan: string, da: string, toc: H, x: Partial<Look> = {}): Look => ({ ten: "dan", ao, quan, vien: "#fff4e0", giay: "#4a3426", ong: 0.8, gau: quan, da, tay: 0.8, toc, than: () => null, ...x });
+const bun: H = R => <g><circle cx={-R * 0.3} cy={-R * 1.36} r={R * 0.36} fill="#7a4a2a" {...st} /><path d={pth(R, ["M", -1.04, 0.1, "Q", -1.3, -1.2, 0, -1.22, "Q", 1.25, -1.15, 1.02, -0.2, "Q", 0.5, -0.8, -0.3, -0.6, "Q", -0.8, -0.4, -1.04, 0.1, "Z"])} fill="#7a4a2a" {...st} /></g>;
+const tophat: H = R => <g><path d={pth(R, ["M", -0.72, -0.62, "L", -0.8, -1.9, "L", 0.82, -1.9, "L", 0.76, -0.62, "Z"])} fill="#3a3350" {...st} /><path d={pth(R, ["M", -1.3, -0.5, "L", 1.34, -0.5, "L", 1.34, -0.7, "L", -1.3, -0.7, "Z"])} fill="#3a3350" {...st} /><path d={pth(R, ["M", -0.74, -0.74, "L", 0.77, -0.74, "L", 0.78, -1.0, "L", -0.75, -1.0, "Z"])} fill="#c9a24a" /></g>;
+const crop = (c: string): H => R => <path d={pth(R, ["M", -1.02, -0.06, "Q", -1.2, -1.2, 0, -1.26, "Q", 1.2, -1.2, 1.02, -0.3, "L", 0.7, -0.6, "L", -0.6, -0.56, "Z"])} fill={c} {...st} />;
+const CIV = [civ("#c65b7c", "#5a3a5e", "#f6cfa8", bun), civ("#4f7cac", "#33406e", "#8a5a3c", crop("#1f1a26")), civ("#6b5a86", "#3a3350", "#f3c9a5", tophat), civ("#d9963c", "#6b4a3a", "#e8b896", crop("#b8442e")), civ("#5fa07a", "#3f5a4a", "#fbe3d6", bun)];
+const ENG = civ("#c98a3a", "#5a4a3c", "#f0cdb0", R => <g><path d={pth(R, ["M", -1.08, -0.42, "Q", -1.0, -1.3, 0.05, -1.3, "Q", 1.05, -1.3, 1.06, -0.46, "L", 1.4, -0.36, "L", 1.36, -0.22, "L", -1.08, -0.3, "Z"])} fill="#c98a3a" {...st} /><path d={pth(R, ["M", -0.5, 0.42, "Q", 0.12, 0.26, 0.76, 0.42, "Q", 0.5, 0.66, 0.12, 0.52, "Q", -0.24, 0.66, -0.5, 0.42, "Z"])} fill="#e8e6ea" {...st} strokeWidth={3} /></g>);
+const gear = (x: number, y: number, r: number, n: number, c: string, a = 0) => <g transform={`translate(${x} ${y}) rotate(${a})`}>{Array.from({ length: n }, (_, i) => <rect key={i} x={-r * 0.13} y={-r * 1.18} width={r * 0.26} height={r * 0.36} fill={c} {...st} transform={`rotate(${i * 360 / n})`} />)}<circle r={r} fill={c} {...st} /><circle r={r * 0.42} fill="#5a3a1c" {...st} /></g>;
+export const Gauge = ({ n1 = -120, n2 = 150, broken = 0 }: { n1?: number; n2?: number; broken?: number }) => <g>
+  {gear(-330, 330, 90, 10, "#a8702a", 8)}{gear(340, 250, 76, 9, "#a8702a", 14)}{gear(322, 410, 104, 11, "#b98236", 2)}
+  <path d="M -250 -330 L -250 -430 Q -250 -450 -230 -450 L -210 -450 L -210 -330 M 210 -330 L 210 -470 L 250 -470 L 250 -320" fill="#8a5a22" {...st} strokeWidth={6} />
+  <path d="M -300 560 L -270 -300 Q -260 -340 -220 -340 L 220 -340 Q 260 -340 270 -300 L 300 560 Z" fill="#c98f3c" {...st} strokeWidth={8} /><path d="M -300 560 L -270 -300 Q -260 -340 -220 -340 L -150 -340 L -190 560 Z" fill="#1a1030" opacity={0.16} />
+  {[[-240, -300], [240, -300], [-268, 500], [268, 500], [-256, 120], [256, 120]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={11} fill="#8a5a22" {...st} />)}
+  <circle cy={-60} r={226} fill="#8a5a22" {...st} strokeWidth={8} /><circle cy={-60} r={200} fill="#fbf0d4" {...st} strokeWidth={6} />
+  {["0", "D", "C", "B", "A", "S", "SS"].map((t, i) => { const a = (-120 + i * 40) * Math.PI / 180; return <g key={t}><line x1={Math.sin(a) * 186} y1={-60 - Math.cos(a) * 186} x2={Math.sin(a) * 164} y2={-60 - Math.cos(a) * 164} {...st} strokeWidth={8} /><T x={Math.sin(a) * 134} y={-60 - Math.cos(a) * 134 + 15} s={t === "SS" ? 42 : 40} c={i > 4 ? "#c9252c" : "#33406e"} w={900}>{t}</T></g>; })}
+  <g transform={`translate(0 -60) rotate(${n1})`}><path d="M -11 24 L 0 -158 L 11 24 Z" fill="#d4213d" {...st} strokeWidth={5} /></g>
+  <g transform={`translate(0 -60) rotate(${n2})`}><path d="M -8 20 L -3 -120 Q 8 -160 -4 -206 Q 14 -150 4 -118 L 8 20 Z" fill="#17122a" stroke={GR} strokeWidth={4} /></g><circle cy={-60} r={20} fill="#c98f3c" {...st} />
+  <path d="M -200 192 L 176 192 L 166 258 L -190 258 Z" fill="#33406e" {...st} strokeWidth={5} /><T x={-12} y={238} s={34} c="#ffd76a" w={900}>MAGE ASSOCIATION</T>
+  <rect x={196} y={192} width={150} height={116} rx={18} fill="#8a5a22" {...st} strokeWidth={6} /><rect x={218} y={214} width={110} height={72} rx={10} fill="#1d1a1f" /><path d="M -150 330 h 300 M -150 366 h 300 M -150 402 h 300" stroke="#8a5a22" strokeWidth={14} strokeLinecap="round" />
+  {broken > 0 && <g fill="none" stroke="#1d1a1f" strokeWidth={7} strokeLinecap="round"><path d="M 120 -240 L 60 -150 L 110 -100 L 40 -20" /><path d="M -270 60 L -200 110 L -230 170" /></g>}</g>;
+export const GaugeScene: React.FC = () => <AbsoluteFill><svg width={1920} height={1080}><defs><linearGradient id="gw" x2="0" y2="1"><stop offset="0" stopColor="#ffd9a0" /><stop offset="1" stopColor="#f7b98a" /></linearGradient></defs>
+  <rect width={1920} height={1080} fill="url(#gw)" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 226 - 20} y={120} width={40} height={720} fill="#eda878" opacity={0.7} />)}<rect y={90} width={1920} height={46} fill="#e0936a" {...st} /><rect y={840} width={1920} height={240} fill="#d98d63" /><path d="M 0 840 H 1920" stroke={K} strokeWidth={6} />
+  {[[180, 0.8], [260, 1.1], [120, 0.6]].map(([y, k], i) => <g key={i} fill="#fff" opacity={0.85} transform={`translate(${170 + i * 60} ${y - 60}) scale(${k})`}><circle r={46} /><circle cx={50} cy={-14} r={36} /><circle cx={-46} cy={10} r={30} /></g>)}
+  <g transform="translate(370 424) rotate(-2) scale(1.2)"><Gauge n1={-120} n2={176} broken={1} /></g>
+  {[[800, 250, 30], [860, 380, 80], [40, 330, 10], [780, 120, -20]].map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}><rect x={-10} y={-10} width={20} height={20} fill="#8a5a22" {...st} /><path d="M -34 0 l -22 0 M -30 -14 l -18 -8" stroke={K} strokeWidth={5} strokeLinecap="round" /></g>)}
+  <g transform="translate(850 912)"><Fighter noShadow look={{ ...SHADOW }} p={{ ...P.dung, aF: [-60, -40], aB: [150, 170], mood: "haha" }} x={86} y={0} face={1} scale={2.0} f={10} /></g>
+  <Fighter noShadow look={ZERO_COAT} p={{ ...P.dung, aF: [-52, -80], aB: [20, 40], mood: "ngan" }} x={868} y={948} face={1} scale={1.62} f={10} />
+  <Fighter noShadow look={ENG} p={{ ...P.dung, aF: [-60, -110], aB: [70, 120], lean: -10, mood: "kinh" }} x={150} y={1070} face={1} scale={1.02} f={10} />
+  {CIV.slice(0, 4).map((l, i) => { const x = 1160 + i * 196, ps: Pose[] = [{ ...P.dung, aF: [40, 150], aB: [30, 140], y: 26, lean: 12 }, { ...P.dung, aF: [20, 120], aB: [30, 130], y: 40, lean: -6 }, { ...P.dung, aF: [44, 156], aB: [36, 146], y: 18, lean: 8 }, { ...P.dung, aF: [30, 130], aB: [24, 120], y: 44, lean: -10 }]; return <g key={i}>
+    <g opacity={0.82}><Fighter noShadow look={shade2("#7a3f4a")} p={{ ...ps[i], mood: "so" }} x={x + 30} y={880} face={i % 2 ? -1 : 1} scale={1.72} f={10} /></g>{[-1, 1].map(k => <path key={k} d={`M ${x + 34 + k * 98} ${470 + (i % 2) * 24} q ${k * 12} 13 0 26 q ${-k * 12} 13 0 26 q ${k * 12} 13 0 26`} fill="none" stroke="#7a3f4a" strokeWidth={7} strokeLinecap="round" />)}</g>; })}
+  {CIV.slice(0, 4).map((l, i) => <Fighter key={i} noShadow look={l} p={{ ...P.dung, aF: i % 2 ? [70, 110] : [20, 120], aB: [-10, 30], lean: i % 2 ? -8 : 6, mood: "haha" }} x={1145 + i * 196} y={1030 + (i % 2) * 16} face={-1} scale={1.12} f={10} />)}
+  <T x={1480} y={250} s={52} c="#7a2e3a" w={900}>THE PEOPLE ARE LAUGHING.</T><T x={1480} y={312} s={52} c="#7a2e3a" w={900}>THEIR SHADOWS AREN'T.</T>
+</svg></AbsoluteFill>;
