@@ -70,3 +70,10 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - Mã: `ba-nhung-vlog/vo/src/Lua.tsx` (kịch bản, máy quay, chó lửa, phượng hoàng, cửa bóng), `lualinh.ts` (lưỡi lửa), `quang.ts` (nhoè máy quay + bokeh theo chiều sâu, tia sáng), `ongkinh.ts` (vật tiền cảnh, chữ phấn). Tiếng: `sfx_lua.py`. Xuất: `lua.sh` (khoảng 55 phút).
 - Yêu cầu của chủ kênh: trận đấu phải cho thấy sức mạnh áp đảo, không đổi đòn ngang nhau; chuyển động mềm, không giống con rối; sau trận Rook thì Zero cởi trần (`zeroBare`).
 - Đề xuất kịch bản chờ duyệt: `01-shadow/khoa-hoc-va-nhip-cau.md`.
+
+## Phong cách mới từ 29/12/2026 (chủ kênh yêu cầu, tham khảo cách làm của kênh Mr. Blank, không sao chép nhân vật hay cảnh)
+- **Nhân vật 2D vẽ tay** (`vo/src/muc.ts`, `nguoi.ts`): màu loang cọ nước, bóng mềm lạnh, viền mực dày mỏng, nét trong mảnh, má gạch chéo, viền sáng phân phe (Zero cyan, Rook cam, Cái Bóng xanh lá). Rook và quân địch tô đen, mắt và miệng sáng. Tay chân uốn cong C/S; tóc, vạt áo, đuôi băng tay trễ theo sau; chớp mắt; đổi nét mặt chạy dần.
+- **Bối cảnh 3D** (`canh.ts`, `quang.ts`): tô phẳng loang màu, viền mực tự động từ chiều sâu, sương ba lớp, đám đông nhân bản. Lửa phẳng ba màu (`lualinh.ts: ngon`).
+- **Động tác**: lấy đà, bung 2-3 khung, giữ dáng. Đấm liên hoàn vẽ nhiều tay hình quạt, vệt chém trắng cyan. Khung va chạm trắng, đen, đỏ thẫm.
+- **Bối cảnh phải đổi liên tục theo trận.** Kế hoạch trận Rook: phố đang cháy (bầy chó, bóng trồi lên) → mái nhà đêm trăng (bóng tóm chó giữa không trung) → xuyên mái rơi vào đại sảnh lâu đài (phượng hoàng lao dọc hành lang, một đấm) → sàn sập xuống hang dung nham (áo cháy, im lặng, thổi tắt ngọn lửa cuối) → búng tay, Rook bay ngược lên qua từng tầng, ra tận bầu trời.
+- Tham khảo YouTube: chỉ xem được ảnh bìa và 3 khung hình qua i.ytimg.com, video bị chặn.

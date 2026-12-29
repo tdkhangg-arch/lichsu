@@ -9,3 +9,6 @@ export class Lop { p = [new Path2D(), new Path2D(), new Path2D()];
   fill(g: G2, tone = 0, a = 1) { g.save(); this.p.forEach((q, i) => { g.globalAlpha = a * [0.86, 0.95, 1][i]; g.fillStyle = MAU[tone][i]; g.fill(q, "nonzero"); }); g.restore(); } }
 /** khối trơn qua các điểm */
 export function tron(P: XY[]): Path2D { const q = new Path2D(), n = P.length, m = (i: number): [number, number] => { const a = P[i % n], b = P[(i + 1) % n]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }; q.moveTo(...m(n - 1)); for (let i = 0; i < n; i++) q.quadraticCurveTo(P[i][0], P[i][1], ...m(i)); q.closePath(); return q; }
+
+/** ngọn lửa phẳng vẽ tay: chùm lưỡi nhọn ba lớp, lưỡi giữa cao nhất, nhảy ở 12 hình/giây cho ra nhịp vẽ tay */
+export function ngon(g: G2, x: number, y: number, w: number, h: number, t: number, sd: number, a = 1) { const L = new Lop(), f = Math.floor(t * 12) / 12, n = 7; for (let i = 0; i < n; i++) { const u = i / (n - 1) * 2 - 1, k = 1 - 0.62 * u * u, s = Math.sin(f * 9 + i * 1.9 + sd), q = Math.sin(f * 13 + i * 2.7 + sd * 3); L.blade(x + u * w * 0.46, y + 3, -Math.PI / 2 + u * 0.26 + 0.1 * s, h * k * (0.82 + 0.26 * q), w * 0.36, 0.16 * s); } L.fill(g, 0, a); }
