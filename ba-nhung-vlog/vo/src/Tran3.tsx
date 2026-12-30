@@ -17,7 +17,7 @@ const pZ = doan([[0, duong([[0, ZX, 0, 0], [NHAY, ZX, 0, 0], [MAI, ZX + 40, 1150
 const HV = (x: number, y: number, z: number) => (t: number): V3 => [x + 10 * Math.sin(t * 1.3), y + 16 * Math.sin(t * 2.4), z];
 const pR = doan([[0, HV(ZX + 950, 430, -90)], [MAI, t => { const k = at(t, 26.4, 28.2), h = HV(lerp(1180, 980, k), lerp(330, 620, k), -330)(t); return h; }], [SA, t => t < NO ? HV(620, 980, -2500)(t) : duong([[NO, 620, 980, -2500], [38.5, 1020, 660, -1300, oc], [SAP + 0.1, 520, 470, -620], [HANG, 480, -200, -400, iq]])(t)], [HANG, duong([[HANG, RH, 2600, 0], [42.72, RH - 60, 2100, 0], [ROI, RH, 0, 0, iq], [BUNG + 0.03, RH, 0, 0], [LEN, RH + 260, 2300, -60, lin]])], [LEN, duong([[LEN, 0, -260, -300], [MOC.COT[0], 1180, 640, -900, oc], [MOC.COT[1], 1230, 660, -1800, lin], [MOC.COT[2], 1245, 640, -2700, lin], [CO, 1250, 610, -3560, lin], [CO + 0.5, 1250, 640, -3590, oc], [66.5, 1250, 600, -3590]])]]);
 // ---------- tư thế ----------
-const trai = (p: D): D => ({ ...p, yaw: 180 - yaw0(p) }), KINH: D = { ...TUI, aF: [58, 150], sF: [14, -22], aB: [-26, 24], hd: -4 }, CHAMD: D = { ...DAP, lean: 46, y: 68, aF: [14, -4], hd: 10 };
+const trai = (p: D): D => ({ ...p, yaw: 180 - yaw0(p) }), KINH: D = { ...TUI, aF: [92, 170], sF: [8, -16], aB: [-26, 24], hd: -4 }, CHAMD: D = { ...DAP, lean: 46, y: 68, aF: [14, -4], hd: 10 };
 const NE1: D = { ...TUI, lean: -32, hx: -16, y: 16, cF: [36, 0], cB: [-34, 0], qy: 0.55, sp: -6, hd: 14, mood: "hukh" }, NE2: D = { ...TUI, lean: 28, hx: -14, y: 46, cF: [38, 0], cB: [-34, 0], qy: 0.6, sp: 12, hd: -10, hr: 12, mood: "khinh" }, NE3: D = { ...TUI, lean: 4, hx: 14, y: 20, cF: [40, 0], cB: [-24, 0], qy: 0.1, tw: 26, hr: -12, mood: "hukh" };
 const CHI: D = { ...DUNG, lean: 5, hx: 6, cF: [26, 0], aF: [92, 88], sF: [-6, -4], aB: [-26, 24], sB: [27, -40], qy: 0.62, tw: 10, hd: 3 }, THOID: D = { ...TUI, lean: 15, hx: -4, sp: 4, hd: 8 };
 const lon = (a: number, b: number, d = 360): KF[] => [[a + (b - a) * 0.2, { ...CUON, rot: d * 0.14 }, (b - a) * 0.2, "deu"], [a + (b - a) * 0.78, { ...CUON, rot: d * 0.84 }, (b - a) * 0.58, "deu"], [b, { ...ROID, rot: d }, (b - a) * 0.22, "deu"], [b + 0.001, ROID, 0.001]];
@@ -75,8 +75,8 @@ const SH: Goc[] = [
   [16.2, q => eye([ZX + lerp(-60, 40, q), 330, lerp(560, 520, q)], [ZX - 420, 330, -140], lerp(5, 1, q), 44)],
   [16.68, q => eye([ZX + lerp(560, 500, q), 120, 380], [ZX + 960, 170, -80], lerp(-8, -4, q), 42)],
   [17.15, q => eye([ZX + 430, 100, 420], [ZX + lerp(1150, 850, q), 170, -160], lerp(8, 3, q), 64)],
-  [18.05, q => orb([ZX + 30, 240, 0], lerp(1250, 1080, q), lerp(-34, -24, q), lerp(8, 4, q), lerp(-6, -2, q), 54)],
-  [18.86, (_q, t) => { const z = pZ(t); return eye([ZX + 300, 1560, 420], [ZX + 20, z[1] * 0.92 + 170, 0], 8, 58); }],
+  [17.58, q => orb([ZX + 40, 235, 0], lerp(1000, 880, q), lerp(-26, -10, q), lerp(8, 4, q), lerp(-6, -2, q), 54)],
+  [18.86, (_q, t) => { const z = pZ(t); return eye([ZX + 300, 1560, 420], [ZX + 20, z[1] * 0.95 + 260, 0], 8, 58); }],
   // ---- mái nhà
   [MAI, (q, t) => orb([20, 260 + pZ(t)[1] * 0.4, 0], lerp(1650, 1300, io(q)), lerp(-22, -14, q), lerp(16, 6, q), lerp(8, 2, q), 56)],
   [20.12, q => orb([10, 330, 0], lerp(1080, 860, q), lerp(24, 10, q), lerp(-10, -5, q), lerp(-7, -3, q), 56)],
