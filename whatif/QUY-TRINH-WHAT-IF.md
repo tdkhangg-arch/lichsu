@@ -18,3 +18,10 @@ Bản gốc viết cho Blender; mình dùng three.js + Remotion nên chỉ lấy
 - **Bãi chiến trường:** ngay từ đầu trận mặt đất đã nứt, có hố, gạch vụn, xà gỗ gãy; đánh tới đâu tan hoang tới đó và dấu vết giữ nguyên (`baiChien`). Nhà xuyên thủng rồi sập (`xuyen`, `sap`).
 - Bối cảnh và góc máy đổi liên tục theo hướng người bị đánh văng.
 - Mẫu: `Dien2.tsx` (`Shadow-Dien2`), `dien2.sh`, `sfx_dien2.py`.
+
+## Trận Rook trọn vẹn (`Shadow-Tran4`, 91 giây) – mẫu cho các trận sau
+- **Cảnh phải nối tiếp:** khán giả luôn thấy nhân vật ĐI từ nơi này sang nơi kia, cùng bầu trời, cùng dấu đổ nát. Rook: phố -> bay lên mái -> phượng hoàng đâm thủng mái -> đại sảnh (lỗ trần còn nguyên) -> bị giáng xuyên sàn, móng, hầm rượu, đất rễ cây, xương cổ, đá tinh thể, đá nóng chảy -> hang dung nham -> bay ngược lên đúng cái giếng đó. Cấm cắt thẳng sang nơi mới, cấm chớp trắng để giấu chỗ nối.
+- **Mã:** `Pho1.tsx` (phố), `TranB.tsx` (thân trận theo đồng hồ cũ), `Chen.tsx` (giếng xuyên đất, xuống và lên), `Tran4.tsx` (ghép dòng thời gian), `canh.ts` (`mai`, `sanh`, `gieng`, `ham`; `TANG` = các tầng đất). Xuất: `tran4.sh`.
+- **Nét mặt:** `mat.ts` + `mat3.ts`. Mỗi cảm xúc một dáng riêng: `so` tái mặt, răng va lập cập, con ngươi co tí; `kinh` há vuông, tóc dựng; `khinh` sụp mí nhìn xuống, nhếch một bên mép; `hukh` nhếch hở răng; `choang` mắt xoáy ốc; `docuoi` cười gượng. Người diễn theo mặt (`dien2` trong TranB: khinh thì ngửa cằm, sợ thì rụt cổ và run).
+- **Tiếng:** KHÔNG dùng tiếng tổng hợp sóng sin kiểu cũ (nghe giống các kênh khác). Kho riêng `vo/tieng/*.mp3` tạo bằng ElevenLabs Sound Effects v3 (mỗi tiếng một lời tả ngắn, 2-4 bản, rất rẻ), soi bằng `nghe.py`. `sfx_tran4.py` dựng như phim: mỗi cú đánh 3-5 lớp + nền trầm, điểm va canh đúng khung hình, vang riêng từng không gian, trái phải theo hình, lặng khoảng 0,1 giây trước cú lớn, nhạc hạ xuống dưới giọng.
+- **Còn thiếu:** nhân vật quần chúng có mặt mũi, quần áo, biểu cảm riêng (khán giả sảnh hiện là bóng tối mắt sáng). Làm sau khi chốt trận Rook.
