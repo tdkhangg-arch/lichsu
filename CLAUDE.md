@@ -141,6 +141,17 @@ Crowd characters and bridge scenes approved 30 Dec 2026. Owner feedback applied:
 Built the same day, waiting for the owner's review: bridge `Shadow-NoiDong`, fight 2 `Shadow-Bram` (purple), fight 3 `Shadow-Isolde` (ice), fight 4 `Shadow-Wren` (red). Each is `src/Tran*.tsx` + `sfx_*.py` (shared sound kit `tiengkit.py`), rendered with `noi.sh COMP FRAMES CHUNKS WAV NAME`. Shared pieces: `NoiDong.tsx` (engine `dungPhim`), `vatthe.ts` (3D props), `sanbong.ts` (floor shadows, cracks), `guong.ts` (mirrors), `dan.ts` `CHU` (bosses, king). Next: "All at once", then Cassian. Never run more than 4 renderers at once (memory).
 Avoid single raised fingers in close-up (reads as a rude gesture).
 
+**Owner's rules for the fights (30 Dec 2026, evening; keep for every later scene):**
+- The base is what was learned from the MIKO channel (cutting rhythm, coiled punches, constantly changing camera, weight in flights and landings). Tricks from elsewhere (e.g. the owner's `cartoon-shorts.zip`: eyes react first, then head, then arms; a shockwave makes things react when it reaches them) are only added where they fit. That zip is licensed for private use: never commit its files.
+- Fights must feel cinematic, smooth and soft, never stiff: anticipation, full extension, follow-through, recovery, motion blur, slow-motion at the key moment.
+- Every opponent has their own set of moves: Rook fire and hounds, Bram gravity and rocks, Isolde ice and mirrors, Wren threads and puppets. Do not repeat moves between them.
+- Every character must be built like ZERO: volume, visible shoulder, elbow, hip and knee joints, hair and clothes that swing with the motion (see `isd`/`isw`/`tocD` in `nhan3.ts`, `mem` and `quan` in `TranIsolde.tsx`). No flat "paper" people, no long rigid cone skirts that hide the legs.
+- ZERO's shadow moves like flowing ink: it slithers, wraps around and swallows (`muc3`, `bongZ` in `TranBram.tsx`, `ranMuc` in `TranIsolde2.tsx`). Pits and craters are big, deep and 3D.
+- An area effect covers the whole arena (when Isolde freezes the crowd, everybody and everything freezes).
+
+Version 2 of the fights follows the owner's own scripts: `Shadow-Bram2` (80.48 s, `sfx_bram2.py`), `Shadow-Isolde2` (87 s, `sfx_isolde2.py`), `Shadow-Wren2` (73.77 s, `sfx_wren2.py`); they replace `Shadow-Bram`, `Shadow-Isolde`, `Shadow-Wren` but reuse scenes from those files, so keep them.
+Work on new scenes in the copy `ba-nhung-vlog/lam/` (git-ignored) while `vo/` is rendering, because every render chunk re-bundles `src/`; copy back afterwards.
+
 Animated second-person "What If" stories for foreign viewers, new original protagonist, settings that change per story
 (not Vietnam, not Bà Nhung). Plan, protagonist options and pilot ideas: `whatif/PLAN.md`. Channel research:
 `ba-nhung-vlog/NGHIEN-CUU-KENH.md`. Animation code (2D rig in 3D sets, flying, fights): `ba-nhung-vlog/vo/`.
