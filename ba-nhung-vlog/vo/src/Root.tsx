@@ -1,5 +1,6 @@
 import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
 import { BangCho } from "./BangCho";
+import { DAIN, NoiDong } from "./NoiDong";
 import { Composition } from "remotion";
 import { THU, Thu } from "./Thu";
 import { TR, Tran } from "./Tran"; import { Tran3 } from "./Tran3"; import { DAI4, Tran4 } from "./Tran4"; import { DN2, Dien2 } from "./Dien2"; import { DN, Dien } from "./Dien"; import { BangDong, DG } from "./BangDong"; import { BangThu } from "./BangThu"; import { BangCanh } from "./BangCanh";
@@ -40,6 +41,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Dan" component={BangDan} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Cho" component={BangCho} durationInFrames={5} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Noi" component={Noi} durationInFrames={8} fps={FPS} width={1920} height={1080} />
+  <Composition id="Shadow-NoiDong" component={NoiDong} durationInFrames={Math.round(DAIN * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Canh" component={BangCanh} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Lua" component={Lua} durationInFrames={LEN_LUA * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-Hop" component={HopDemo} durationInFrames={LEN * HI} fps={FPS * HI} width={1920} height={1080} />
