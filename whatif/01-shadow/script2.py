@@ -1,13 +1,13 @@
 # Kịch bản bản 2 (30/12/2026): sửa 5 điểm theo bộ quy tắc giữ chân khán giả. Dựng từ bản 1 (script.py): giữ(k) = dùng nguyên câu k và giọng đã thu; moi(...) = câu phải thu lại.
 # Theo yêu cầu chủ kênh: nhân vật chính KHÔNG có tên và KHÔNG tự nói; mọi lời của cậu thành giọng kể gọi "you". "Zero" chỉ là biệt danh cả trường đem ra cười. Tên kênh: MINKU.
 # Thời lượng tính theo giọng thật (timing.json), không theo ước lượng.
-import json, os, re
+import hashlib, json, os, re
 from script import CH as CU, NAME, fmt
 from expr import E as BC
-HERE = os.path.dirname(os.path.abspath(__file__)); DO = json.load(open(HERE + "/timing.json")); ROW = [r for c in CU for r in c[2]]; TOC = 2.72
+HERE = os.path.dirname(os.path.abspath(__file__)); DO = json.load(open(HERE + "/timing.json")); ROW = [r for c in CU for r in c[2]]; TOC = 2.72; MOI = json.load(open(HERE + "/timing2.json")) if os.path.exists(HERE + "/timing2.json") else {}
 TEN = lambda s: re.sub(r"\bTun\b", "Zero", s)                # nhân vật chính không có tên; trong ghi chú hình gọi theo biệt danh Zero
 def giu(k, pic=None, phan="", ex=None): r = ROW[k]; return dict(ai=r[0], en=r[1], vi=r[2], hinh=TEN(pic or r[3]), ex=r[4] if ex is None else ex, bc=TEN(BC[k]), phan=phan, cu=k, dai=DO[str(k)]["dur"])
-def moi(ai, en, vi, hinh, ex, bc, phan=""): return dict(ai=ai, en=en, vi=vi, hinh=TEN(hinh), ex=ex, bc=TEN(bc), phan=phan, cu=None, dai=max(.7, len(en.split()) / TOC))
+def moi(ai, en, vi, hinh, ex, bc, phan=""): return dict(ai=ai, en=en, vi=vi, hinh=TEN(hinh), ex=ex, bc=TEN(bc), phan=phan, cu=None, dai=MOI.get(hashlib.sha1(en.encode()).hexdigest()[:10], {}).get("dur") or max(.7, len(en.split()) / TOC))
 g = giu
 CH2 = [
 ("Cold open: The wrong way", "Mở màn: cái bóng chỉ sai hướng", [
@@ -80,7 +80,7 @@ CH2 = [
 ("All at once", "Tất cả cùng lúc", [
  g(125, ex=1.4),
  moi("N", "Four S-ranks. One spell. White fire, heavy as a mountain, wrapped in mirrors, stitched shut with red thread. They've only used it once. On a country.", "Bốn hạng S. Một chiêu. Lửa trắng, nặng như núi, bọc trong gương, khâu kín bằng tơ đỏ. Họ mới dùng đúng một lần. Với cả một đất nước.", ROW[126][3], 2.4, BC[126]),
- moi("N", "You take off your glasses. You fold them. You hand them to the nearest guard.", "Bạn tháo kính. Gấp lại. Đưa cho người lính gác gần nhất.", "Hài: mọi thứ đang rung chuyển, riêng Tun gấp kính rất cẩn thận.", .8, BC[127]), moi("N", "You even say please.", "Bạn còn nói làm ơn nữa.", ROW[128][3], .6, BC[128]),
+ moi("N", "You take off your glasses. You fold them. You hand them to the nearest guard.", "Bạn tháo kính. Gấp lại. Đưa cho người lính gác gần nhất.", "Hài: mọi thứ đang rung chuyển, riêng Zero gấp kính rất cẩn thận.", .8, "Zero: chăm chút gấp kính. Lính gác: không tin nổi"), moi("N", "You even say please.", "Bạn còn nói làm ơn nữa.", ROW[128][3], .6, BC[128]),
  moi("N", "Then your shadow turns to the others. The ones still shaking. It holds out a hand.", "Rồi cái bóng của bạn quay sang những cái bóng khác. Những cái vẫn còn run. Nó chìa tay ra.", ROW[130][3], 1.2, BC[130]),
  g(131, ex=2.2, phan="SHADOWS: 1 → 100,000"), g(132, ex=6.5),
  moi("N", "It breaks into four. Every piece goes home to its owner.", "Nó vỡ làm bốn. Mảnh nào tìm về đúng chủ của mảnh đó.", ROW[133][3], 2.8, BC[133]), g(134, ex=1.4)]),
