@@ -11,3 +11,10 @@ Bản gốc viết cho Blender; mình dùng three.js + Remotion nên chỉ lấy
 8. **Chuyển động:** cú đấm tới đích chừng 3 khung ở 24 hình/giây; lực đi từ chân, hông, vai, tay; người kia phản ứng đúng khung bị trúng; có gió, bụi; không ai đứng đơ sau cú đánh. **Đo bằng `ba-nhung-vlog/vo/do.sh`:** chỗ giật, trượt chân, đứng im, khoảng cách nắm đấm tới mặt.
 9. **Ánh sáng:** mỗi cảnh một nguồn chính, một màu, chạm vào mặt; có bóng dưới chân. Gom một khung mỗi cảnh vào một ảnh để duyệt trước khi xuất.
 10. Góp ý cần ba thứ: giây thứ mấy, sai gì, muốn gì.
+
+## Yêu cầu của chủ kênh cho cảnh đánh nhau (30/12/2026)
+- **Đòn đánh phải co rồi mới duỗi rồi giật về** (`damK`, `daK` trong `vo/src/dong.ts`): khuỷu kéo sát hông, vai xoay, cẳng tay bật ra sau cùng; đá thì nhấc gối gập ống chân trước.
+- **Trúng đòn thì bay xa**, rơi xuống cày một vệt dài lún đất đá (`ranh` trong `vo/src/bai.ts`).
+- **Bãi chiến trường:** ngay từ đầu trận mặt đất đã nứt, có hố, gạch vụn, xà gỗ gãy; đánh tới đâu tan hoang tới đó và dấu vết giữ nguyên (`baiChien`). Nhà xuyên thủng rồi sập (`xuyen`, `sap`).
+- Bối cảnh và góc máy đổi liên tục theo hướng người bị đánh văng.
+- Mẫu: `Dien2.tsx` (`Shadow-Dien2`), `dien2.sh`, `sfx_dien2.py`.
