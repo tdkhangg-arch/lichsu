@@ -19,6 +19,7 @@ AUDITION = {"N1":("Jon","Cp4ilDy8q36L6pszGCNr"),"N2":("Joe","5Xx8kcjjamcaKohQT5w
  "C1":("Josh","NXaTw4ifg0LAguvKuIwZ"),"C2":("William","NmpxQl3ZUbfh8HgoNCGM"),"B1":("Carter","qNkzaJoHLLdpvgh5tISm"),"B2":("Bjorn","ljo9gAlSqKOvF6D8sOsX"),
  "W1":("Brittney","esy0r39YPLQjOczyOib8"),"W2":("Veronica","ejl43bbp2vjkAFGSmAMa"),"P1":("Beezle","BBfN7Spa3cqLPH1xAS22"),"P2":("Alistair","8JCUMl9Ev0c6NwL19LvI"),
  "H1":("James","TyV764UpbFWIbpktlOOT"),"H2":("Elliott","642gSURPsKb4OdCDpkPc"),"K1":("Grampa","MKlLqCItoCkvdhrxgtLv"),"K2":("Older Joe","qxePw1S1QmBgjlU3GIy5")}
+AUDITION["R1"] = ("Seth (Rook, 30/12/2026)", "cYFZSlrM2dt21SlCIokN")
 PICK = {"N": "N1", "Y": "Y1", "S": "S1", "C": "C1", "B": "B1", "W": "W1", "P": "P2", "H": "H1", "K": "K1"}
 TAG = {12:"[puzzled, gently]",33:"[suspicious]",37:"[warm, apologetic]",40:"[softly, almost kind]",43:"[whispers, tearful]",44:"[low, fierce]",47:"[breathless, scared]",48:"[a little hurt, then tender]",49:"[quietly, ashamed]",50:"[like sharing a secret]",51:"[proud, deep]",52:"[serious]",63:"[panting]",64:"[amused]",66:"[hesitant]",
  75:"[booming, bored]",77:"[flustered]",78:"[calm]",84:"[whispers, shaken]",85:"[dry, calm]",86:"[through gritted teeth]",94:"[quiet, cold]",97:"[deep, commanding]",99:"[conversational]",103:"[flat]",112:"[quiet]",115:"[playful, purring]",118:"[deadpan]",122:"[confused, panicking]",125:"[furious, cold]",128:"[polite]",
