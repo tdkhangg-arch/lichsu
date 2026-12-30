@@ -131,7 +131,11 @@ history channel. Plan, channel name ideas and the first-season episode list: `di
 Scripts in `disasters/scripts/`. Episode 1: Halifax Explosion (Canada, 1917), narration written.
 Reuse `index.html` and `tools/` for visuals, voice and music.
 
-## Fourth project: international "What If" channel (English, separate channel)
+## Fourth project: MINKU, international "What If" channel (English, separate channel)
+Channel name **MINKU** (owner, 30 Dec 2026). The protagonist has **no name and never speaks**: everything he says is told by the
+narrator as "you". "Zero" is only the nickname the arena laughs at and later chants. Film 1 "The Shadow": current script is version 2
+(`whatif/01-shadow/script2.py` → `script-ban2.md`, `KICH-BAN-CAI-BONG-BAN-2.docx`, built with `build2.py`); version 1 is kept. Lines marked
+THU MỚI still need recording. Production rules (soft motion, thin fire and smoke, connected scenes, real layered sound): `whatif/QUY-TRINH-WHAT-IF.md`.
 Animated second-person "What If" stories for foreign viewers, new original protagonist, settings that change per story
 (not Vietnam, not Bà Nhung). Plan, protagonist options and pilot ideas: `whatif/PLAN.md`. Channel research:
 `ba-nhung-vlog/NGHIEN-CUU-KENH.md`. Animation code (2D rig in 3D sets, flying, fights): `ba-nhung-vlog/vo/`.
