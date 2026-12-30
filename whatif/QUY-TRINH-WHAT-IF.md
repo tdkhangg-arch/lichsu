@@ -33,3 +33,6 @@ Bản gốc viết cho Blender; mình dùng three.js + Remotion nên chỉ lấy
 - **Giữ khoảng cách trước chiêu lớn:** nhân vật chính bay tới thì đối thủ bay lùi ra xa rồi mới tung chiêu. Trên hình hai người cách nhau ít nhất nửa khung; quân của hai bên không chồng lên nhau trước lúc va chạm.
 - Mỗi khung chỉ một điểm nhìn chính. Đối thủ không được lọt nửa người ở góc khung khi đang quay người khác.
 - **Đòn kết hai nhịp:** búng tay một cái, đối thủ bay lên; nhân vật chính bay theo đấm thêm một cú, đối thủ bắn vào lá cờ biểu tượng của chính hắn.
+
+## Hiệu ứng đòn đánh (chủ kênh yêu cầu 30/12/2026, dùng cho mọi trận)
+Mỗi đòn có 4 lớp, làm bằng `ba-nhung-vlog/vo/src/chieu.ts`: (1) tụ sáng ở nắm tay hoặc bàn chân lúc lấy đà, (2) dải xé gió bám đúng đường tay chân, có sóng khí chẹn phía trước, (3) nhoè chuyển động thật lúc ra đòn (`mo()`), (4) trúng đòn: vòng hơi nước nở ra, tia văng, vệt loé ngang. Quay chậm một nhịp ngay trước cú lớn. Màu riêng từng người: nhân vật chính xanh ngọc, Rook lửa cam, bóng xanh lá; các đối thủ sau mỗi người một màu.
