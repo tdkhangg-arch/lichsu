@@ -31,7 +31,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Thu" component={Thu} durationInFrames={THU * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-BangThu" component={BangThu} durationInFrames={4} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Tran" component={Tran} durationInFrames={TR * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
-  <Composition id="Shadow-Dong" component={BangDong} durationInFrames={DG * 60 + 4} fps={60} width={1920} height={1080} />
+  <Composition id="Shadow-Dong" component={BangDong} durationInFrames={DG * 60 + 5} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Dien" component={Dien} durationInFrames={DN * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-Tran3" component={Tran3} durationInFrames={TR * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-Canh" component={BangCanh} durationInFrames={3} fps={FPS} width={1920} height={1080} />
