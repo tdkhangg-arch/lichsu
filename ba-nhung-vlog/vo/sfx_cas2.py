@@ -1,0 +1,54 @@
+# Tiếng cho trận cuối phần 2 (Shadow-Cas2, 84 s) -> out/sfx_cas2.wav. Mốc khớp TranCas2.tsx.
+import os, re; os.environ["DAI"] = "84.0"
+dau = open("sfx_cas1.py").read().split("# --- 1.")[0].replace('os.environ["DAI"] = "76.0"', "").replace('open("src/TranCas1.tsx")', 'open("src/TranCas2.tsx")'); exec(dau)
+def nuoc(t, g, pan=0, p=1.0):                                  # nước bắn: tiếng ồn lọc dải, tắt dần, kèm giọt rơi
+    n = int(1.7 * SR); x = np.arange(n) / SR; y = rng.standard_normal(n); a = loc(y, 260 * p, 2600 * p) * np.exp(-x * 4.2) + .7 * loc(y, 2200, 8000) * np.exp(-x * 7) * np.minimum(1, x / .03); y = a * np.minimum(1, x / .006); dat(t, y / (np.abs(y).max() + 1e-9) * .5, g, pan, "fx", .4); P(t, "bung2", g - 7, pan, .7, dai=.35)
+def tia(t0, t1, g, f=110, pan=0): nang(t0, t1, g, f, pan); nang(t0, t1, g - 4, f * 3, pan); nen("runso1", t0, t1, g - 6, 1.5, bus="fx", vao=.03, ra=.2)
+def khoc(t, g):                                               # tiếng kêu của cái bóng: hai giọng trượt xuống, mờ như gió
+    n = int(1.1 * SR); x = np.arange(n) / SR; y = 0
+    for f, a in ((520, 1), (783, .5), (1046, .25)): fr = f * (1.12 - .34 * (x / 1.1) ** 1.4) * (1 + .012 * np.sin(2 * np.pi * 6.2 * x)); y = y + a * np.sin(2 * np.pi * np.cumsum(fr) / SR)
+    y = (y + .5 * loc(rng.standard_normal(n), 500, 1500)) * np.minimum(1, x / .12) * np.exp(-np.maximum(0, x - .35) * 3.4); dat(t, y * .13, g, 0, "fx", .9)
+# --- 4. tia sáng, cánh tay
+nen("gioroi2", 0, 10, -22, .55, 900, ra=.4); nang(0, 2.5, -8, 110); day(0, 2.5, (-19, -12, -7), -12, .4, .06); nen("runso1", 1.3, 2.52, -10, 1.3, bus="fx", vao=1.0, ra=.03); [chuong(1.4 + .11 * i, 523 * 2 ** (2 * i / 12), -9, 1.2, .2) for i in range(10)]; LANG.append((2.47, 2.54))
+lon(2.55, [("no2", 0, 1.1)], 1, 50, 1.4, .3); tia(2.55, 4.35, 0, 98, .1); [P(2.63 + .075 * i, ("tuong1", "sapnha1", "tuong2", "kinh1", "tuong3", "sapnha2", "kinh2", "tuong1", "tuong2")[i], -4, .5 - .12 * i, .9 + .05 * (i % 3), dai=.9) for i in range(9)]
+P(3.15, "muc1", -2, .1, 1.0); LANG.append((3.34, 3.395)); lon(3.4, [("no1", 2, .8), ("dam1", 1, .7), ("muc2", 0, .8)], 5, 38, 2.4); P(3.5, "keo2", -7, .1, .45, va=False, dai=.8); nen("bongluot1", 3.45, 4.6, -7, .6, bus="fx", vao=.02, ra=.6)
+[P(4.5 + .33 * i, "da" + str(1 + i % 3), -15, .2, 1.1, dai=.3) for i in range(5)]; khoc(6.33, 0); khoc(6.62, -7); day(4.4, 7.7, (-19, -16, -12), -13, 1, .4); ken(6.4, -19, -12)
+nen("runso1", 7.6, 8.95, -6, .8, bus="fx", vao=1.0, ra=.03); P(7.7, "gioroi1", -8, 0, .6, va=False, dai=1.3, vao=1.0, ra=.04); [trong(7.7 + .2 * i, -10 + i, 1) for i in range(6)]; day(7.6, 8.95, (-14, -7, -2), -8, 1.0, .03); LANG.append((8.96, 9.0))
+P(8.93, "batnhay1", 0, -.3, .7); lon(9.05, [("dam1", 3, .65), ("no1", 1, .8), ("dapdat1", 0, .8)], 5, 38, 2.0); P(9.15, "gioroi1", 1, 0, 1.3, va=False, dai=1.2, vao=.03, ra=.3); P(9.2, "vung1", 0, 0, .5)
+# --- 5. trên trời
+nen("gioroi2", 10, 28.8, -15, .8, 2600, vao=.2, ra=.3); lon(10.28, [("no3", 0, .6), ("bongluot2", -2, .7)], 3, 42, 1.8); P(10.3, "gioroi1", -2, -.4, 1.4, va=False, dai=1.8, vao=.05, ra=.5, pan2=.4); [(lon(t, [("dam" + str(2 + i), 0, .75), ("thet1", -9, 1.1)], -1, 50, 1.0, (-1) ** i * .2)) for i, t in enumerate((11.0, 11.5, 11.95))]
+danh(beats("L7")); dap(10.2, 14.5, 164, 3, -6, True); ken(10.3, -14, -4)
+P(14.75, "gioroi1", -6, 0, .5, .6, va=False, dai=1.15, vao=1.0, ra=.03); nen("bongluot1", 14.8, 15.9, -9, .4, bus="fx", vao=.8, ra=.03); day(14.7, 15.93, (-16, -9, -4), -8, 1.0, .03); LANG.append((15.92, 15.995))
+lon(16.0, [("dam1", 4, .65), ("no1", 2, .75)], 6, 36, 2.4); ken(16.02, -9, -2); P(16.32, "vung1", 1, .2, .6); nen("gioroi1", 16.35, 17.4, -1, 1.2, bus="fx", vao=.03, ra=.1); lon(16.76, [("bongluot3", 0, .6), ("no3", -3, .6)], 2, 40, 1.6, .2); lon(17.35, [("no2", 1, .7), ("bongluot2", 0, .7)], 3, 42, 2.0, .4)
+nen("gioroi1", 18.2, 19.85, -4, .9, bus="fx", vao=.2, ra=.1); nen("bongluot1", 18.25, 19.8, -11, .6, bus="fx", vao=.3, ra=.2); dap(16.4, 19.8, 160, 1, -8, True)
+# mưa gươm
+P(20.3, "ao1", -5, .1, .8); nang(20.3, 21.75, 0, 196); [(thep(20.8 + .034 * i, -11 + .1 * i, -.5 + .04 * i, .8 + .03 * (i % 7)), chuong(20.8 + .034 * i, 440 * 2 ** ((i * 7 % 24) / 12), -15, .6, .5 - .04 * i)) for i in range(26)]; nen("runso1", 20.4, 21.7, -9, 1.2, bus="fx", vao=1.1, ra=.03); day(20, 21.7, (-12, -5, 0, 4), -9, 1.2, .04); LANG.append((21.68, 21.745))
+lon(21.75, [("no2", 1, 1.0), ("gioroi1", 0, 1.3)], 2, 46, 1.6); [(P(21.95 + .137 * i, ("ao1", "ao2", "ao3", "vung4")[i % 4], -5, .7 * (-1) ** i, 1.5 + .1 * (i % 3), dai=.3), thep(21.97 + .137 * i, -13, .7 * (-1) ** i, 1.1 + .07 * (i % 5))) for i in range(19)]; dap(21.8, 26.6, 172, 3, -6, True)
+for i, t in enumerate((24.4, 24.84, 25.26, 25.68, 26.08)): chuong(t, 523 * 2 ** ((0, 4, 7, 12, 16)[i] / 12), -2, 1.2, -.3 + .15 * i); P(t, "dam4", -4, -.2 + .1 * i, 1.3, dai=.2); P(t + .05, "batnhay" + str(1 + i % 3), -4, -.2 + .1 * i, 1.1)
+P(26.7, "namtay2", 2, 0, .7); P(26.7, "dam3", -3, 0, .8, dai=.3); LANG.append((26.95, 27.05)); g0 = lambda t: 1080 * ((t - 27.05) / 1.7) ** 1.9; ts = [27.05 + 1.7 * ((k * 180) / 1080) ** (1 / 1.9) for k in range(1, 7)]; [P(t - .1, "vung" + str(1 + i % 4), -5 + i, .6 * (-1) ** i, .6 + .09 * i, .3) for i, t in enumerate(ts)]; nen("gioroi1", 27.2, 28.75, -5, 1.0, bus="fx", vao=1.2, ra=.05)
+# hải đăng, biển
+nen("gioroi2", 28.7, 42.4, -20, .6, 1500, vao=.2); nen("hangtinh1", 28.7, 42.4, -20, .8, vao=.3); P(28.95, "gioroi1", 0, .7, 1.4, tu=.6, dai=.78, vao=.05, ra=.03, va=False, pan2=0); LANG.append((29.7, 29.745))
+lon(29.75, [("tuong1", 4, .65), ("sapnha1", 2, .75), ("no1", 1, .7)], 7, 34, 3.0); P(29.8, "kinh1", -1, .1, .9); P(30.2, "sapnha2", -2, -.2, .7, va=False, dai=1.8, ra=.8); P(30.0, "sannut1", -4, 0, .6); [nuoc(30.5 + .13 * i, -8, -.2 - .08 * i, 1.2) for i in range(6)]; nuoc(31.02, 3, -.3, .6); lon(31.02, [("no3", -1, .6)], 3, 38, 2.0, -.3)
+[(nuoc(t, 1 - i, -.3 + .1 * i, 1.0 + .1 * i), P(t, "dam3", -5, -.2, .8, dai=.3)) for i, t in enumerate((32.15, 32.75, 33.2, 33.52))]; [nuoc(33.6 + .1 * i, -7 - i, 0, 1.4) for i in range(4)]; day(33.6, 35.1, (-19, -12, -7), -11, .8, .04); [trong(34.2 + .2 * i, -10 + i, 1) for i in range(5)]
+P(34.85, "gioroi1", -5, 0, .7, va=False, dai=.3, vao=.25, ra=.03); lon(35.12, [("no2", 0, .8), ("batnhay1", 0, .7)], 2, 46, 1.2); [nuoc(35.13 + .06 * i, -3, .15 * i, .9) for i in range(4)]
+# bốn mươi đòn: khi cắt sang chiếc mũ thì tiếng đánh lùi ra xa
+Q = re.findall(r'\["(\w)", "(\w+)", "(\w+)"\]', re.search(r"const L10.*?return Q", src, re.S).group(0)); TM = [(37.0, 37.6), (39.1, 39.75), (40.55, 41.05)]; mu = lambda t: any(a <= t < b for a, b in TM)
+L = [(35.75 + .262 * i, a, r, d) for i, (a, r, d) in enumerate(Q)]; danh([q for q in L if not mu(q[0])]); [P(t, "dam3", -13, .2, .6, .9, hi=700, dai=.3) for t, *_ in L if mu(t)]
+for i in range(40): t = 35.8 + .13 * i; P(t, "dam" + str(1 + i % 4), -19 if mu(t) else -7, .5 * (-1) ** i, 1.35 + .1 * (i % 4), .3, hi=900 if mu(t) else None, dai=.16)
+dap(35.7, 37.0, 176, 3, -5, True); dap(37.6, 39.1, 176, 4, -5, True); dap(39.75, 40.55, 176, 5, -4, True); [P(a + .02, "ao3", -10, 0, .7, va=False, dai=.5, vao=.1, ra=.2) for a, _ in TM]; P(41.03, "buoc1", -5, 0, .8, dai=.2)
+LANG.append((41.06, 41.165)); lon(41.17, [("dam1", 4, .55), ("no1", 3, .65), ("thet1", -2, .5)], 7, 32, 3.4); ken(41.2, -9, -1); [nuoc(41.27 + .05 * i, -2, .5 * (-1) ** i, .7) for i in range(6)]; nang(41.2, 42.2, -4, 147); P(41.72, "gioroi1", -2, 0, 1.1, va=False, dai=.6, vao=.05, ra=.2)
+# --- 6. chính ngọ
+nen("gioroi2", 42.3, 66.4, -22, .6, 1200, vao=.3); nang(43.6, 48.4, -4, 98); nang(45, 48.6, -5, 294); day(42.4, 47.25, (-17, -10, -5, 2), -9, 3, .3); nen("runso1", 45, 47.3, -14, .6, bus="fx", vao=2.0, ra=.1); chuong(47.3, 1046, 0, 3.0); chuong(47.32, 523, -2, 3.4); tram(47.3, -6, 44, 2.4); ken(47.3, -12, -6)
+day(48.4, 57.9, (-19, -16, -12), -16, 2, 1); [chuong(48.6 + 1.7 * i, (784, 659, 587, 523, 494, 440)[i], -17, 2.4, (-1) ** i * .3) for i in range(6)]; [chuong(t, f, -11, .9) for t, f in ((51.9, 880), (52.6, 587), (54.0, 392))]
+nang(57.9, 59.25, -2, 131); nen("runso1", 58.1, 59.2, -8, 1.1, bus="fx", vao=.9, ra=.03); day(57.9, 59.2, (-14, -7, -1), -8, 1.0, .03); LANG.append((59.17, 59.24)); lon(59.25, [("no2", 1, .9)], 2, 46, 1.5, .3); tia(59.25, 60.95, 1, 82, .2); P(59.85, "bongluot2", -2, -.1, 1.0); LANG.append((60.1, 60.145)); lon(60.15, [("no1", 2, .65), ("muc2", 1, .7)], 5, 36, 2.6)
+day(61.4, 65.3, (-19, -12, -8, -3), -18, 1.5, 1.2); nen("bongluot1", 62.4, 65.2, -17, .5, bus="fx", vao=1.0, ra=1.0); [chuong(62.6 + .36 * i, (988, 784, 659, 587, 494, 392, 330)[i], -15, 2.0, .3 * (-1) ** i) for i in range(7)]
+P(65.35, "gioroi1", -3, 0, .9, va=False, dai=2.0, vao=.5, ra=.03); LANG.append((67.33, 67.395)); lon(67.4, [("dapdat1", 4, .55), ("tuong1", 2, .6), ("no1", 2, .6)], 8, 32, 3.4); P(67.55, "sannut1", -1, 0, .7); P(68.2, "soi1", -9, .2); P(68.8, "soi2", -13, -.2); nen("gioroi2", 67.6, 84, -25, .5, 800, vao=1.5)
+# một mình đứng dậy
+P(72.2, "da2", -12, -.1, .8, dai=.4); P(72.9, "da1", -13, 0, .9, dai=.4); [tram(t, -14, 58, .3) for t in (71.9, 72.15, 72.75, 73.0)]; P(73.75, "vung1", -1, .2, .8); lon(73.9, [("dam1", 2, .75), ("dam3", 0, .7)], 1, 50, 1.1); chuong(73.9, 880, -10, .7); P(74.4, "dapdat3", -2, -.3, .9)
+P(76.0, "da3", -12, -.2, .8, dai=.4); P(76.8, "da2", -13, -.2, .9, dai=.4); [tram(t, -14, 58, .3) for t in (75.5, 75.75, 76.4, 76.65)]; P(77.72, "vung2", -1, .2, .75); lon(77.9, [("dam2", 2, .7), ("dam3", 1, .65)], 2, 48, 1.3); P(78.5, "dapdat4", -1, -.4, .85)
+P(80.4, "da1", -12, -.3, .8, dai=.4); P(81.3, "da3", -13, -.3, .9, dai=.4); [tram(t, -13, 58, .3) for t in (79.7, 79.95, 80.6, 80.85, 81.5, 81.75, 82.3, 82.55, 83.05, 83.3)]; day(80.2, 84, (-19, -12, -7), -13, 2.4, .2); P(83.0, "ao2", -12, 0, 1.0, dai=.2); ken(82.3, -19, -10)
+b = G + "b1.mp3"
+VO = [(A1 + "136.wav", .5, 0, None), (A1 + "137.wav", 10.25, 0, 1.85), (A1 + "137.wav", 15.55 + .75, 2.03, 3.4), (A1 + "137.wav", 28.75, 3.52, 5.45), (A1 + "137.wav", 36.1, 5.68, None), (b, 43.05, .12, 5.0), (b, 48.35, 5.3, 8.5), (A2 + "7af0280b35.wav", 51.85, 0, None), (A1 + "139.wav", 61.75, .25, None), (b, 71.9, 8.95, 12.35), (b, 75.95, 12.36, 15.62), (b, 80.3, 15.66, 17.0)]
+for f, t, a, z in VO: d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])); print(os.path.basename(f), round(t, 2), "->", round(t + (min(z, d) if z else d) - a, 2))
+r = tron("out/sfx_cas2.wav", VO, [(0, 10, ir(1.3, ((.11, .3), (.23, .2)), 4000), .5), (10, 66.5, ir(2.2, ((.24, .16), (.5, .1)), 5000), .45), (66.5, 88, ir(1.7, ((.16, .28), (.3, .16)), 4300), .55)], [(6.2, 7.4, .3), (16.6, 17.3, .5), (61.0, 65.0, .7), (68.8, 71.8, .5)], (3.4, 9.05, 16.0, 21.75, 29.75, 41.17, 59.25, 60.15, 67.4, 73.9, 77.9))
+print({n: (r(t - .06, .05), r(t)) for n, t in (("tay", 3.4), ("phóng", 9.05), ("xuyên mây", 16.0), ("hải đăng", 29.75), ("40", 41.17), ("bóng", 60.15), ("rơi", 67.4), ("ngã 1", 73.9), ("ngã 2", 77.9))})
