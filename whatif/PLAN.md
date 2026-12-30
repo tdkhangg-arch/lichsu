@@ -82,3 +82,9 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - `vo/src/Tran.tsx` (kịch bản, 53 góc máy), `cho.ts` (chó lửa), `phuong.ts` (phượng hoàng), `canh.ts` (mái nhà, đại sảnh có sàn sập + 3 cột vỡ + cờ, hang dung nham có xương rồng), `sfx_tran.py`, `tran.sh`. Ảnh soát quái: `Shadow-BangThu`.
 - Bối cảnh: 0 phố cháy, 19,3 mái nhà đêm trăng, 33,4 đại sảnh, 40,45 hang dung nham, 61,95 bay ngược lên đại sảnh. Câu 95 dùng đủ: xuyên ba cột, dừng trong chính lá cờ của mình.
 - Lưu ý từ lỗi cũ: bàn tay buông xuôi phải dùng aF [-34,-12]; không giơ một ngón tay sát mặt.
+
+## KIỂU NHÂN VẬT CHỐT MỚI (30/12/2026, theo video tham khảo chủ kênh gửi): mô hình 3D tô phẳng + mặt vẽ tay
+- Thay cho nhân vật 2D ghép mảng (`nguoi.ts`), vì chủ kênh thấy đi đứng "như người khuyết tật". Chỉ theo phong cách (đầu cầu trắng, viền tím than, tô phẳng), giữ tóc, kính, áo, sẹo riêng của mình; không chép nhân vật của họ.
+- `vo/src/nhan3.ts`: khung xương 3D, ống mềm, viền mực, tóc, kính, bàn tay (`nam buong xoe tro tui`). `mat3.ts` + `mat.ts`: mặt dán lên đầu, 20 nét mặt. `dong.ts`: dáng then chốt bật nhanh rồi giữ, đi (`di`), chạy (`chay`), chân không trượt; `yaw` 0 = nhìn phải, 90 = nhìn máy quay, 180 = nhìn trái (quay người thật, không lật hình).
+- Soát: `Shadow-Dong` (khung 540 bảng dáng, 541-542 bảng nét mặt). Đoạn diễn thử: `Dien.tsx` (`Shadow-Dien`), `sfx_dien.py`, `dien.sh`.
+- Tránh: ngón tay đơn lẻ dựng lên cạnh mặt; tay xoè hai bên khi đứng (dùng đút túi `TUI` hoặc `DUNG`).
