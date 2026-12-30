@@ -18,6 +18,7 @@ export const DAN: Record<string, Dan> = {
 export const TEN = Object.keys(DAN);
 /** các đối thủ chính (cùng bộ khung với quần chúng) */
 export const CHU: Record<string, Dan> = { bram: { ten: "Bram Holt", ao: "#7458ae", vien: "#efbe4a", kieu: "bram", phu: "#efbe4a", quan: "#453a62", giay: "#5a4e6e", tayAo: 0.42, toc: "#43335a", tocKieu: "vuong", rau: "#43335a", cao: 1.3, beo: 1.2, vai: 43, bung: 2, giapVai: "#a59cb8" },
+  vua: { ten: "Nhà vua", ao: "#b8283c", vien: "#ffd05a", kieu: "khoac", phu: "#fff4e4", quan: "#8a1c34", giay: "#5a2430", vay: ["#b8283c", 104, 42], tayAo: 0.94, toc: "#f0e4d0", tocKieu: "ngan", mu: "vuongmien", muM: "#ffd05a", muV: "#ffb42e", rau: "#f0ecf4", cao: 1.04, beo: 1.16, bung: 8 },
   isolde: { ten: "Isolde Frey", ao: "#e6f4ff", vien: "#6fbdf0", kieu: "isolde", phu: "#6fbdf0", quan: "#c4def2", giay: "#8cc4e8", vay: ["#d4eafa", 104, 40], tayAo: 0.95, toc: "#dfe8fb", tocKieu: "dai", mu: "vuongmien", muM: "#9adcff", muV: "#6fbdf0", mi: true, cao: 1.0, beo: 0.92 },
   wren: { ten: "Wren Sable", ao: "#3a2438", vien: "#ff3a58", kieu: "wren", phu: "#ff3a58", quan: "#3a2438", giay: "#2a1a2a", vay: ["#3a2438", 66, 34], tayAo: 0.95, toc: "#2a1c30", tocKieu: "bob", mi: true, cao: 0.94, beo: 0.9 } };
 /** vải áo: ngang quanh người (giữa = ngực), dọc từ hông lên cổ */
