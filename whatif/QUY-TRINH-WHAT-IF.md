@@ -27,3 +27,9 @@ Bản gốc viết cho Blender; mình dùng three.js + Remotion nên chỉ lấy
 - **Còn thiếu:** nhân vật quần chúng có mặt mũi, quần áo, biểu cảm riêng (khán giả sảnh hiện là bóng tối mắt sáng). Làm sau khi chốt trận Rook.
 - **Mềm, không khô cứng (yêu cầu 30/12/2026):** khớp có lò xo (`lan` trong `dong.ts`: vào mềm, vọt quá, lắng lại, đã bù trễ nên điểm chạm vẫn đúng mốc); chó phi 60 hình có nhún thân; 50 bóng là vòng cử động 30 khung, bóng gần ống kính dựng trực tiếp; phượng hoàng đập xuống nhanh lên chậm, đuôi lượn sóng. Không dùng ảnh tĩnh cho nhân vật phụ.
 - **Khói, bụi, lửa mỏng như thật:** `khoilua.ts`: đám lửa là một thân liền liếm lên rồi xé sợi (`lua2`/`dam`), khói nhiều làn mỏng nhìn xuyên được (`cot`, `khoi`), bụi có màn sương sát đất nối các cuộn (`bui`). Tránh cục tròn, viền cứng, chân lửa trắng bệt.
+
+## Quy tắc dàn trận (chủ kênh góp ý sau trận Rook, 30/12/2026)
+- **Mỗi lần đổi chỗ phải có lý do nhìn thấy được:** ai đuổi, ai chạy, bay từ đâu tới đâu. Mẫu: đàn chó đuổi, nhân vật chính bay lên mái, chó đuổi theo lên tới mái, lúc đó mới gọi 50 cái bóng ra khống chế từng con. Cảnh gọi bóng luôn giữ: quỳ xuống, chống tay, nền loang ra mảng đen bóng tối, 50 cái bóng trồi lên từ đó (kể cả khi đang ở trên mái); đàn chó và đối thủ đứng xa mép mảng đen.
+- **Giữ khoảng cách trước chiêu lớn:** nhân vật chính bay tới thì đối thủ bay lùi ra xa rồi mới tung chiêu. Trên hình hai người cách nhau ít nhất nửa khung; quân của hai bên không chồng lên nhau trước lúc va chạm.
+- Mỗi khung chỉ một điểm nhìn chính. Đối thủ không được lọt nửa người ở góc khung khi đang quay người khác.
+- **Đòn kết hai nhịp:** búng tay một cái, đối thủ bay lên; nhân vật chính bay theo đấm thêm một cú, đối thủ bắn vào lá cờ biểu tượng của chính hắn.
