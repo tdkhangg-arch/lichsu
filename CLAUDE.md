@@ -136,6 +136,8 @@ Channel name **MINKU** (owner, 30 Dec 2026). The protagonist has **no name and n
 narrator as "you". "Zero" is only the nickname the arena laughs at and later chants. Film 1 "The Shadow": current script is version 2
 (`whatif/01-shadow/script2.py` → `script-ban2.md`, `KICH-BAN-CAI-BONG-BAN-2.docx`, built with `build2.py`); version 1 is kept. All voices are
 recorded (raw takes in `whatif/01-shadow/giong/`, cut with `cut_voices.py` and `thu2.py`; full read-through: `nghe2.py`). Channel art: `whatif/channel/`.
+Rook fight (97.66 s, `ba-nhung-vlog/vo/`, comp `Shadow-Tran4`, `tran4.sh`): re-staged version with strike effects **approved by the owner 30 Dec 2026**; keep as is.
+Waiting for approval: 12 crowd characters (`Shadow-Dan`) and 8 bridge stills (`Shadow-Noi`); animate the bridges after that, then the Bram fight (stills first).
 
 Animated second-person "What If" stories for foreign viewers, new original protagonist, settings that change per story
 (not Vietnam, not Bà Nhung). Plan, protagonist options and pilot ideas: `whatif/PLAN.md`. Channel research:
