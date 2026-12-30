@@ -4,6 +4,7 @@ import { DAIN, NoiDong } from "./NoiDong";
 import { DAIBR, TranBram } from "./TranBram";
 import { DAIB2, TranBram2 } from "./TranBram2";
 import { DAIIS, TranIsolde } from "./TranIsolde";
+import { DAII2, TranIsolde2 } from "./TranIsolde2";
 import { DAIWR, TranWren } from "./TranWren";
 import { Composition } from "remotion";
 import { THU, Thu } from "./Thu";
@@ -49,6 +50,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Bram" component={TranBram} durationInFrames={Math.round(DAIBR * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Bram2" component={TranBram2} durationInFrames={Math.round(DAIB2 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Isolde" component={TranIsolde} durationInFrames={Math.round(DAIIS * 60)} fps={60} width={1920} height={1080} />
+  <Composition id="Shadow-Isolde2" component={TranIsolde2} durationInFrames={Math.round(DAII2 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Wren" component={TranWren} durationInFrames={Math.round(DAIWR * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Canh" component={BangCanh} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Lua" component={Lua} durationInFrames={LEN_LUA * HI} fps={FPS * HI} width={1920} height={1080} />
