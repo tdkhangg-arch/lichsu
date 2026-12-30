@@ -29,7 +29,7 @@ Bản gốc viết cho Blender; mình dùng three.js + Remotion nên chỉ lấy
 - **Khói, bụi, lửa mỏng như thật:** `khoilua.ts`: đám lửa là một thân liền liếm lên rồi xé sợi (`lua2`/`dam`), khói nhiều làn mỏng nhìn xuyên được (`cot`, `khoi`), bụi có màn sương sát đất nối các cuộn (`bui`). Tránh cục tròn, viền cứng, chân lửa trắng bệt.
 
 ## Quy tắc dàn trận (chủ kênh góp ý sau trận Rook, 30/12/2026)
-- **Mỗi lần đổi chỗ phải có lý do nhìn thấy được:** ai đuổi, ai chạy, bay từ đâu tới đâu. Mẫu: đàn chó đuổi, nhân vật chính bay lên mái, chó đuổi theo lên tới mái, lúc đó mới gọi 50 cái bóng ra khống chế từng con. Cảnh gọi bóng luôn giữ: quỳ xuống, chống tay, nền loang ra mảng đen bóng tối, 50 cái bóng trồi lên từ đó (kể cả khi đang ở trên mái); đàn chó và đối thủ đứng xa mép mảng đen.
+- **Mỗi lần đổi chỗ phải có lý do nhìn thấy được:** ai đuổi, ai chạy, bay từ đâu tới đâu. Mẫu (trận Rook, đã dựng): Rook bay lùi ra xa rồi gọi chó; nhân vật chính quỳ xuống giữa phố, nền loang ra mảng đen, 50 cái bóng trồi lên, đàn chó đứng xa mép mảng đen; chó lao tới thì bóng tan và nhân vật chính bay vút lên; Rook hả hê "Look! He's running away!"; chó đuổi lên mái; bóng hiện ra tóm cổ từng con.
 - **Giữ khoảng cách trước chiêu lớn:** nhân vật chính bay tới thì đối thủ bay lùi ra xa rồi mới tung chiêu. Trên hình hai người cách nhau ít nhất nửa khung; quân của hai bên không chồng lên nhau trước lúc va chạm.
 - Mỗi khung chỉ một điểm nhìn chính. Đối thủ không được lọt nửa người ở góc khung khi đang quay người khác.
 - **Đòn kết hai nhịp:** búng tay một cái, đối thủ bay lên; nhân vật chính bay theo đấm thêm một cú, đối thủ bắn vào lá cờ biểu tượng của chính hắn.
