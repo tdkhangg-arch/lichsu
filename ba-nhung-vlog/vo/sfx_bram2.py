@@ -1,19 +1,20 @@
-# Tiếng cho trận 2 bản mới (Shadow-Bram2, 80,48 s) -> out/sfx_bram2.wav. Mốc giờ khớp TranBram2.tsx
-import os; os.environ["DAI"] = "80.48"
+# Tiếng cho trận 2 bản mới (Shadow-Bram2, 84,68 s) -> out/sfx_bram2.wav. Mốc giờ khớp TranBram2.tsx
+import os; os.environ["DAI"] = "84.68"
 import tiengkit as K
 from tiengkit import *
-O = 0.0
+O = 0.0; GC, DG = 47.2, 4.2; dc = lambda t: t + DG if t >= GC else t   # đoạn giằng co chèn thêm ở GC
 _P, _tram, _nen, _note, _trong, _dap, _day, _ken, _lon, _chan = K.P, K.tram, K.nen, K.note, K.trong, K.dap, K.day, K.ken, K.lon, K.chan
-def P(t, *a, **k): _P(t + O, *a, **k)
-def tram(t, *a, **k): _tram(t + O, *a, **k)
-def nen(n, a, b, *c, **k): _nen(n, a + O, b + O, *c, **k)
-def note(t, *a, **k): _note(t + O, *a, **k)
-def trong(t, *a, **k): _trong(t + O, *a, **k)
-def dap(a, b, *c, **k): _dap(a + O, b + O, *c, **k)
-def day(a, b, *c, **k): _day(a + O, b + O, *c, **k)
-def ken(t, *a, **k): _ken(t + O, *a, **k)
-def lon(t, *a, **k): _lon(t + O, *a, **k)
-def lang(a, b): LANG.append((a + O, b + O))
+def P(t, *a, **k): _P(dc(t + O), *a, **k)
+def tram(t, *a, **k): _tram(dc(t + O), *a, **k)
+def nen(n, a, b, *c, **k): _nen(n, dc(a + O), dc(b + O), *c, **k)
+def note(t, *a, **k): _note(dc(t + O), *a, **k)
+def trong(t, *a, **k): _trong(dc(t + O), *a, **k)
+def dap(a, b, *c, **k): _dap(dc(a + O), dc(b + O), *c, **k)
+def day(a, b, *c, **k): _day(dc(a + O), dc(b + O), *c, **k)
+def ken(t, *a, **k): _ken(dc(t + O), *a, **k)
+def lon(t, *a, **k): _lon(dc(t + O), *a, **k)
+def chan(a, b, *c, **k): _chan(dc(a), dc(b), *c, **k)
+def lang(a, b): LANG.append((dc(a + O), dc(b + O)))
 A1, A2 = "../../whatif/01-shadow/build/audio/", "../../whatif/01-shadow/build/audio2/"
 # --- A. Bram bước ra, từng bước nứt sàn
 nen("gioroi2", 0, 9.4, -21, .7); nen("damdong1", 0, 5.6, -22, .8, 2500, ra=1.0); nen("hangtinh1", 2.5, 11.4, -20, .6, vao=2)
@@ -62,6 +63,14 @@ lang(50.68, 50.744); lon(50.75, [("no3", 3, .72), ("sapnha1", 1, .85), ("tuong4"
 for i in range(18): P(51.3 + 1.4 * rng.random(), "da" + str(1 + i % 3), -13 - 5 * rng.random(), -.9 + 1.8 * rng.random(), .7 + .5 * rng.random(), .5, dai=.5)
 P(53.5, "het2", -8, -.1, .62, .5, dai=.9); P(53.75, "gioroi1", -7, -.1, 1.3, va=False, dai=.75, vao=.3, ra=.03); lang(54.49, 54.544)
 lon(54.55, [("dapdat1", 3, .6), ("tuong2", 1, .7), ("no3", -2, .65)], 5, 36, 2.4, -.2); P(54.75, "sannut1", -4, -.3, .8); P(55.25, "thet3", -9, -.4, .7, dai=.6); ken(54.57, -14, -5)
+# --- giằng co: chưởng từ dưới đất chặn búa (đồng hồ thật, không dời)
+g = GC
+K.P(g + .1, "gioroi1", -7, .1, .6, .5, va=False, dai=1.1, vao=.9, ra=.05); K.nen("bongluot1", g + .1, g + 1.2, -8, .5, bus="fx", vao=.6, ra=.05); K.nen("runso1", g + .3, g + 1.25, -9, .8, bus="fx", vao=.7, ra=.03); K.day(g, g + 1.2, (-19, -12, -7), -10, .9, .03); LANG.append((g + 1.17, g + 1.245))
+K.lon(g + 1.25, [("no2", 2, 1.1), ("vung1", 3, .5)], 3, 46, 1.4, .1); K.P(g + 1.27, "gioroi1", 0, .1, 1.2, .5, va=False, dai=2.9, vao=.03, ra=.5); K.nen("gioroi2", g + 1.25, g + 3.9, -5, 1.2, bus="fx", vao=.03, ra=.4)
+for i in range(120): t = i / 120 * 2.5; dat(g + 1.3 + t, np.sin(2 * np.pi * (92 + 26 * t) * np.arange(int(.06 * SR)) / SR) * np.hanning(int(.06 * SR)) * .22, -4, .1, "fx", .2)
+K.lon(g + 1.5, [("no1", 2, .62), ("tuong4", 2, .7), ("thet1", -5, .55)], 5, 36, 2.6); K.ken(g + 1.52, -19, -3); K.nen("runso1", g + 1.5, g + 3.6, -6, .6, bus="fx", vao=.05, ra=.05); K.dap(g + 1.6, g + 3.45, 168, -2, -6, True)
+[K.P(g + 1.8 + .28 * i, "sannut" + str(1 + i % 2), -8 + i, .1, .8, .5, dai=.4) for i in range(6)]; K.P(g + 2.35, "thet2", -8, -.2, .5, .6, va=False, dai=1.0, vao=.1, ra=.4)
+LANG.append((g + 3.46, g + 3.515)); K.lon(g + 3.52, [("no3", 3, .7), ("tuong3", 1, .7), ("kinh1", -8, .6)], 5, 42, 2.0); K.P(g + 3.55, "vung1", 1, 0, .5, .6); K.ken(g + 3.54, -7, -4)
 # --- E. bóng trườn và nuốt
 nen("bongluot1", 56.0, 58.2, -12, .38, bus="fx", vao=.5, ra=.3); nen("bongluot1", 57.9, 59.8, -9, .3, bus="fx", vao=.3, ra=.25); P(56.3, "bongluot2", -11, .3, .6, .6); P(57.4, "bongluot2", -10, 0, .75, .6); P(58.2, "bongluot3", -8, -.2, .8, .6)
 lon(58.9, [("muc1", 0, .6), ("dapdat3", -6, .7)], -1, 44, 1.4, -.2); P(59.75, "bongluot3", -5, -.2, .45, .7); tram(59.8, -4, 38, 1.4); day(55.8, 60.7, (-19, -18, -12), -11, 1.2, .3); nen("hangtinh1", 55.0, 72, -18, .7, vao=1, ra=2)
@@ -74,7 +83,8 @@ for i in range(10): P(50.98 + i * .13, "keo" + str(1 + i % 4), -9, -.6 + .13 * i
 nen("gioroi2", 50.45, 53.78, -26, .5, 900, ra=.4); [trong(t, -8 + 1.2 * i, 1) for i, t in enumerate((34.25, 35.3, 35.65, 35.95, 36.15))]; ken(N100, -21, -2); day(37.0, 45.6, (-14, -7, -2, 1), -13, 2, 1.8); [trong(t, -14, 1) for t in (38.6, 40.0, 41.6)]
 ken(48.02, -9, -5); dap(48.2, 50.3, 138, 0, -10, True); day(50.45, 53.78, (-13, -7, -1), -12, .5, .5)
 o1, G = 505 / 60, "giong/bram2-"
-VO = [(G + "vao.mp3", .4, 0, None), (A1 + "096.wav", 9.55, 0, 1.95), (A1 + "096.wav", 11.6, 2.1, None), (A1 + "097.wav", 6.3 + o1, 0, None), (A1 + "098.wav", 8.35 + o1, 0, None), (G + "chon.mp3", 30.1, 0, None), (A2 + "ddf44303df.wav", 36.3, 0, None), (G + "khong.mp3", 39.95, 0, None), (A1 + "100.wav", 42.4, 0, 2.45), (G + "bua.mp3", 45.1, 0, 4.1), (G + "bua.mp3", 52.0, 5.45, None), (A1 + "101.wav", 57.7, 0, None), (A1 + "102.wav", 38.8 + O, 0, None), (A2 + "03d4584630.wav", 46.1 + O, 0, None), (A1 + "104.wav", 48.2 + O, 0, None)]
+VO = [(G + "vao.mp3", .4, 0, None), (A1 + "096.wav", 9.55, 0, 1.95), (A1 + "096.wav", 11.6, 2.1, None), (A1 + "097.wav", 6.3 + o1, 0, None), (A1 + "098.wav", 8.35 + o1, 0, None), (G + "chon.mp3", 30.1, 0, None), (A2 + "ddf44303df.wav", 36.3, 0, None), (G + "khong.mp3", 39.95, 0, None), (A1 + "100.wav", 42.4, 0, 2.45), (G + "bua.mp3", 45.1, 0, 2.05), (G + "bua.mp3", 47.25, 2.25, 4.1), (G + "bua.mp3", 52.0, 5.45, None), (A1 + "101.wav", 57.7, 0, None), (A1 + "102.wav", 38.8 + O, 0, None), (A2 + "03d4584630.wav", 46.1 + O, 0, None), (A1 + "104.wav", 48.2 + O, 0, None)]
+VO = [(f, dc(t), a, b) for f, t, a, b in VO]
 for f, t, a, b in VO: d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])); print(os.path.basename(f), round(t, 2), "->", round(t + (min(b, d) if b else d) - a, 2))
-r = tron("out/sfx_bram2.wav", VO, [(0, 90, ir(1.8, ((.16, .28), (.31, .2)), 4000), .6)], [(13.2 + o1, 14.6 + o1, .2), (43.0 + O, 45.8 + O, .45), (45.8 + O, 47.9 + O, .35), (32.4, 34.1, .3)], (5.12 + o1, QUY + o1, 28.15, 34.5, 49.6, 50.75, 54.55, N10 + O, N100 + O))
-print({n: (r(t - .06, .05), r(t)) for n, t in (("quỳ", QUY + o1), ("hố", 28.15), ("bật", 34.5), ("đấm", 49.6), ("nát", 50.75), ("rơi", 54.55), ("x100", N100 + O))})
+r = tron("out/sfx_bram2.wav", VO, [(0, 90, ir(1.8, ((.16, .28), (.31, .2)), 4000), .6)], [(dc(a), dc(b), k) for a, b, k in [(13.2 + o1, 14.6 + o1, .2), (43.0 + O, 45.8 + O, .45), (45.8 + O, 47.9 + O, .35), (32.4, 34.1, .3)]], tuple(dc(t) for t in (5.12 + o1, QUY + o1, 28.15, 34.5, 49.6, 50.75, 54.55, N10 + O, N100 + O)) + (GC + 1.5, GC + 3.52))
+print({n: (r(dc(t) - .06, .05), r(dc(t))) for n, t in (("quỳ", QUY + o1), ("hố", 28.15), ("bật", 34.5), ("đấm", 49.6), ("nát", 50.75), ("rơi", 54.55), ("x100", N100 + O))})

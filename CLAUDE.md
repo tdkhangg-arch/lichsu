@@ -149,8 +149,10 @@ Avoid single raised fingers in close-up (reads as a rude gesture).
 - ZERO's shadow moves like flowing ink: it slithers, wraps around and swallows (`muc3`, `bongZ` in `TranBram.tsx`, `ranMuc` in `TranIsolde2.tsx`). Pits and craters are big, deep and 3D.
 - An area effect covers the whole arena (when Isolde freezes the crowd, everybody and everything freezes).
 
-Version 2 of the fights follows the owner's own scripts: `Shadow-Bram2` (80.48 s, `sfx_bram2.py`), `Shadow-Isolde2` (87 s, `sfx_isolde2.py`), `Shadow-Wren2` (73.77 s, `sfx_wren2.py`); they replace `Shadow-Bram`, `Shadow-Isolde`, `Shadow-Wren` but reuse scenes from those files, so keep them.
+Version 2 of the fights follows the owner's own scripts: `Shadow-Bram2` (84.68 s, with a 3D tornado `loc.ts` and ZERO's shader beam `luong.ts`/`chuong` holding back the hammer, `sfx_bram2.py`), `Shadow-Isolde2` (87 s, `sfx_isolde2.py`), `Shadow-Wren2` (73.77 s, `sfx_wren2.py`); they replace `Shadow-Bram`, `Shadow-Isolde`, `Shadow-Wren` but reuse scenes from those files, so keep them.
 Work on new scenes in the copy `ba-nhung-vlog/lam/` (git-ignored) while `vo/` is rendering, because every render chunk re-bundles `src/`; copy back afterwards.
+
+Final fight ZERO vs CASSIAN: choreography approved 30 Dec 2026 (`whatif/01-shadow/KICH-BAN-TRAN-CUOI.md`, about 4 minutes, longest fight, ZERO is overpowered and thrown first). Built in parts: `TranCas1.tsx` (76 s: arena, illusion, 12 hits, street brawl, sun sword, whip), parts 2 and 3 to follow. Paired-fight engine `vodoi.ts` (beats: who, which strike, how the other reacts), Cassian's light effects `anhsang.ts`. ZERO wears no glasses here (`KINH.an`).
 
 Animated second-person "What If" stories for foreign viewers, new original protagonist, settings that change per story
 (not Vietnam, not Bà Nhung). Plan, protagonist options and pilot ideas: `whatif/PLAN.md`. Channel research:
