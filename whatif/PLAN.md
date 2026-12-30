@@ -88,3 +88,4 @@ Owner's wish: after seven years Zero's body is muscular and hard as steel. Next:
 - `vo/src/nhan3.ts`: khung xương 3D, ống mềm, viền mực, tóc, kính, bàn tay (`nam buong xoe tro tui`). `mat3.ts` + `mat.ts`: mặt dán lên đầu, 20 nét mặt. `dong.ts`: dáng then chốt bật nhanh rồi giữ, đi (`di`), chạy (`chay`), chân không trượt; `yaw` 0 = nhìn phải, 90 = nhìn máy quay, 180 = nhìn trái (quay người thật, không lật hình).
 - Soát: `Shadow-Dong` (khung 540 bảng dáng, 541-542 bảng nét mặt). Đoạn diễn thử: `Dien.tsx` (`Shadow-Dien`), `sfx_dien.py`, `dien.sh`.
 - Tránh: ngón tay đơn lẻ dựng lên cạnh mặt; tay xoè hai bên khi đứng (dùng đút túi `TUI` hoặc `DUNG`).
+- Tóc Zero (chủ kênh yêu cầu 30/12/2026): xù bồng, nâu hạt dẻ (`TOC.nau` trong `nhan3.ts`; có sẵn mat, than, bac, xanh để đổi).
