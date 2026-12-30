@@ -137,7 +137,9 @@ narrator as "you". "Zero" is only the nickname the arena laughs at and later cha
 (`whatif/01-shadow/script2.py` → `script-ban2.md`, `KICH-BAN-CAI-BONG-BAN-2.docx`, built with `build2.py`); version 1 is kept. All voices are
 recorded (raw takes in `whatif/01-shadow/giong/`, cut with `cut_voices.py` and `thu2.py`; full read-through: `nghe2.py`). Channel art: `whatif/channel/`.
 Rook fight (97.66 s, `ba-nhung-vlog/vo/`, comp `Shadow-Tran4`, `tran4.sh`): re-staged version with strike effects **approved by the owner 30 Dec 2026**; keep as is.
-Waiting for approval: 12 crowd characters (`Shadow-Dan`) and 8 bridge stills (`Shadow-Noi`); animate the bridges after that, then the Bram fight (stills first).
+Crowd characters and bridge scenes approved 30 Dec 2026. Owner feedback applied: fire hounds are now 3D (`cho3.ts`), gallop on the ground and leap only when ZERO flies; crowd always stays inside the stands; a hit must really connect (hound rams ZERO's belly), never pass by.
+Built the same day, waiting for the owner's review: bridge `Shadow-NoiDong`, fight 2 `Shadow-Bram` (purple), fight 3 `Shadow-Isolde` (ice), fight 4 `Shadow-Wren` (red). Each is `src/Tran*.tsx` + `sfx_*.py` (shared sound kit `tiengkit.py`), rendered with `noi.sh COMP FRAMES CHUNKS WAV NAME`. Shared pieces: `NoiDong.tsx` (engine `dungPhim`), `vatthe.ts` (3D props), `sanbong.ts` (floor shadows, cracks), `guong.ts` (mirrors), `dan.ts` `CHU` (bosses, king). Next: "All at once", then Cassian. Never run more than 4 renderers at once (memory).
+Avoid single raised fingers in close-up (reads as a rude gesture).
 
 Animated second-person "What If" stories for foreign viewers, new original protagonist, settings that change per story
 (not Vietnam, not Bà Nhung). Plan, protagonist options and pilot ideas: `whatif/PLAN.md`. Channel research:
