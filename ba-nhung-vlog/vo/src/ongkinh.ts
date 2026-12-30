@@ -8,9 +8,11 @@ let tmp: HTMLCanvasElement | null = null;
 const copy = (g: G2, blur = 0) => { tmp ??= mk(960, 540); const t = tmp.getContext("2d")!; t.globalCompositeOperation = "copy"; t.filter = blur ? `blur(${blur}px)` : "none"; t.drawImage(g.canvas, 0, 0, 960, 540); t.filter = "none"; return tmp; };
 const over = (g: G2, n: number, f: (u: number) => void) => { for (let i = 0; i < n; i++) { g.save(); g.globalAlpha = 1 / (i + 1.6); f((i + 1) / n); g.restore(); } };
 /** nhoè dọc theo hướng chuyển động (dx, dy điểm ảnh) */
-export function smear(g: G2, dx: number, dy: number) { const L = Math.hypot(dx, dy); if (L < 9) return; const c = copy(g), n = Math.min(12, 4 + Math.round(L / 14)); over(g, n, u => { const q = u % 1 === 0 ? 0.5 : ((u * n) % 2 ? 1 : -1) * u * 0.5; g.drawImage(c, dx * q, dy * q, 1920, 1080); }); }
+export function smear(g: G2, dx: number, dy: number) { const L = Math.hypot(dx, dy); if (L < 9) return; const c = copy(g, L > 150 ? 5 : 0), n = Math.min(26, 4 + Math.round(L / 14)); over(g, n, u => { const q = u % 1 === 0 ? 0.5 : ((u * n) % 2 ? 1 : -1) * u * 0.5; g.drawImage(c, dx * q, dy * q, 1920, 1080); }); }
 /** nhoè toả tròn từ điểm (x, y); tw = độ xoáy (radian) */
 export function burst(g: G2, x: number, y: number, k: number, tw = 0) { if (k < 0.012) return; const c = copy(g); over(g, 10, u => { g.translate(x, y); g.rotate(tw * u); g.scale(1 + k * u, 1 + k * u); g.translate(-x, -y); g.drawImage(c, 0, 0, 1920, 1080); }); }
+/** ánh sáng toả ra từ lớp hiệu ứng */
+export function toa(g: G2, k: number) { if (k <= 0) return; const c = copy(g, 9); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "lighter"; g.globalAlpha = k; g.drawImage(c, 0, 0, 1920, 1080); g.restore(); }
 /** xoá phông */
 export function dof(g: G2, r: number) { if (r < 0.5) return; const c = copy(g, r / 2); g.drawImage(c, -8, -5, 1936, 1090); }
 
