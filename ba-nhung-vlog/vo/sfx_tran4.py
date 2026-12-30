@@ -1,8 +1,8 @@
 # Tiếng cho trọn trận "ZERO vs ROOK" (Shadow-Tran4), dựng như phim: kho tiếng riêng tieng/*.mp3 (nghe.py để soi), nhiều lớp mỗi cú đánh, vang theo từng không gian, trái phải theo hình, lặng trước cú lớn, nhạc trống và dây tự dựng từ nốt lẻ. -> out/sfx_tran4.wav
 import glob, subprocess, sys, wave, numpy as np
 from scipy.signal import butter, fftconvolve, sosfilt
-SR = 44100; DAI = 96.78; N = int(DAI * SR) + SR * 4; rng = np.random.default_rng(23); db = lambda x: 10 ** (x / 20)
-D = [("a", 0, 13.8, 13.8), ("b", -2.65, 14.88, 17.53), ("b", 14.88, 15.3, .94), ("b", 15.3, 17.5, 2.2), ("b", 17.5, 17.84, .76), ("b", 17.84, 33.06, 15.22), ("b", 33.06, 33.4, .78), ("b", 33.4, 34.05, 1.4), ("b", 34.05, 38.85, 4.8), ("x", 0, 5.55, 5.55), ("b", 41, 61.95, 20.95), ("l", 0, 2.8, 2.8), ("b", 61.95, 72.01, 10.06)]
+SR = 44100; DAI = 97.66; N = int(DAI * SR) + SR * 4; rng = np.random.default_rng(23); db = lambda x: 10 ** (x / 20)
+D = [("a", 0, 13.8, 13.8), ("b", -2.65, 14.88, 17.53), ("b", 14.88, 15.3, .94), ("b", 15.3, 17.5, 2.2), ("b", 17.5, 17.84, .76), ("b", 17.84, 33.06, 15.22), ("b", 33.06, 33.4, .78), ("b", 33.4, 34.05, 1.4), ("b", 34.05, 37.14, 3.09), ("b", 37.14, 37.32, .46), ("b", 37.32, 38.85, 1.53), ("x", 0, 5.55, 5.55), ("b", 41, 61.95, 20.95), ("l", 0, 2.02, 2.02), ("l", 2.02, 2.28, .5), ("l", 2.28, 2.44, .16), ("l", 2.44, 2.8, .72), ("b", 61.95, 72.01, 10.06)]
 def m(k, s):
     T = 0
     for q, a, b, d in D:
@@ -118,6 +118,9 @@ for i, s in enumerate((62.2, 62.65, 63.1)): q = .2 + .15 * i; P(b(s), "cot" + st
 lon(b(63.6), [("co1", 2, .85), ("co2", 0, .75), ("da3", 0, .9)], 0, 50, 1.2, .4, v=.8); P(b(63.65), "hu2", -8, .4, .9, .8); P(b(64.0), "soi1", -12, .4, .9, .8); P(b(64.6), "damdong2", -7, 0, 1.0, .9, va=False); lon(b(65.82), [("tiepdat1", 0, .9), ("dapdat3", -3, .85)], -4, 50, .9, v=.7); P(b(65.9), "soi3", -14, 0, dai=1.2)
 P(b(67.5), "taiko1", 2, 0, .85, .8); tram(b(67.5), -3, 46, 1.4); P(b(67.2), "ao2", -10, 0, 1.1); P(b(67.85), "bung3", -16, 0, 1.5, .3)
 for i in range(9): P(b(68.75 + .8 * i / 9), "bongluot" + str(1 + i % 3), -12, -.8 + 1.6 * i / 9, .5 + .2 * rng.random(), .9)
+# ================= năng lượng tụ và gió rít theo tay chân =================
+for s, d, g in ((8.32, .42, -15), (b(37.36), 1.3, -13), (b(61.7), .9, -17), (x(1.2), .5, -14), (l(2.33), .8, -13)): P(s - d, "gioroi1", g, 0, 1.75, .4, tu=1.0, dai=d, vao=d * .85, ra=.02, va=False, lo=500)
+for s, q in ((5.04, .1), (5.43, .05), (5.88, .05)): P(s - .3, "bungchay3", -15, q, 1.5, va=False, dai=.45, vao=.2, ra=.15)
 # ================= NHẠC: trống lớn, dây kéo giật, kèn trầm =================
 def note(t, st, g, p0=0): P(t, "keo" + str(rng.integers(1, 5)), g, p0, 2 ** (st / 12), .5, bus="nhac", va=False, dai=.42, ra=.16)
 def trong(t, g, n=None): P(t, "taiko" + str(n or rng.integers(1, 5)), g, .25 * (rng.random() - .5), .9 + .15 * rng.random(), .5, bus="nhac")
