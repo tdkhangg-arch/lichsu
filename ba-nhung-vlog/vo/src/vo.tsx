@@ -5,7 +5,7 @@ import { Easing } from "remotion";
 
 // bộ nét mặt mở rộng: sợ, buồn, khóc, kinh hoàng, gào giận, cười ngạo nghễ, nghi ngờ, dịu dàng, ngán, cười trong nước mắt, hy vọng, đơ cười
 export type MoodX = "so" | "buon" | "khoc" | "kinh" | "gao" | "haha" | "nghi" | "diu" | "ngan" | "lecuoi" | "mong" | "docuoi";
-export type Mood = "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi" | "khinh" | MoodX;     // khinh = cười nhếch mép
+export type Mood = "lanhlung" | "hukh" | "thoi" | "nghienrang" | "lanh" | "quyet" | "gian" | "soc" | "dau" | "choang" | "cuoi" | "khinh" | MoodX;     // khinh = cười nhếch mép
 export type Pose = {
   lean: number;            // thân nghiêng về phía trước (độ)
   aF: [number, number];    // tay trước: [cánh tay, cẳng tay] (độ, 0 = thẳng xuống, + = về phía trước)
@@ -23,6 +23,8 @@ export type Pose = {
   wF?: number; wB?: number;   // cổ tay trễ
   st?: number;             // tay vươn dài khi đấm nhanh
   hem?: number;            // vạt áo đung đưa
+  qy?: number;             // xoay thân sang ngang (0 nhìn chếch, 1 nhìn nghiêng)
+  fF?: number; fB?: number;   // góc bàn chân trước, sau (độ, + = mũi chúc xuống)
 };
 export type Key = { f: number; p: Pose; x?: number; e?: (t: number) => number };
 
@@ -72,7 +74,7 @@ function xAt(keys: Key[], f: number): number {
 }
 
 // toạ độ khớp (đơn vị con rối, chân chạm đất ở y = 0, hướng mặt sang phải)
-const HIP = 108, L1 = 56, L2 = 54, HX = 9;          // hông cao, đùi, cẳng chân, nửa bề rộng hông
+export const HIP = 121, L1 = 64, L2 = 61, HX = 9;          // hông cao, đùi, cẳng chân, nửa bề rộng hông
 export function joints(p: Pose) {
   const hip = { x: p.hx ?? 0, y: -HIP + (p.y ?? 0) };
   const L = 78;
