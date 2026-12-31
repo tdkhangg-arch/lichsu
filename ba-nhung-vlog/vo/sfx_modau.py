@@ -1,7 +1,7 @@
-# Tiếng cho phần mở màn (Shadow-MoDau, 59,45 s) -> out/sfx_modau.wav. Mốc khớp MoDau.tsx
-import os, subprocess; os.environ["DAI"] = "59.45"
+# Tiếng cho phần mở màn (Shadow-MoDau, 64,65 s) -> out/sfx_modau.wav. Mốc khớp MoDau.tsx
+import os, subprocess; os.environ["DAI"] = "64.65"
 import tiengkit as K; from tiengkit import *
-KU, DV, DB, DT = 5.2, 20.8, 20.45, 20.05; OFF = [0.0]; dat0 = K.dat
+KU, DV, DD, DB, DT = 5.2, 20.8, 5.2, 25.65, 25.25; OFF = [0.0]; dat0 = K.dat
 def dat(t, *a, **k): dat0(t + OFF[0], *a, **k)
 K.dat = dat
 A1, A2 = "../../whatif/01-shadow/build/audio/", "../../whatif/01-shadow/build/audio2/"
@@ -19,7 +19,7 @@ def rangrun(t0, t1, g):                                        # răng va lập 
 def tim(t, g): tram(t, g, 50, .5); tram(t + .2, g - 4, 44, .5)     # nhịp tim
 def chop(t, g=0):                                              # chớp mắt: thế giới bị bịt lại nửa nhịp, một tiếng thịch trầm, rồi gió lùa vào
     LANG.append((t - .1, t + .04)); tram(t - .02, -5 + g, 42, .6); P(t + .05, "gioroi1", -9 + g, 0, 1.5, va=False, dai=.45, vao=.05, ra=.35)
-CHOP = [KU, KU + 13.85, KU + 22.0, KU + 28.95, KU + 33.7]
+DO = 47.1; CHOP = [KU, KU + 13.85, KU + 22.0, KU + 28.95, KU + 33.7]
 # 0. đang rơi: gió, tim đập
 nen("gioroi2", .15, 5.15, -7, .75, vao=.6, ra=.05); nen("gioroi1", .3, 5.15, -13, .55, vao=1.0, ra=.05); nen("hangtinh1", .1, 5.1, -16, .6, 500); [tim(.3 + .95 * i, -6 + i * .5) for i in range(5)]; day(0.1, 5.1, (-24, -17, -12), -11, 1.0, .1); chop(3.62, -4); [chop(t) for t in CHOP]
 OFF[0] = KU
@@ -45,16 +45,21 @@ ken(32.95, -12, -5); P(32.9, "hu2", -11, 0, 1.0, .7, va=False, dai=1.1, ra=.5)
 OFF[0] = DV
 nen("gioroi2", 18.1, 22.1, -15, .8, ra=.1); lon(18.2, [("bongluot2", -6, .6)], -6, 40, 1.2); trong(DAY - .8, -9, 1); trong(DAY - .55, -7, 1); LANG.append((DAY - .14 + DV, DAY - .02 + DV)); lon(DAY, [("dam3", -2, .8), ("ao2", -5, .7)], 0, 46, 1.6)
 OFF[0] = 0
-# rơi tiếp: năm đốm sáng nhỏ dần, mắt khép lại, rồi lặng hẳn
-P(42.45, "gioroi1", -3, 0, .6, va=False, dai=2.6, vao=.2, ra=.6); nen("gioroi2", 42.5, 44.9, -7, .75, vao=.2, ra=.7); [note(42.9 + .32 * i, (0, -2, -5, -9, -12)[i], -9) for i in range(5)]; tim(43.1, -5); tim(43.95, -7); LANG.append((44.95, 45.28)); lon(45.3, [("namtay1", -9, .5)], -8, 34, 1.6)
+# rơi tiếp: năm đốm sáng nhỏ dần, mắt khép lại
+P(42.45, "gioroi1", -3, 0, .6, va=False, dai=2.2, vao=.2, ra=.5); nen("gioroi2", 42.5, 44.5, -7, .75, vao=.2, ra=.5); [note(42.9 + .3 * i, (0, -2, -5, -9, -12)[i], -9) for i in range(5)]; tim(43.0, -5); tim(43.85, -7)
+# vệt bóng tối loang ra, cái bóng trồi lên đỡ
+nen("hangtinh1", 44.5, 50.6, -12, .8, 900, vao=.3, ra=.4); P(44.72, "muc1", -4, 0, .55, va=False, dai=1.6, ra=.4); P(45.15, "muc2", -7, -.3, .65, va=False, dai=1.2, ra=.4); tram(44.72, -6, 36, 1.4); chuong(45.45, 1175, -14, 1.2); tim(45.45, -6)
+P(45.95, "gioroi1", -4, 0, 1.0, va=False, dai=1.1, vao=.8, ra=.03); P(46.05, "bongluot1", -4, 0, .5, va=False, dai=1.0); P(46.1, "muc1", -5, .2, .9, va=False, dai=.9, ra=.1); trong(46.1, -6, 1); trong(46.55, -5, 1); LANG.append((47.0, 47.09)); lon(DO, [("ao2", -3, .7), ("namtay2", -8, .6), ("vung3", -8, .6)], -1, 38, 1.8); P(DO + .06, "muc2", -4, 0, .6, va=False, dai=1.6, ra=.5); [chuong(DO + .05 + .04 * i, 294 * (1 + .5 * i), -13, 2.0) for i in range(3)]
+day(47.2, 50.6, (-17, -10, -5), -9, .6, .6); ken(47.3, -17, -10); [note(47.9 + .42 * i, (-5, -2, 2, 7, 10)[i], -11) for i in range(5)]; P(49.3, "muc1", -14, 0, .8, va=False, dai=.8, ra=.3)
+OFF[0] = DD
 # đáy vực: vọng, giọt nước, tim đập lại
 nen("hangtinh1", 45.6, 56.6, -11, .8, 900, vao=1.2, ra=.1); day(46.2, 53.5, (-24, -17, -9), -14, 2.0, .3); [tim(t, g) for t, g in ((45.95, -9), (46.95, -8), (47.75, -7))]; [chuong(t, f, -19, 1.8, a) for t, f, a in ((46.35, 1568, -.6), (47.95, 1319, .5), (49.55, 1760, -.3), (51.2, 1175, .6))]; P(48.75, "ao1", -13, -.2, .9, dai=.35); P(49.3, "da1", -17, .3, 1.3, dai=.3)
-P(51.7, "bongluot1", -9, .3, .5, va=False, dai=1.0); P(52.0, "muc2", -8, .2, .6, va=False, dai=1.0, ra=.4); LANG.append((52.43, 52.54)); lon(52.55, [("vung3", -8, .6)], -2, 38, 1.8); ken(52.55, -19, -5); day(52.5, 56.4, (-26, -19, -14), -8, .1, .3); [trong(53.3 + .48 * i, -9 + i, 1) for i in range(3)]
+P(51.7, "bongluot1", -9, .3, .5, va=False, dai=1.0); P(52.0, "muc2", -8, .2, .6, va=False, dai=1.0, ra=.4); LANG.append((52.43 + DD, 52.54 + DD)); lon(52.55, [("vung3", -8, .6)], -2, 38, 1.8); ken(52.55, -19, -5); day(52.5, 56.4, (-26, -19, -14), -8, .1, .3); [trong(53.3 + .48 * i, -9 + i, 1) for i in range(3)]
 OFF[0] = DB
 P(33.5, "bongluot1", -5, 0, .5, va=False, dai=1.0); LANG.append((34.12 + DB, 34.235 + DB)); [(P(t + .035 * i, ("cay1", "da2", "sannut2", "cay2")[i % 4], -2 - 1.5 * i, .1 * (-1) ** i, 1.5 + .25 * i, .4, dai=.12), tich(t + .035 * i, -1 - i, .6)) for t in (RAC, RAC + .52) for i in range(5)]; tram(RAC, -5, 44, .8); tram(RAC + .52, -3, 40, 1.0)
 OFF[0] = DT
 [chuong(35.9 + .03 * i, 1047 * (1 + .5 * i), -13, 1.0) for i in range(4)]; P(36.45, "gioroi1", -8, 0, 1.4, va=False, dai=.5, vao=.4, ra=.02); LANG.append((36.47 + DT, 36.54 + DT)); noTo(DEN + .1, -5, 0, 0, False); trong(DEN + .1, -2, 1); trong(DEN + .42, -1, 2); trong(DEN + .74, 0, 1); ken(DEN + .42, -17, -4); day(DEN, 39.4, (-24, -17, -12, -5), -8, .1, .8)
-VO = [(A2 + "e176c672d2.wav", .5, 0, None)] + [(f, t + KU, 0, None) for f, t in ((A1 + "000.wav", G0), (A2 + "1c1d7b17f3.wav", G1), (A1 + "002.wav", G2), (A2 + "efa0b1b842.wav", GB + .1), (A2 + "cfa8e31f82.wav", GC + .2), (A2 + "1444b84255.wav", GD))] + [(A2 + "f4c7ae0085.wav", 39.05, 0, None), (A2 + "e049b8bccf.wav", 46.6, 0, None), (A1 + "006.wav", G6 + DB, 0, None)]
+VO = [(A2 + "e176c672d2.wav", .5, 0, None)] + [(f, t + KU, 0, None) for f, t in ((A1 + "000.wav", G0), (A2 + "1c1d7b17f3.wav", G1), (A1 + "002.wav", G2), (A2 + "efa0b1b842.wav", GB + .1), (A2 + "cfa8e31f82.wav", GC + .2), (A2 + "1444b84255.wav", GD))] + [(A2 + "f4c7ae0085.wav", 39.05, 0, None), (A1 + "045.wav", 47.4, 0, None), (A2 + "e049b8bccf.wav", 46.6 + DD, 0, None), (A1 + "006.wav", G6 + DB, 0, None)]
 for f, t, a, b in VO: d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])); print(os.path.basename(f), round(t, 2), "->", round(t + d, 2))
-r = tron("out/sfx_modau.wav", VO, [(0, KU, ir(2.6, ((.3, .3),), 3000), .7), (KU, 38.9, ir(1.9, ((.16, .28), (.31, .2)), 4300), .55), (38.9, 45, ir(2.6, ((.3, .3),), 3000), .8), (45, 60, ir(3.0, ((.24, .34), (.5, .22)), 3600), .75)], [(11.35 + KU, 13.4 + KU, .35)], (10.02 + KU, VUOT + KU, DAY + DV, 52.55, RAC + DB, RAC + .52 + DB, DEN + .1 + DT))
-print({n: (r(t - .06, .05), r(t)) for n, t in (("mở mắt", 1.3), ("về 0", 10.02 + KU), ("vượt SS", VUOT + KU), ("đẩy", DAY + DV), ("đáy", 45.3), ("bóng đứng", 52.55), ("rắc", RAC + DB), ("tên", DEN + .1 + DT))})
+r = tron("out/sfx_modau.wav", VO, [(0, KU, ir(2.6, ((.3, .3),), 3000), .7), (KU, 38.9, ir(1.9, ((.16, .28), (.31, .2)), 4300), .55), (38.9, 44.5, ir(2.6, ((.3, .3),), 3000), .8), (44.5, 65, ir(3.0, ((.24, .34), (.5, .22)), 3600), .75)], [(11.35 + KU, 13.4 + KU, .35)], (10.02 + KU, VUOT + KU, DAY + DV, DO, 52.55 + DD, RAC + DB, RAC + .52 + DB, DEN + .1 + DT))
+print({n: (r(t - .06, .05), r(t)) for n, t in (("mở mắt", 1.3), ("về 0", 10.02 + KU), ("vượt SS", VUOT + KU), ("đẩy", DAY + DV), ("đỡ", DO), ("bóng đứng", 52.55 + DD), ("rắc", RAC + DB), ("tên", DEN + .1 + DT))})

@@ -1,6 +1,6 @@
 # Kịch bản bản 2 (30/12/2026): sửa 5 điểm theo bộ quy tắc giữ chân khán giả. Dựng từ bản 1 (script.py): giữ(k) = dùng nguyên câu k và giọng đã thu; moi(...) = câu phải thu lại.
 # Theo yêu cầu chủ kênh: nhân vật chính KHÔNG có tên và KHÔNG tự nói; mọi lời của cậu thành giọng kể gọi "you". "Zero" chỉ là biệt danh cả trường đem ra cười. Tên kênh: MINKU.
-# 31/12/2026: phần mở màn đổi thành ký ức lúc đang rơi (năm 16 tuổi). CẦN SỬA khi dựng các chương sau: "Ten years earlier" -> "Three years earlier"; ba câu quay lại đấu trường (second needle D, B, A) và chương 4, 5, 8 không lặp lại cú rơi, lúc tỉnh dậy và cảnh cái bóng tự đo.
+# 31/12/2026: phần mở màn đổi thành ký ức lúc đang rơi (năm 16 tuổi). CẦN SỬA khi dựng các chương sau: "Ten years earlier" -> "Three years earlier"; ba câu quay lại đấu trường (second needle D, B, A) và chương 4, 5, 8 không lặp lại cú rơi, câu "Something catches you" (đã dùng ở mở màn), lúc tỉnh dậy và cảnh cái bóng tự đo.
 # Thời lượng tính theo giọng thật (timing.json), không theo ước lượng.
 import hashlib, json, os, re
 from script import CH as CU, NAME, fmt
@@ -18,7 +18,8 @@ CH2 = [
  moi("N", "Next, the greatest mage alive. The needle climbs to S. It stops one hair short of double S.", "Tiếp theo, pháp sư giỏi nhất đời. Kim leo lên S. Nó dừng cách SS đúng một sợi tóc.", "Cassian đặt tay vào, vàng rực. Kim leo tới S, nhích tới sát SS rồi rung ở đó, không cong không gãy.", .5, "Cassian: tự mãn, rồi khựng lại một thoáng", "MAGIC: S"),
  moi("N", "Nobody is looking when your shadow takes a turn. The needle goes past double S. There is no letter for that.", "Không ai nhìn lúc cái bóng của bạn thử một lượt. Kim vượt qua SS. Không có chữ nào cho mức đó.", "Cả sân tung hô Cassian. Bóng của Zero bò tới chân trụ, ngoi lên, thò tay vào khe. Kim quất tới chỗ Cassian dừng, khựng lại, rồi vọt qua SS tới hết vành, mặt đồng hồ rực xanh. Cái bóng nhếch mép rồi chìm xuống, kim về 0.", .4, "Cái bóng: lấm lét rồi đắc ý. Tun: quay lại, sững sờ", "SHADOW: ???"),
  moi("N", "The other four? S. S. S. And S.", "Bốn người còn lại? S. S. S. Và S.", "Rook, Bram, Isolde, Wren lần lượt, chữ S bật ra trên đầu từng người.", 1.1, "Bốn người: kiêu ngạo"),
- moi("N", "That same night, the five of them walk you to the edge.", "Ngay đêm đó, cả năm đứa dẫn bạn ra mép vực.", "Ký ức cuối. Vách đá dưới trăng, năm học sinh sau lưng Tun. Cú đẩy. Lại nhìn bằng mắt Tun: rơi, mí mắt khép dần, tối đen, im bặt.", 4.3, "Rook, Wren: cười. Cassian: mỉm cười. Tun: lo, rồi hoảng"),
+ moi("N", "That same night, the five of them walk you to the edge.", "Ngay đêm đó, cả năm đứa dẫn bạn ra mép vực.", "Ký ức cuối. Vách đá dưới trăng, năm học sinh sau lưng Tun. Cú đẩy. Lại nhìn bằng mắt Tun: rơi, mí mắt khép dần, tối đen.", 4.6, "Rook, Wren: cười. Cassian: mỉm cười. Tun: lo, rồi hoảng"),
+ g(45, "Đáy vực dưới vũng trăng. Một vệt bóng tối hiện ra, loang rộng, mở hai con mắt xanh. Tun rơi thẳng xuống. Cái bóng trồi lên từ vệt đen, giơ hai tay đỡ gọn cậu, chùng gối, sóng mực dội ra. Nó cúi nhìn cậu đang ngất trên tay mình, dịu lại.", ex=2.0),
  moi("N", "You wake up at the bottom. Nothing is broken. You are lying down. Your shadow is standing up.", "Bạn tỉnh dậy dưới đáy vực. Không gãy gì cả. Bạn đang nằm. Cái bóng của bạn thì đang đứng.", "Mí mắt hé mở: vệt trời mảnh xa tít. Tun nằm giữa vũng trăng. Máy quay ngẩng lên: cái bóng đứng sừng sững sau lưng.", .25, "Tun: chói mắt, nhẹ nhõm, rồi sững người"),
  g(6, "Cái bóng bẻ khớp tay, nhếch mép. Tròng kính Tun loé xanh. Hiện tên phim.", ex=3.4)]),
 ("Zero", "Số 0", [

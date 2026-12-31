@@ -95,3 +95,4 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Tạo hình ZERO theo tuổi | phần mở đầu là cậu bé yếu đuối, chưa có năng lực; 13 → 16 → 18 → 21 → 23 tuổi cao và khoẻ dần (`GDZ` trong `nhan3.ts`, bảng `whatif/01-shadow/zero-3d-theo-tuoi.jpg`). Trước khi dựng cảnh nào phải kiểm tra nhân vật đang ở giai đoạn nào. |
 | Thứ tự đo phép ở phần mở màn | ZERO đo ra 0 → Cassian đo gần tới SS, kim không gãy → bóng của ZERO tự đo vượt SS → bốn người còn lại hiện chữ S trên đầu |
 | Mở đầu phải hook | Vào phim bằng mắt nhân vật; chuyển cảnh như chớp mắt, mỗi lần nhắm mở là một ký ức hiện về, rồi ZERO tỉnh dậy dưới vực |
+| ZERO ngã xuống vực | Dưới đáy có vệt bóng tối loang ra, cái bóng hiện lên từ vệt đó và đỡ lấy ZERO |
