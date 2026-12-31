@@ -1,6 +1,6 @@
 # Tiếng cho trận cuối phần 3 (Shadow-Cas3, 107.9 s) -> out/sfx_cas3.wav. Mốc khớp TranCas3.tsx.
 import os, re; os.environ["DAI"] = "107.9"
-dau = open("sfx_cas1.py").read().split("# --- 1.")[0].replace('os.environ["DAI"] = "76.0"', "").replace('open("src/TranCas1.tsx")', 'open("src/TranCas3.tsx")'); exec(dau)
+dau = open("sfx_cas1.py").read().split("# --- 1.")[0].replace('os.environ["DAI"] = "76.9"', "").replace('open("src/TranCas1.tsx")', 'open("src/TranCas3.tsx")'); exec(dau)
 def ting(t, g=0, f=2093): chuong(t, f, g, 3.2); chuong(t + .004, f * 1.5, g - 9, 2.4)
 def trai(t0, t1, st, g, vao=1.5, ra=1.5):                     # hợp âm mềm như dàn dây tổng hợp
     n = int((t1 - t0) * SR); x = np.arange(n) / SR

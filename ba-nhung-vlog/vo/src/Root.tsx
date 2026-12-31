@@ -4,7 +4,7 @@ import { DAIN, NoiDong } from "./NoiDong";
 import { DAIBR, TranBram } from "./TranBram";
 import { DAIC1, TranCas1 } from "./TranCas1";
 import { TranIsoMo, DAIMO, TranIsolde3, DAII3 } from "./TranIsoMo";
-import { TranCas2, DAIC2 } from "./TranCas2"; import { TranCas3, DAIC3 } from "./TranCas3"; import { TranTat, DAITT } from "./TranTat";
+import { TranCas2, DAIC2 } from "./TranCas2"; import { TranCas3, DAIC3 } from "./TranCas3"; import { TranTat, DAITT } from "./TranTat"; import { BangCang, DAICG } from "./BangCang";
 import { DAIB2, TranBram2 } from "./TranBram2";
 import { DAIIS, TranIsolde } from "./TranIsolde";
 import { DAII2, TranIsolde2 } from "./TranIsolde2";
@@ -53,6 +53,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-NoiDong" component={NoiDong} durationInFrames={Math.round(DAIN * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Bram" component={TranBram} durationInFrames={Math.round(DAIBR * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Bram2" component={TranBram2} durationInFrames={Math.round(DAIB2 * 60)} fps={60} width={1920} height={1080} />
+  <Composition id="Shadow-Cang" component={BangCang} durationInFrames={DAICG * 60} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Cas1" component={TranCas1} durationInFrames={Math.round(DAIC1 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Cas2" component={TranCas2} durationInFrames={Math.round(DAIC2 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Cas3" component={TranCas3} durationInFrames={Math.round(DAIC3 * 60)} fps={60} width={1920} height={1080} />
