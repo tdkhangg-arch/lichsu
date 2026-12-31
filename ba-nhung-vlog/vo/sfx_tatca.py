@@ -1,6 +1,6 @@
 # Tiếng cho đoạn "Tất cả cùng lúc" (Shadow-TatCa, 74 s) -> out/sfx_tatca.wav. Mốc khớp TranTat.tsx.
 import os, re; os.environ["DAI"] = "77.6"
-dau = open("sfx_cas1.py").read().split("# --- 1.")[0].replace('os.environ["DAI"] = "76.0"', "").replace('open("src/TranCas1.tsx")', 'open("src/TranTat.tsx")'); exec(dau)
+dau = open("sfx_cas1.py").read().split("# --- 1.")[0].replace('os.environ["DAI"] = "76.9"', "").replace('open("src/TranCas1.tsx")', 'open("src/TranTat.tsx")'); exec(dau)
 def trai(t0, t1, st, g, vao=1.5, ra=1.5):
     n = int((t1 - t0) * SR); x = np.arange(n) / SR
     for i, s in enumerate(st): f = 220 * 2 ** (s / 12); y = sum(np.sin(2 * np.pi * f * h * x * (1 + d) + 2 * np.sin(2 * np.pi * 4.6 * x + i) * .02 * h) / h ** 1.5 for h in (1, 2, 3, 4) for d in (-.0016, .0016)); y *= np.minimum(1, x / vao) * np.minimum(1, (t1 - t0 - x) / ra); dat(t0, loc(y, 90, 3200) * .02, g, (-1) ** i * .35, "nhac", .6)
