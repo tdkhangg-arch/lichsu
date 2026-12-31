@@ -84,6 +84,7 @@ nen("gioroi2", 80.3, 81.6, -26, .6, 900, ra=.3); lang(81.5, 81.742); P(B, "cay2"
 for i in range(40): t = B + .4 + 1.6 * i / 40; q = -.9 + 1.8 * rng.random(); P(t, "kinh" + str(1 + i % 2), -14, q, 1.2 + .4 * rng.random(), .5, dai=.4); chuong(t, 1200 + 2400 * rng.random(), -14, .5, q)
 nen("damdong1", 83.0, 87.0, -9, vao=.6, ra=.4); nen("damdong2", 83.4, 87.0, -9, vao=.5, ra=.4); chan(84.7, 86.9, .46, BU, -8, .1, .4)
 day(82.4, 87.0, (-10, -3, 2, 6), -10, .8, .5); dap(83.4, 86.6, 132, 2, -9, True); ken(86.6, 2, -9)
+noTo(24.5, -2, 0, .45, True, 34); noTo(81.75, -12, 0, 0, False, 24)
 G = "giong/isolde2-"
 VO_ = [(A1 + "105.wav", .4, 0, None), (G + "dong.mp3", 2.95, .13, 3.72), (G + "dong.mp3", 7.0, 4.5, 6.05), (G + "dong.mp3", 10.35, 7.5, None), (G + "khong.mp3", 12.2, .12, 4.8), (G + "khong.mp3", 17.85, 6.03, 6.95), (G + "khong.mp3", 19.15, 7.58, 8.8), (G + "khong.mp3", 22.55, 9.7, None),
   (F("The arena turns"), 4.2 + 22.88, 0, None), (A1 + "107.wav", 16.8 + 22.88, 0, None), (A1 + "108.wav", 24.4 + 22.88, 0, None), (A1 + "109.wav", 29.7 + 22.88, 0, None), (A1 + "110.wav", 59.1, 0, 1.17), (G + "tim.mp3", 60.75, .2, 2.2), (A1 + "110.wav", 68.95, 1.18, None), (G + "tim.mp3", 71.35, 3.5, 6.95), (G + "tim.mp3", 75.15, 7.78, None), (F("Take a good"), 76.7, 0, None), (A1 + "113.wav", 79.0, 0, None)]

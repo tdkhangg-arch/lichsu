@@ -83,6 +83,7 @@ for i in range(10): P(50.98 + i * .13, "keo" + str(1 + i % 4), -9, -.6 + .13 * i
 nen("gioroi2", 50.45, 53.78, -26, .5, 900, ra=.4); [trong(t, -8 + 1.2 * i, 1) for i, t in enumerate((34.25, 35.3, 35.65, 35.95, 36.15))]; ken(N100, -21, -2); day(37.0, 45.6, (-14, -7, -2, 1), -13, 2, 1.8); [trong(t, -14, 1) for t in (38.6, 40.0, 41.6)]
 ken(48.02, -9, -5); dap(48.2, 50.3, 138, 0, -10, True); day(50.45, 53.78, (-13, -7, -1), -12, .5, .5)
 o1, G = 505 / 60, "giong/bram2-"
+noTo(dc(50.75), -1); noTo(dc(50.75) + .62, -7, 0, .2, False); noTo(dc(54.55), -3, -.2)
 VO = [(G + "vao.mp3", .4, 0, None), (A1 + "096.wav", 9.55, 0, 1.95), (A1 + "096.wav", 11.6, 2.1, None), (A1 + "097.wav", 6.3 + o1, 0, None), (A1 + "098.wav", 8.35 + o1, 0, None), (G + "chon.mp3", 30.1, 0, None), (A2 + "ddf44303df.wav", 36.3, 0, None), (G + "khong.mp3", 39.95, 0, None), (A1 + "100.wav", 42.4, 0, 2.45), (G + "bua.mp3", 45.1, 0, 2.05), (G + "bua.mp3", 47.25, 2.25, 4.1), (G + "bua.mp3", 52.0, 5.45, None), (A1 + "101.wav", 57.7, 0, None), (A1 + "102.wav", 38.8 + O, 0, None), (A2 + "03d4584630.wav", 46.1 + O, 0, None), (A1 + "104.wav", 48.2 + O, 0, None)]
 VO = [(f, dc(t), a, b) for f, t, a, b in VO]
 for f, t, a, b in VO: d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])); print(os.path.basename(f), round(t, 2), "->", round(t + (min(b, d) if b else d) - a, 2))

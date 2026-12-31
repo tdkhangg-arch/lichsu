@@ -77,3 +77,10 @@ def tron(ra, VO, KG, vat=(), nhan=()):
     with wave.open(ra, "wb") as q: q.setnchannels(2); q.setsampwidth(2); q.setframerate(SR); q.writeframes((out * 32767).astype(np.int16).tobytes())
     f1 = fx.mean(1); print("giọng trên nền (dB):", [round(20 * np.log10(np.sqrt((vo[int(t * SR):int((t + 1.0) * SR)] ** 2).mean()) * 1.25 / (np.sqrt((f1[int(t * SR):int((t + 1.0) * SR)] ** 2).mean()) + 1e-9)), 1) for _, t, _, _ in VO])
     return lambda t, d=.25: round(20 * np.log10(np.sqrt((out[int(t * SR):int((t + d) * SR)] ** 2).mean()) + 1e-9), 1)
+
+def noTo(t, g=0, pan=0, hut=.45, set_=True, sang=0):          # nổ lớn của đòn quyết định, t là giờ thật: gió bị hút vào, nổ trầm, sét rền, tàn lách tách (sang > 0: tiếng băng lấp lánh)
+    if hut > 0: x = np.arange(int(hut * SR)) / SR / hut; dat(t - hut, loc(rng.standard_normal(len(x)), 250, 3800) * x ** 3 * .16, g, pan, "fx", .4)
+    x = np.arange(int(2.8 * SR)) / SR; f = 30 + 52 * np.exp(-x * 6); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, x / .004) * np.exp(-x * 1.7) * .42 + loc(rng.standard_normal(len(x)), 45, 420) * np.minimum(1, x / .01) * np.exp(-x * 2.3) * .55; dat(t, y, g, pan * .4, "fx", .6)
+    if set_: n = rng.standard_normal(len(x)); dat(t + .02, (loc(n, 1700, 8500) * np.exp(-x * 24) + loc(n, 70, 540) * np.exp(-x * 1.9) * (.6 + .5 * np.sin(2 * np.pi * 6.7 * x) * np.sin(2 * np.pi * 2.9 * x)) * 1.4) * .26, g - 1, pan, "fx", .7)
+    for i in range(26): d = .12 + 1.6 * rng.random() ** 1.4; z = np.arange(int(.05 * SR)) / SR; dat(t + d, loc(rng.standard_normal(len(z)), 2500, 9000) * np.exp(-z * 130) * .10, g - 6 * d, 1.6 * (rng.random() - .5), "fx", .5)
+    for i in range(int(sang)): d = .05 + 1.5 * rng.random(); z = np.arange(int(.5 * SR)) / SR; q = 2100 + 3600 * rng.random(); dat(t + d, (np.sin(2 * np.pi * q * z) + .4 * np.sin(2 * np.pi * q * 2.76 * z)) * np.exp(-z * 9) * .018, g - 5 * d, 1.6 * (rng.random() - .5), "fx", .8)
