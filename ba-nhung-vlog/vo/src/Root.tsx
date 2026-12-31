@@ -3,6 +3,7 @@ import { BangCho } from "./BangCho";
 import { DAIN, NoiDong } from "./NoiDong";
 import { DAIBR, TranBram } from "./TranBram";
 import { DAIC1, TranCas1 } from "./TranCas1";
+import { MoDau, DAIMD } from "./MoDau";
 import { TranIsoMo, DAIMO, TranIsolde3, DAII3 } from "./TranIsoMo";
 import { TranCas2, DAIC2 } from "./TranCas2"; import { TranCas3, DAIC3 } from "./TranCas3"; import { TranTat, DAITT } from "./TranTat"; import { BangCang, DAICG } from "./BangCang";
 import { DAIB2, TranBram2 } from "./TranBram2";
@@ -65,6 +66,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Isolde2" component={TranIsolde2} durationInFrames={Math.round(DAII2 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Wren2" component={TranWren2} durationInFrames={Math.round(DAIW2 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Wren" component={TranWren} durationInFrames={Math.round(DAIWR * 60)} fps={60} width={1920} height={1080} />
+  <Composition id="Shadow-MoDau" component={MoDau} durationInFrames={Math.round(DAIMD * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Canh" component={BangCanh} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Lua" component={Lua} durationInFrames={LEN_LUA * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-Hop" component={HopDemo} durationInFrames={LEN * HI} fps={FPS * HI} width={1920} height={1080} />
