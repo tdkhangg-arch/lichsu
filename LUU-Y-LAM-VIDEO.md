@@ -1,0 +1,75 @@
+# Bảng tổng hợp lưu ý khi làm video
+
+Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý mới thì thêm vào bảng này và vào `CLAUDE.md`.
+
+## 1. Cảnh đánh nhau và hoạt hình (kênh MINKU, nên theo cho mọi video có chuyển động)
+
+| Nhóm | Lưu ý |
+|---|---|
+| Nền tảng | Ưu tiên nhất là các bước đã học từ kênh MIKO: nhịp cắt, co người lấy đà, máy quay luôn đổi, bay và đáp có sức nặng. Mẹo nơi khác chỉ thêm khi hợp |
+| Máy quay | Xen kẽ toàn, trung, cận, đặc tả (mắt, nắm đấm, chân, chuôi kiếm). Không để hai khung giống nhau liền kề, không cảnh nào đứng yên |
+| Máy quay | Dùng cú máy bắt mắt: phóng nhanh, lia nhanh, xoay quanh, góc thấp, góc cao, quay chậm lúc cao trào. Áp dụng cho mọi trận, không riêng ISOLDE |
+| Chuyển động | Điện ảnh, mềm, mượt, không cứng: lấy đà, vươn hết, đà theo, hồi lại, nhòe chuyển động |
+| Bay, rơi, đáp | Bay mềm mại. Bay, rơi và đáp đều có cảnh riêng |
+| Chiêu thức | Mỗi đối thủ một bộ chiêu riêng, không lặp lại giữa các trận. Không đấm đá cận chiến kéo dài, mỗi lượt là một chiêu khác và tận dụng bối cảnh |
+| Khoảng cách | Hai người đứng cách xa rõ ràng, gần quá hình bị rối |
+| Sức mạnh | Chiêu năng lượng phải to và hoành tráng, quả cầu giơ trên đầu, không bắn tia nhỏ nằm ngang |
+| Va chạm | Đòn phải trúng thật: lao đâm vào người, không chạy lướt qua |
+| Nguyên nhân | Ngã hay rơi phải có lý do (ZERO rơi vì bị Cassian đánh lén lúc đang buồn) |
+| Biểu cảm | Biểu cảm thật theo từng tình huống, không giữ một nét mặt suốt cảnh |
+| Nhân vật | Dựng có khối như ZERO: thấy rõ khớp vai, khuỷu, hông, gối; tóc và quần áo bay theo chuyển động. Không dẹt như giấy |
+| Bàn tay | Tay cầm vào kiếm và đồ vật thật sự, ngón ôm lấy chuôi. Tránh giơ một ngón tay ở cảnh cận |
+| Bóng của ZERO | Chảy như mực: luồn, quấn, nuốt. Hóa rồng mực to và hoành tráng |
+| Bóng đỡ đòn | Phải nhìn rõ: tới trước khi đòn chạm, đỡ, cháy dần rồi mới biến mất |
+| Trùm xuất hiện | Màn ra mắt hoành tráng |
+| Ánh sáng | Đẹp, rực và mềm, không thô. Không che mặt nhân vật |
+| Phông nền | Rõ nét, không mờ. Hố và vết nứt to, sâu, có khối |
+| Hư hại | Giữ nguyên từ cảnh này sang cảnh sau, từ trận này sang trận sau |
+| Gió | Mọi cảnh có gió: tóc, quần áo bay, bụi bay |
+| Khán giả | Luôn ở trong khán đài. Chiêu diện rộng tác động lên cả đấu trường (đóng băng thì đóng băng tất cả) |
+| Chó lửa | Chạy trên mặt đất, chỉ nhảy lên khi ZERO bay |
+| Trước khi xuất | Rà soát kỹ góc máy, mặt bị che, khung trống rồi mới tạo video |
+
+## 2. Cốt truyện phim "The Shadow"
+
+| Lưu ý | Chi tiết |
+|---|---|
+| Tên kênh | MINKU |
+| Trận Rook | Đã duyệt, giữ nguyên, không thêm gió |
+| "Tất cả cùng lúc" | ZERO bay lên khán đài đưa kính cho lính gác. Cuối cảnh Cassian vung tay cuốn cả bốn người ra ngoài |
+| Cassian phần 1, 2 | Có ảo ảnh, roi ánh sáng, kiếm, ngọn hải đăng, lao xuống biển. Bối cảnh ngoài đấu trường là thành phố cảng mới |
+| Cassian phần 3 | Quả cầu nắng khổng lồ trên đầu, cái bóng khổng lồ |
+| Kết phim | Cassian sống, chỉ mất ánh sáng |
+
+## 3. Kênh StickDad History
+
+| Nhóm | Lưu ý |
+|---|---|
+| Ngôn ngữ | Kịch bản, tiêu đề, mô tả bằng tiếng Anh; trao đổi với chủ kênh bằng tiếng Việt |
+| Cách kể | Bố kể cho con trai 16 tuổi ở phòng khách. Từ tập 4, lúc cao trào hai bố con bước vào cảnh lịch sử để bàn luận, bố đưa ý kiến cụ thể |
+| Bằng chứng | Có bản đồ, tài liệu, dòng thời gian, hình so sánh; nhiều chuyển động hơn |
+| Hình ảnh | Giữ kiểu cảnh rộng ban đầu, không theo bản thử cận cảnh |
+| Nhạc | Âm lượng cố định, không tự nhỏ to theo giọng |
+| Giọng | ElevenLabs, mỗi cảnh thu một lần để tiết kiệm. Tập 47 Ronin giữ nguyên giọng cũ |
+
+## 4. Kênh Bà Nhung Vlog
+
+| Nhóm | Lưu ý |
+|---|---|
+| Ưu tiên số 1 | Giải thích cho người xem hiểu rõ, không giới hạn thời lượng (khoảng 12 phút trở lên) |
+| Mỗi ý chính | Lời đơn giản, so sánh đời thường, hình minh họa chuyển động, Bà Nhung tóm lại một câu |
+| Nhân vật | Bà Nhung luôn đeo kính tròn. Nữ phải rõ là nữ, đúng giới tính người thật. Đúng mẫu đã khóa |
+| Cử động | Không đứng im: chớp mắt, thở, cử chỉ tay, miệng nhép theo giọng, cảm xúc đổi theo tình huống |
+| Âm thanh, hiệu ứng | Giọng không rè, không xì. Hiệu ứng không giật |
+| Từ cấm | chết, giết, chôn sống, chết đuối, tự sát, xác chết |
+| Không làm | Không ghi số tập trên video. Không làm thumbnail, chỉ gợi ý chữ |
+
+## 5. Cách làm việc
+
+| Lưu ý | Chi tiết |
+|---|---|
+| Tự làm | Tự làm tiếp, tự sửa lỗi, ít hỏi lại |
+| Cảnh đã duyệt | Không sửa, không xuất lại nếu chủ kênh không yêu cầu |
+| Ghi nhớ | Lưu ý mới phải lưu lại để không mất khi mở phiên khác |
+| Bản quyền | Không đưa nhạc, ảnh, clip tải về vào phim MINKU và StickDad. Học kỹ thuật, không sao chép nhân vật của kênh khác |
+| An toàn YouTube | Không máu me, không từ thô, hạn chế chớp sáng |

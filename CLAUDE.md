@@ -8,6 +8,8 @@ Channel name: **StickDad History** (handle @StickDadHistory if available). Chann
 `channel/`: `stickdad-banner.png` (2560×1440), `stickdad-logo.png` / `stickdad-logo-800.png`.
 From episode 2 on, the father can mention the channel name in the outro.
 
+All of the owner's video-making reminders for every channel are summarised in Vietnamese in `LUU-Y-LAM-VIDEO.md`; add each new reminder there too.
+
 ## Style
 - Stick-figure characters: big round white head with a lavender crescent shadow, thick black
   ink outlines, stick arms and legs, black dot hands, white oval feet, detailed period costumes.
