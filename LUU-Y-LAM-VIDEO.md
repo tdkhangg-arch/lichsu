@@ -92,3 +92,4 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Ghi nhớ | Lưu ý mới phải lưu lại để không mất khi mở phiên khác |
 | Bản quyền | Không đưa nhạc, ảnh, clip tải về vào phim MINKU và StickDad. Học kỹ thuật, không sao chép nhân vật của kênh khác |
 | An toàn YouTube | Không máu me, không từ thô, hạn chế chớp sáng |
+| Tạo hình ZERO theo tuổi | phần mở đầu là cậu bé yếu đuối, chưa có năng lực; 13 → 16 → 18 → 21 → 23 tuổi cao và khoẻ dần (`GDZ` trong `nhan3.ts`, bảng `whatif/01-shadow/zero-3d-theo-tuoi.jpg`). Trước khi dựng cảnh nào phải kiểm tra nhân vật đang ở giai đoạn nào. |
