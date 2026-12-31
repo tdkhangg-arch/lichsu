@@ -96,3 +96,6 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Thứ tự đo phép ở phần mở màn | ZERO đo ra 0 → Cassian đo gần tới SS, kim không gãy → bóng của ZERO tự đo vượt SS → bốn người còn lại hiện chữ S trên đầu |
 | Mở đầu phải hook | Vào phim bằng mắt nhân vật; chuyển cảnh như chớp mắt, mỗi lần nhắm mở là một ký ức hiện về, rồi ZERO tỉnh dậy dưới vực |
 | ZERO ngã xuống vực | Dưới đáy có vệt bóng tối loang ra, cái bóng hiện lên từ vệt đó và đỡ lấy ZERO |
+| Khung cảnh phải có sự sống | Đường phố, trường học và mọi nơi khác: cây cối đung đưa, người qua lại làm việc riêng và biết phản ứng, chim, mây, cờ, khói, lá rơi, ánh sáng và chiều sâu như phim hoạt hình điện ảnh; không dùng nền đơn giản rồi ghép nhân vật vào |
+| Làm như thật | Ngoài đời thực thế nào thì trong phim như vậy: dáng đi, hướng nhìn, khoảng cách, sức nặng, gió, nước, bóng nắng, sinh hoạt của mọi người. Chỉ khác ở chỗ truyện cần phép thuật |
+| Tên học viện | MINKU Academy (không dùng Vesper nữa) |

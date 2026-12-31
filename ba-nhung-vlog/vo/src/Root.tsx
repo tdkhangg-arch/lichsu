@@ -1,4 +1,4 @@
-import { BangMat } from "./BangMat"; import { BangTuoi } from "./BangTuoi"; import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
+import { DTR, Truong } from "./Truong"; import { BangMat } from "./BangMat"; import { BangTuoi } from "./BangTuoi"; import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
 import { BangCho } from "./BangCho";
 import { DAIN, NoiDong } from "./NoiDong";
 import { DAIBR, TranBram } from "./TranBram";
@@ -48,6 +48,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Tran3" component={Tran3} durationInFrames={TR * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-Tran4" component={Tran4} durationInFrames={Math.round(DAI4 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Dien2" component={Dien2} durationInFrames={DN2 * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
+  <Composition id="Shadow-Truong" component={Truong} durationInFrames={DTR * 60} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Tuoi" component={BangTuoi} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Mat" component={BangMat} durationInFrames={8} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Dan" component={BangDan} durationInFrames={3} fps={FPS} width={1920} height={1080} />
