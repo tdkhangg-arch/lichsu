@@ -1,1 +1,1 @@
-xd6 Shadow-MoDau 3378 14 out/sfx_modau.wav MO-DAU-C
+xd6 Shadow-MoDau 3567 15 out/sfx_modau.wav MO-DAU-D
