@@ -1,0 +1,4 @@
+xd4 Shadow-TatCa 4656 19 out/sfx_tatca.wav TRAN-TAT-CA-B
+xd4 Shadow-Wren2 4426 18 out/sfx_wren2.wav TRAN-WREN-2B
+xd4 Shadow-Isolde3 5496 23 out/sfx_isolde3.wav TRAN-ISOLDE-3B
+xd4 Shadow-Bram2 5081 21 out/sfx_bram2.wav TRAN-BRAM-2B

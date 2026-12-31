@@ -46,6 +46,9 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Nhịp dựng | Hành động 0,8–2 giây/cảnh; kể chuyện 2,5–4 giây; cao trào kéo dài hoặc quay chậm |
 | Thư viện hiệu ứng | Dư ảnh, sóng xung kích, đất nứt, khói bụi mảnh vỡ, năng lượng, sét lửa băng, bóng tối dạng chất lỏng, rồng mực, nhòe theo hướng, rung máy có kiểm soát |
 
+- **Bay đúng hướng đòn (31/12/2026):** cú đấm đi hướng nào thì người trúng đòn phải văng đúng hướng đó. Đấm chéo lên thì bay chéo lên, không được bay thẳng đứng.
+- **Hiệu ứng ở cao trào phải thật khủng (31/12/2026):** nhiều lớp cùng lúc (bão xoáy, plasma, rồng mực, sét, cột nước, không gian bị méo), không chỉ vài nét sét và vòng tròn. Vụ nổ lớn có trình tự: nứt, tia sáng xé ra, co rút lại, nín lặng, nổ tung, rồi toàn cảnh quay chậm.
+
 ## 2. Cốt truyện phim "The Shadow"
 
 | Lưu ý | Chi tiết |
