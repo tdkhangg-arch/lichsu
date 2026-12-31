@@ -133,7 +133,9 @@ const HET: Canh[] = [
   { a: 84.55, ten: "dau", T: T1, li: { p: [300, 1100, 900], c: "#ffeeda", i: 1.6 }, cam: (_q, T) => { const u = at(T, 84.55, 87, lin); return eye([lerp(820, 980, u), lerp(150, 330, u), lerp(1120, 1420, u)], [lerp(420, 380, u), lerp(330, 360, u), -200], lerp(-3, 0, u), 56); }, ve: (g, h, e, cm, pj, T) => { trongBang(h, cm, pj, THAT, () => 1, () => isol(h, cm, 79, 66)); bong2(h, pj, XC(T)); nguoi(h, cm, { k: "tran", X: XC(T), p: zB(T), m: () => "ngan", yaw: 40, t: T, tay: ["tui", "tui"] }, DEN); for (let i = 0; i < 60; i++) { const v = 0.2 + 0.25 * rnd(i), y = ((rnd(i + 5) + (T - 84) * v) % 1) * 1140 - 30; e.save(); e.globalAlpha = 0.9; e.fillStyle = ["#ffd24a", "#ff6a7a", "#6ad8ff", "#8af08a"][i % 4]; e.translate(1920 * rnd(i + 9) + 40 * Math.sin(T * 2 + i), y); e.rotate(T * 3 + i); e.fillRect(-7, -4, 14, 8 * Math.abs(Math.cos(T * 5 + i))); e.restore(); } void g; } } ];
 const CS2: Canh[] = [...MOI, KET, ...HET].sort((a, b) => a.a - b.a);
 // cú máy theo quy tắc chung: xa -> trung -> cận -> đặc tả, không cảnh nào đứng yên
-const NAN: Nan[] = [
+const NAN: Nan[] = [ // nghiêng máy lúc nguy hiểm, nhìn từ trên cao, chia cảnh dài
+  { tu: 14.4, g: [-13, -7] },
+ 
   { tu: 6.8, x: [0.95, 0.75], q: [-8, 6] }, { tu: 10.62, x: [1.15, 0.85], q: [-12, 8] }, { tu: 11.4, x: [0.5, 0.42], t: () => [385, 345, 60], g: [-5, 3], k: "bat" }, { tu: 13.2, x: [0.85, 1.05], q: [-14, 12] },
   { tu: 25, x: [1.1, 0.8], q: [-14, 10] }, { tu: 27, x: [1.1, 0.75], q: [-20, 14] }, { tu: 34.33, x: [1.05, 0.72], q: [-22, 16] }, { tu: 35.5, x: [0.45, 0.36], dt: [0, 15, 0], g: [5, -4], k: "bat" }, { tu: 36.26, x: [1.15, 0.85], q: [-16, 16] },
   { tu: 37.16, x: [1.05, 0.8], q: [-20, 16], len: [-160, -40] }, { tu: 38.5, x: [0.5, 0.4], dt: [0, 85, 0], g: [-4, 4], k: "bat" }, { tu: 41.08, x: [1.05, 0.75], q: [-18, 10] }, { tu: 42.4, x: [0.55, 0.42], t: () => [0, 345, 45], g: [6, -2], k: "bat" }, { tu: 45.18, x: [1.05, 0.8], q: [-16, 18] },

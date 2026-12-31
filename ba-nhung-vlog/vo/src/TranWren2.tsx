@@ -111,7 +111,9 @@ const MOI: Canh[] = [
 /** tia lửa, gạch vụn mỗi nhát dao */ function tiaDam(h: G2, e: G2, pj: Pj, T: number) { for (const d of NHAT) { const s = T - d.t; if (s <= 0 || s > 0.9) continue; const X: V3 = [HO[0] + d.x, 0, HO[2] + d.z]; vang(h, pj, s, X, [0, 0.6, 0.2], 7, 640, d.n * 3, ["#d8a898", "#8a5058"], 22, 0, 1.3); no(h, pj, s, X, 170, 5, 90, 0.9, d.n, 0.55); if (s < 0.16) { const q = pj(X), u = s / 0.16; for (let i = 0; i < 8; i++) { const a = 3.3 + i * 0.36, r = (24 + 130 * oc(u)) * q.k; but(e, [[q.x + Math.cos(a) * r, q.y + Math.sin(a) * r], [q.x + Math.cos(a) * (r + 60 * (1 - u) * q.k), q.y + Math.sin(a) * (r + 60 * (1 - u) * q.k)]], 7 * (1 - u) * q.k, i % 2 ? "#fff0c8" : "#ffb07a", 1 - u); } } } }
 const CS2: Canh[] = [...MOI, lui(CU.find(c => c.a === 43.95)!, O1), ...CU.filter(c => c.a >= 54).map(c => lui(c, O2))].sort((a, b) => a.a - b.a);
 // cú máy theo quy tắc chung: xa -> trung -> cận -> đặc tả, không cảnh nào đứng yên
-const NAN: Nan[] = [
+const NAN: Nan[] = [ // nghiêng máy lúc nguy hiểm, nhìn từ trên cao, chia cảnh dài
+  { tu: 31.9, g: [14, 8] }, { tu: 32.76, g: [-12, -6] }, { tu: 35.4, x: [0.8, 0.9], len: [900, 760], q: [30, 6], g: [6, -4], k: "bat" }, { tu: 40.9, x: [0.76, 0.6], q: [-26, -8], g: [10, 4], k: "bat" },
+ 
   { tu: 5.7, x: [1.1, 0.75], q: [-12, 10] }, { tu: 7.9, x: [0.5, 0.4], dt: [-90, 40, 0], g: [-5, 3], k: "bat" }, { tu: 9.1, x: [1.1, 0.8], q: [-10, 6] }, { tu: 10.5, x: [0.5, 0.36], t: () => [20, 335, 110], g: [5, -3], k: "bat" },
   { tu: 14.6, x: [0.62, 0.45], dt: [-30, 30, 0], g: [-6, 2], k: "bat" }, { tu: 15.7, x: [1.05, 0.7], q: [-28, 18], len: [-140, -40] }, { tu: 28.15, x: [1.05, 0.82], q: [-16, 12] },
   { tu: 34.4, x: [1.1, 0.8], q: [-14, 14] }, { tu: 45.05, x: [0.62, 0.48], dt: [0, 45, 0], g: [-4, 4], k: "bat" }, { tu: 47, x: [1.08, 0.8], q: [-14, 12] }, { tu: 49.3, x: [0.62, 0.45], dt: [40, 40, 0], g: [5, -4], k: "bat" },

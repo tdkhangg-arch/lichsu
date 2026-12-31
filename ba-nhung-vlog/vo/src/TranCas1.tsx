@@ -76,7 +76,9 @@ const CS: Canh[] = [
 export { quayDoi, VPH, lech, rungD, LI };
 /** cái bóng của ZERO nằm trên đường, vươn theo lúc lấy đà */ function bongTheo(g: G2, pj: Pj, T: number, z: V3) { const L: [number, number, number][] = [], u = at(T, 65.2, 67.1); for (let i = 0; i < 60; i++) { const k = i / 59; L.push([z[0] - (90 + 420 * u) * k + 16 * Math.sin(k * 14 - T * 7) * k, z[2] + 40 + 150 * k + 20 * Math.sin(k * 9 - T * 5) * k, 60 * (1 - 0.6 * k) * (0.7 + 0.5 * u)]); } muc3(g, pj, L, 2.5, "#4dffa6", at(T, 64.8, 65.4)); }
 // cú máy theo quy tắc chung: xa -> trung -> cận -> đặc tả, không cảnh nào đứng yên
-const NAN: Nan[] = [
+const NAN: Nan[] = [ // nghiêng máy lúc nguy hiểm, nhìn từ trên cao, chia cảnh dài
+  { tu: 17.95, g: [13, 6] }, { tu: 45.95, g: [-14, -8] },
+ 
   { tu: 0, x: [1.15, 0.9], q: [-8, 6] }, { tu: 3.1, x: [1.1, 0.8], q: [-10, 8] }, { tu: 4.7, x: [0.45, 0.38], t: T => [CX(T)[0], CX(T)[1] + 40, CX(T)[2]], len: [-60, -30], g: [-6, 3], k: "bat" }, { tu: 7.15, x: [0.38, 0.28], t: T => [CX(T)[0], CX(T)[1] + 352, CX(T)[2]], q: [24, 14], g: [5, -3], k: "bat" },
   { tu: 10.75, x: [1.1, 0.8], q: [-14, 10] }, { tu: 12.25, x: [0.72, 0.56], dt: [-40, 25, 0], g: [-5, 4], k: "bat" }, { tu: 13.12, x: [1.12, 0.72], q: [-55, 45], g: [-6, 6] }, { tu: 27.95, x: [1.15, 0.85], q: [-12, 10], len: [-70, 0] },
   { tu: 73.3, x: [0.8, 0.5], dt: [0, 20, 0], q: [-8, 6], k: "lao" } ];

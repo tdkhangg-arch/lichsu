@@ -30,6 +30,22 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Chó lửa | Chạy trên mặt đất, chỉ nhảy lên khi ZERO bay |
 | Trước khi xuất | Rà soát kỹ góc máy, mặt bị che, khung trống rồi mới tạo video |
 
+### Công thức MINKU và kỹ thuật (chủ kênh gửi 31/12/2026)
+
+| Yếu tố | MINKU áp dụng |
+|---|---|
+| Nhân vật | Stickman cách điệu có khối |
+| Cốt truyện | Hành động kết hợp What If |
+| Biểu cảm | Thay đổi theo tình huống |
+| Máy quay | Linh hoạt theo diễn biến |
+| Ánh sáng | Cel-shading điện ảnh |
+| Hiệu ứng | Có sức nặng và chiều sâu, tương tác với không gian, mặt đất, ánh sáng, nhân vật |
+| Lời dẫn | Kết hợp theo cảm xúc |
+| Cú đấm đủ 7 pha | Hạ trọng tâm lấy đà, xoay hông, vươn tay tăng tốc, chạm chính xác, khựng lại, đối thủ văng, quán tính rồi hồi lại |
+| Thư viện góc máy | Thấp, nhìn từ trên cao, đặc tả, nghiêng, xoay quanh, lia nhanh, bám theo, phóng nhanh |
+| Nhịp dựng | Hành động 0,8–2 giây/cảnh; kể chuyện 2,5–4 giây; cao trào kéo dài hoặc quay chậm |
+| Thư viện hiệu ứng | Dư ảnh, sóng xung kích, đất nứt, khói bụi mảnh vỡ, năng lượng, sét lửa băng, bóng tối dạng chất lỏng, rồng mực, nhòe theo hướng, rung máy có kiểm soát |
+
 ## 2. Cốt truyện phim "The Shadow"
 
 | Lưu ý | Chi tiết |

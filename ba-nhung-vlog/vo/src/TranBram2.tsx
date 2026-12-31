@@ -107,7 +107,9 @@ const sauGC = (c: Canh): Canh => c.a < GC ? c : { ...c, a: c.a + DAIGC, T: c.T ?
 const TRUON: Canh[] = [{ a: 55.6, ten: "dau", T: T1, li: LI, cam: (_q, T) => { const t = cham(T), d = dauRan(t), u = at(T, 55.6, 57.9); return eye([d[0] + lerp(330, 210, u), lerp(230, 150, u), d[1] + lerp(520, 430, u)], [d[0] - 70, lerp(60, 40, u), d[1] - 90], lerp(-6, 4, u), 52); }, ve: (g, h, e, cm, pj, T, q) => { VO2.ve = (g2, p2) => hong(g2, p2, cm, T); S9.ve(g, h, e, cm, pj, cham(T), q); } }, { ...S9, a: 57.9, rung: T => S9.rung!(cham(T)), cam: (q, T) => { const u = at(T, 57.9, 60.7); return orb([lerp(-190, -300, u), lerp(40, 60, u), lerp(230, 200, u)], lerp(1500, 1180, u), lerp(-20, 8, u), lerp(46, 58, u), lerp(-3, 2, u), 50); void q; }, ve: (g, h, e, cm, pj, T, q) => { VO2.ve = (g2, p2) => hong(g2, p2, cm, T); S9.ve(g, h, e, cm, pj, cham(T), q); } }];
 const CS2 = [...[...MOI, ...TRUON, ...CU.filter(c => c.a >= 34).map(c => lui(c, O2))].map(sauGC), ...GCS].sort((a, b) => a.a - b.a);
 // cú máy theo quy tắc chung: xa -> trung -> cận -> đặc tả, không cảnh nào đứng yên
-const FB: V3 = [-300, 452, 0], FZ: V3 = [384, 342, 60], NAN: Nan[] = [
+const FB: V3 = [-300, 452, 0], FZ: V3 = [384, 342, 60], NAN: Nan[] = [ // nghiêng máy lúc nguy hiểm, nhìn từ trên cao, chia cảnh dài
+  { tu: 47.2, g: [14, 9] }, { tu: 53.45, g: [-14, -9] },
+ 
   { tu: 2.3, x: [1.25, 0.8], q: [-14, 8], k: "em" }, { tu: 4.55, x: [0.42, 0.33], q: [6, -4], t: () => [380, 350, 60], g: [-6, 2], k: "bat" },
   { tu: 9, x: [1.05, 0.8], q: [-10, 6] }, { tu: 10.45, x: [0.46, 0.34], t: () => FB, g: [5, -3], k: "bat" },
   { tu: 13.4, x: [1.12, 0.72], q: [-18, 14] }, { tu: 15.54, x: [0.8, 1.15], q: [10, -16] },

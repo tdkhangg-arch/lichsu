@@ -163,7 +163,9 @@ const B0 = { may: 1 }, CS: Canh[] = [
   ...CHIALY, ...LEN, ...DUOI0.map(c => dich(c, DD2)) ];
 CS.sort((a, b) => a.a - b.a);
 /** nắng trưa đứng bóng: bụi sáng, tia nắng thẳng từ trên xuống */ function bay(e: G2, pj: Pj, T: number) { buiVang(e, pj, [ZN[0], YN, 40], T, 0.9, 30); }
-const NAN: Nan[] = [ { tu: 23.2, x: [0.72, 0.58], q: [40, 16], len: [620, 460], g: [8, -8], k: "bat" }, { tu: 25.25, x: [1.15, 0.85], q: [-26, 6], len: [-420, -200], g: [-6, 6] }, 
+const NAN: Nan[] = [ // nghiêng máy lúc nguy hiểm, nhìn từ trên cao, chia cảnh dài
+  { tu: 19.0, g: [13, 7] }, { tu: 28.75, g: [14, 6] },
+  { tu: 23.2, x: [0.72, 0.58], q: [40, 16], len: [620, 460], g: [8, -8], k: "bat" }, { tu: 25.25, x: [1.15, 0.85], q: [-26, 6], len: [-420, -200], g: [-6, 6] }, 
   { tu: 46.9, x: [0.3, 0.22], t: T => [CN[0] - 60, CN[1] + 420, CN[2]], q: [22, 6], g: [-5, 4], k: "bat" }, { tu: 48.25, x: [1.7, 1.05], q: [-14, 6], len: [240, 0] }, { tu: 79.95, x: [0.8, 0.66], q: [-26, 4], len: [-60, -40], g: [5, -4], k: "bat" }, { tu: 83.7, x: [0.9, 0.72], q: [28, 6], g: [-5, 4], k: "bat" } ];
 export const TranCas2 = dungPhim(CS, DAIC2, T => { VET.lv = 1.5; KINH.an = true; HOANG.hien = false; const trua = T > 60; KHAN.a = trua ? (T < ROI + DD2 ? 4 : 1.2) : 9; KHAN.w = 4; KHAN.chim = 0; TROI.fog = trua ? "#c8b8a8" : "#a8583c"; TROI.tone = trua ? { top: "#4a86c8", mid: "#9ac8ea", low: "#fff0cc", sun: "#ffffff", amb: "#d8d0d8", k: 1.0 } : { top: "#3a1a3c", mid: "#b8503c", low: "#ffb45e", sun: "#fff0b0", amb: "#c08a70", k: 0.8 }; }, undefined, { gio: T => T > 61.5 && T < 70.3 ? 0.6 : 1, bui: "255,220,130", vut: [TIA - 0.05, 12.2, -13.12, -15.86, 18.25, -22.0, 24.22, 28.75, -31.0, 34.82, 37.0, -37.6, 39.1, -39.75, 40.55, -69.3, 70.3, 81.9], ngang: [[3.3, 8.4], [14.7, 16.6], [19.9, 21.7], [57.9, 71.4], [73.35, 75.95]], nan: NAN });
 void RA; void kv1; void muc3; void DEN; void SC; void quayDoi;
