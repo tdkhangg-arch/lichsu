@@ -1,5 +1,5 @@
 # Tiếng cho trận cuối phần 3 (Shadow-Cas3, 107.9 s) -> out/sfx_cas3.wav. Mốc khớp TranCas3.tsx.
-import os, re; os.environ["DAI"] = "107.9"
+import os, re; os.environ["DAI"] = "112.3"
 dau = open("sfx_cas1.py").read().split("# --- 1.")[0].replace('os.environ["DAI"] = "76.9"', "").replace('open("src/TranCas1.tsx")', 'open("src/TranCas3.tsx")'); exec(dau)
 def ting(t, g=0, f=2093): chuong(t, f, g, 3.2); chuong(t + .004, f * 1.5, g - 9, 2.4)
 def trai(t0, t1, st, g, vao=1.5, ra=1.5):                     # hợp âm mềm như dàn dây tổng hợp
@@ -40,7 +40,18 @@ P(69.1, "gioroi1", -11, .2, .8, va=False, dai=2.6, vao=.4, ra=1.2); [P(t, "vung1
 nen("dungnham1", 77.2, 83.0, -15, .5, bus="fx", vao=.6, ra=.8); nang(77.2, 82.6, -11, 98); hat_len(79.2, 81.9, 24, -14); lon(81.9, [("bung2", -5, .6)], -5, 44, 2.0); ting(81.95, -6, 1046)
 # ánh sáng về nhà
 trai(83.0, 88.2, (-24, -12, -5, 0, 4, 7), -5, .8, 1.2); hat_len(83.1, 87.9, 44, -13, False)
-# ZERO lao xuống, đáp đất
+# Cassian rơi, không còn phát sáng
+P(81.95, "gioroi1", -3, 0, 1.2, va=False, dai=1.0, vao=.05, ra=.2); nen("gioroi2", 88.1, 92.4, -12, 1.0, 1800, vao=.3, ra=.3); trai(88.2, 92.6, (-24, -17, -14, -9), -9, 1.0, .8); [chuong(88.6 + .5 * i, (784, 659, 587, 494, 392, 330)[i], -16, 2.0, .2 * (-1) ** i) for i in range(6)]; P(92.2, "bung2", -14, .4, .6, dai=.5)
+# ZERO lao xuống, đáp đất (dời DS giây)
+DS = 4.4; _s = {n: globals()[n] for n in ("P", "nen", "lon", "trai", "trong", "chuong", "ting")}; _L0 = LANG
+def P(t, *a, **k): return _s["P"](t + DS, *a, **k)
+def nen(f, a, b, *r, **k): return _s["nen"](f, a + DS, b + DS, *r, **k)
+def trai(a, b, *r): return _s["trai"](a + DS, b + DS, *r)
+def lon(t, L, *r):
+    global P; Q, P = P, _s["P"]; _s["lon"](t + DS, L, *r); P = Q
+class _D0(list):
+    def append(self, q): _L0.append((q[0] + DS, q[1] + DS))
+LANG = _D0()
 nen("gioroi2", 88.0, 90.0, -9, 1.2, bus="fx", vao=.3, ra=.3); P(89.9, "gioroi1", -2, .1, 1.2, va=False, dai=1.2, vao=.5, ra=.02); LANG.append((91.0, 91.05)); lon(91.1, [("dapdat4", 3, .7), ("dapdat3", 1, .8), ("no3", -2, .7)], 5, 40, 2.2); P(91.6, "da2", -11, .2, .8, dai=.5); P(91.9, "soi2", -13, -.2); nen("damdong2", 91.4, 95, -29, .6, 900, vao=1.0, ra=.6); trai(92.6, 95.2, (-24, -17, -12, -5), -9, 1.2, .8)
 def ho(t, g, n, p0=0):                                        # tiếng hô hai âm "di-râu" ghép từ nhiều giọng tổng hợp
     m = int(.62 * SR); x = np.arange(m) / SR; Y = np.zeros((m + 6000, 2))
@@ -51,16 +62,16 @@ def ho(t, g, n, p0=0):                                        # tiếng hô hai 
 _d = dat; _P, _nen, _tr, _ch, _lon, _ting, _trai, _ho = P, nen, trong, chuong, lon, ting, trai, ho; D2 = 5.9
 P = lambda t, *a, **k: _P(t + D2, *a, **k)
 nen = lambda f, a, b, *r, **k: _nen(f, a + D2, b + D2, *r, **k)
-trong = lambda t, *a: _tr(t + D2, *a)
-chuong = lambda t, *a: _ch(t + D2, *a)
+trong = lambda t, *a: _tr(t + D2 + DS, *a)
+chuong = lambda t, *a: _ch(t + D2 + DS, *a)
 lon = lambda t, *a: _lon(t + D2, *a)
-ting = lambda t, *a: _ting(t + D2, *a)
+ting = lambda t, *a: _ting(t + D2 + DS, *a)
 trai = lambda a, b, *r: _trai(a + D2, b + D2, *r)
-ho = lambda t, *a: _ho(t + D2, *a)
+ho = lambda t, *a: _ho(t + D2 + DS, *a)
 ho(89.35, -3, 1); ho(90.0, -4, 1); [ho(90.8 + .6 * i, -3 + i, 9) for i in range(2)]; nh = [92.05 + .74 * i for i in range(13)]; [ho(t, (0 if t < 95.2 or t > 98 else -5), 26) for t in nh if not 98.3 < t < 99.3]
 nen("damdong2", 90.8, 102, -13, .9, 4200, vao=1.4, ra=.5); nen("damdong1", 91.6, 102, -14, 1.0, 4200, vao=.8, ra=.5); P(92.0, "hu1", -6, -.4, 1.0, .8, va=False); P(92.2, "hu3", -7, .4, 1.0, .8, va=False)
 [trong(t, -3) for t in nh]; trai(91.4, 101.8, (-12, -5, 0, 4, 7), 0, 1.0, 1.2); [chuong(98.62 + .05 * i, 1046 * 2 ** ((0, 4, 7, 12)[i] / 12), -13, 2.4) for i in range(4)]; lon(98.62, [("no3", -13, .8)], -10, 50, 1.4); ting(100.2, -8, 1046)
-VO = [(A2 + "e0133d0d31.wav", .6, 0, None), (A1 + "141.wav", 11.75, 0, None), (A1 + "142.wav", 13.9, 1.1, None), (A1 + "143.wav", 18.85, 0, None), (A2 + "e1589669de.wav", 26.95, 0, None), (A1 + "145.wav", 32.05, 0, None), (A2 + "2a64736146.wav", 36.1, 0, None), (A1 + "147.wav", 44.6, 0, None), (A1 + "148.wav", 52.2, 0, 1.6), (A1 + "149.wav", 56.7, 0, None), (A1 + "150.wav", 67.95, 0, 6.5), (G + "mattroi.mp3", 77.9, 0, None), (A1 + "150.wav", 83.3, 6.75, None), (A2 + "3d928cd7ea.wav", 94.75, 0, None), (A1 + "153.wav", 104.6, 0, None)]
+VO = [(A2 + "e0133d0d31.wav", .6, 0, None), (A1 + "141.wav", 11.75, 0, None), (A1 + "142.wav", 13.9, 1.1, None), (A1 + "143.wav", 18.85, 0, None), (A2 + "e1589669de.wav", 26.95, 0, None), (A1 + "145.wav", 32.05, 0, None), (A2 + "2a64736146.wav", 36.1, 0, None), (A1 + "147.wav", 44.6, 0, None), (A1 + "148.wav", 52.2, 0, 1.6), (A1 + "149.wav", 56.7, 0, None), (A1 + "150.wav", 67.95, 0, 6.5), (G + "mattroi.mp3", 77.9, 0, None), (A1 + "150.wav", 83.3, 6.75, None), (A2 + "c85660beaa.wav", 88.35, 0, None), (A2 + "3d928cd7ea.wav", 99.15, 0, None), (A1 + "153.wav", 109.0, 0, None)]
 for f, t, a, z in VO: d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])); print(os.path.basename(f), round(t, 2), "->", round(t + (min(z, d) if z else d) - a, 2))
-r = tron("out/sfx_cas3.wav", VO, [(0, 26, ir(1.8, ((.16, .28), (.3, .16)), 4300), .5), (26, 88, ir(3.0, ((.24, .2), (.5, .14)), 4200), .5), (88, 112, ir(1.8, ((.16, .28), (.3, .16)), 4600), .55)], [(61.2, 62.6, .7), (101.5, 104.1, .35), (104.55, 105.4, .55)], (13.05, 46.6, 53.9, 62.9, 66.15, 91.1))
-print({n: (r(t - .06, .05), r(t)) for n, t in (("gom", 13.05), ("ting", 25.36), ("mắt", 46.6), ("ném", 53.9), ("chặn", 62.9), ("vỡ", 66.15), ("trúng", 67.62), ("đáp", 91.1), ("hô", 99.43), ("5/5", 104.6))})
+r = tron("out/sfx_cas3.wav", VO, [(0, 26, ir(1.8, ((.16, .28), (.3, .16)), 4300), .5), (26, 92.5, ir(3.0, ((.24, .2), (.5, .14)), 4200), .5), (92.5, 118, ir(1.8, ((.16, .28), (.3, .16)), 4600), .55)], [(61.2, 62.6, .7), (105.9, 108.5, .35), (108.95, 109.8, .55)], (13.05, 46.6, 53.9, 62.9, 66.15, 95.5))
+print({n: (r(t - .06, .05), r(t)) for n, t in (("gom", 13.05), ("ting", 25.36), ("mắt", 46.6), ("ném", 53.9), ("chặn", 62.9), ("vỡ", 66.15), ("trúng", 67.62), ("đáp", 95.5), ("hô", 103.83), ("5/5", 109.0))})
