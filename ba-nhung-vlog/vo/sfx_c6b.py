@@ -1,0 +1,55 @@
+# Tiếng chương 6 bản có trận đấu với cái bóng (125 s) -> out/sfx_c6b.wav. Lấy lại toàn bộ sfx_c6.py, dời giờ cho khớp chỗ chèn, rồi thêm tiếng của DauBong.tsx
+s6 = open("sfx_c6.py").read(); a, b = s6.index("nen(\"hangtinh1\""), s6.index("V5 = A2"); exec(s6[:a].replace("75.6", "125.0"))
+import sys; goc = dat; m6 = lambda t: t if t < 45.9 else t + 18 if t < 47.6 else t + 49.4; md = lambda t: t + 45.9 if t < 18 else t + 47.65
+def doi(f):
+    g = lambda t, *q, **k: goc(f(t), *q, **k); globals()["dat"] = g
+    if "tiengkit" in sys.modules: sys.modules["tiengkit"].dat = g
+doi(m6); exec(s6[s6.index("\n", a) + 1:b].replace('nen("gioroi2", 46, 75.4', 'nen("gioroi2", 48, 75.4')); L6 = [(m6(x), m6(y)) for x, y in LANG]; LANG.clear(); LANG.extend(L6)
+doi(lambda t: t); nen("hangtinh1", 0, 124.6, -15, .6, 700, vao=.3, ra=.4)
+doi(md); LG = lambda x, y: LANG.append((md(x), md(y)))
+def quet(t, g=-8, p=1.0): P(t, f"vung{1 + int(t * 9) % 4}", g, .2 * (-1) ** int(t * 5), p, dai=.25)
+def muc(t, g=-8, p=.8): P(t, f"muc{1 + int(t * 3) % 2}", g, 0, p, dai=.6, ra=.2)
+# 1-2 thách đấu
+ken(.15, -12, -5); day(0, 4.5, (-24, -17, -12), -9, .8, .4); P(1.3, "ao1", -13, .4, .8, dai=.3); P(3.1, "co1", -12, .3, .8, .5, dai=.3); that(3.3, "naclen1", -11, .9, .9, -.2, .05, .3)
+# 3 đấm vào khoảng không
+chan(4.5, 5.35, .17, BU, -9, -.1); quet(5.48, -5); muc(5.35, -5); muc(5.9, -5, .7); P(6.48, "namtay1", -5, 0, 1.5, dai=.2); P(6.5, "dam2", -9, 0, 1.5); uych(6.95, 3)
+# 4 soi gương
+[quet(7.68, -6, 1.1 + .2 * i) for i in range(2)]; lon(7.79, [("dam1", -2, .8), ("bung2", -8, 1.1)], -2, 48, .9); ding(7.8, 1175, -12, 1.4); quet(8.68, -5); lon(8.77, [("dam3", -2, .8), ("namtay2", -3, .9)], -1, 46, .9); P(8.85, "gioroi1", -6, -.3, 1.3, va=False, dai=.6, vao=.02, ra=.2)
+# 5 mực quấn
+muc(9.7, -4, .6); gam(9.7, 1.2, -9, 44); P(10.0, "soi2", -7, 0, .7, .4, dai=.8); P(10.3, "gioroi1", -8, 0, 1.1, va=False, dai=.5, vao=.1, ra=.1); [P(10.6 + .16 * i, "ao3", -15, 0, 1.6, dai=.12) for i in range(3)]
+# 6 năm cái bóng
+[quet(11.4 + .09 * i, -9, 1 + .08 * i) for i in range(5)]; LG(11.8, 11.93); lon(11.95, [("dam1", -1, .7), ("dam4", -2, .9), ("bung3", -5, .9)], 2, 40, 1.4); P(12.05, "gioroi1", -5, 0, 1.2, va=False, dai=.7, vao=.02, ra=.2)
+# 7 cú bổ khổng lồ
+P(13.12, "gioroi1", -3, 0, .7, va=False, dai=.25, vao=.15, ra=.03); lon(13.35, [("xuyendat1", -2, .7), ("dam1", -3, .6)], 2, 36, 1.4); gam(13.4, 1.05, -5, 38); [P(13.6 + .22 * i, "sannut" + str(1 + i % 2), -10 + i, 0, 1.1, dai=.3) for i in range(4)]; LG(14.38, 14.44); lon(14.45, [("bung1", -1, .6), ("xuyendat2", -1, .6), ("da1", -4, .6)], 4, 32, 2.0); nuoc(14.45, 15.4, -3, 0, 0); P(14.6, "maisap1", -9, .2, .9, dai=1.0, ra=.5)
+# 8 im lặng, tự đứng dậy
+[tho_(15.3 + .5 * i, -5 - i, .8, .4) for i in range(4)]; [giotn(15.65 + .7 * i, -5) for i in range(4)]; P(16.4, "co1", -11, -.2, .7, .5, dai=.4); nuoc(16.5, 17.5, -14, -9, -.2); P(17.6, "namtay2", -9, 0, .9, dai=.25); tram(17.6, -6, 50, .6)
+for i in range(6): note(15.2 + .5 * i, (0, 3, 7, 3, 8, 7)[i] - 5, -13, .3 * (-1) ** i)
+dap(4.5, 9.5, 126, 0, -7, True); dap(9.7, 14.3, 132, 2, -6, True)
+# 9 giọt nước
+day(18, 20.5, (-24, -17), -11, .4, .1); [trong(18.3 + .7 * i, -9) for i in range(3)]; LG(20.15, 20.33); giotn(20.36, 4); tram(20.4, -6, 60, .6)
+# 10 giáp lá cà
+for t, k in ((21.0, 0), (22.22, 1), (22.7, 2), (23.72, 4)): lon(t, [(f"dam{1 + int(t * 7) % 4}", -2 + k * .5, .85), (f"namtay{1 + int(t * 3) % 2}", -5, 1.0)], -3 + k, 50, .8)
+[quet(t, -5, 1.1) for t in (20.9, 21.34, 21.76, 22.14, 22.62, 23.12, 23.18, 23.64)]; P(23.8, "xuyendat2", -7, -.2, .9, dai=.6, ra=.3); dap(20.6, 26.1, 144, 0, -4, True)
+# 11 lưỡi mực
+for t in (24.75, 25.2, 25.7): P(t - .05, "choren" + str(1 + int(t) % 4), -6, 0, 1.3, va=False, dai=.5, vao=.04, ra=.2); quet(t, -4, .8)
+# 12-13 rồng mực
+gam(26.2, 1.6, -2, 34); nen("gioroi1", 26.2, 31.0, -12, .8, vao=.2, ra=.8); muc(26.3, -4, .5); [quet(t, -8, .6) for t in (27.1, 28.0, 28.9, 29.6)]; gam(28.4, 1.5, -6, 40); day(26.2, 30.8, (-24, -12, -5, 0), -9, .5, .6); dap(26.3, 30.0, 150, 3, -9, True)
+# 14-15 im, rồi ra đòn trước
+LG(30.55, 30.75); [trong(30.9 + .3 * i, -7 + i) for i in range(3)]; day(30.8, 32.1, (-12, -5, 0), -11, 1.0, .03); P(31.8, "gioroi1", 0, 0, 1.3, va=False, dai=.34, vao=.1, ra=.02); LG(32.04, 32.13)
+lon(32.14, [("bung1", 1, .6), ("bung3", 0, .6), ("dam1", -1, .55)], 5, 30, 2.6); noTo(32.16, -1); ken(32.16, 0, -2); [muc(32.4 + .2 * i, -9, .6 + .1 * i) for i in range(5)]; day(32.2, 34.0, (-12, -5, 0, 4, 7), -5, .05, .8)
+# 16 đòn cuối
+uych(34.0, 5); lon(34.0, [("tiepdat1", -2, .7)], 0, 40, 1.0); muc(34.2, -5, .7); [tho_(34.45 + .25 * i, -5, .8, .25) for i in range(2)]; [trong(34.7 + .15 * i, -6 + i) for i in range(5)]; chan(35.28, 35.9, .12, BU, -5, 0); nuoc(35.3, 35.95, -6, 0, 0); P(35.85, "gioroi1", -1, 0, 1.1, va=False, dai=.3, vao=.2, ra=.02); LG(35.94, 35.985)
+lon(36.0, [("bung2", -2, .6), ("xuyendat1", -2, .6)], 4, 30, 2.4); P(36.02, "gioroi1", 1, .4, .7, va=False, dai=.95, vao=.01, ra=.6); P(36.1, "maisap2", -6, .6, .9, dai=1.2, ra=.5); P(36.12, "tuong2", -5, .6, .7, dai=.9, ra=.4)
+# 17-19 lặng
+[giotn(t, -9) for t in (37.6, 38.4, 39.5, 40.4)]; [tho_(37.7 + .6 * i, -9 - i, .8, .45) for i in range(3)]; P(39.6, "ao2", -13, 0, .8, dai=.35); day(37.4, 42.2, (-12, -5, 0, 4), -15, 1.5, .5); ding(41.0, 1319, -10, 2.4, .1); ding(41.25, 1760, -13, 2.2, -.1)
+# 20 con quỷ năm xưa
+ding(42.28, 988, -13, 2.0); gam(42.4, 2.1, -5, 42); day(42.3, 44.7, (-20, -14, -8), -9, .2, .1); [P(42.8 + .5 * i, "ao1", -18, .2, .6, dai=.4) for i in range(3)]; LG(44.66, 44.72)
+# 21-22 quỳ xuống
+P(45.1, "ao1", -8, .2, .6, dai=.6); lon(45.6, [("tiepdat1", -7, .8)], -6, 44, .9); ken(45.65, -12, -8); [ding(45.7 + .28 * i, 1046 * 2 ** ((0, 4, 7, 12)[i] / 12), -12, 2.6, .25 * (-1) ** i) for i in range(4)]; day(45.5, 49.4, (-12, -5, 0, 4, 7), -8, 1.0, .5); P(47.8, "ao2", -11, -.2, .8, dai=.4); that(48.2, "naclen1", -9, .5, 1.0, -.2, .05, .3)
+for i in range(18): note(37.5 + .5 * i, M1[i % 8] + (0 if i < 9 else -3), -17, .3 * (-1) ** i)
+for i in range(7): note(45.8 + .5 * i, M1[i % 8], -12, .3 * (-1) ** i)
+doi(lambda t: t)
+c = s6[b:s6.index("H = ir(")]; exec(c); VO = [(f, m6(t), x, y) for f, t, x, y in VO]; B = "../../whatif/01-shadow/giong/chuong6-bong-%d.mp3"
+VO += [(B % 1, md(.5), 0, None), (B % 2, md(5.0), 0, None), (B % 3, md(9.9), 0, None), (B % 4, md(27.2), 0, None), (B % 5, md(36.9), 0, None), (B % 6, md(40.45), 0, None)]
+H = ir(2.4, ((.18, .3), (.33, .22)), 3600); r = tron("out/sfx_c6b.wav", VO, [(0, 125.0, H, .55)], [], tuple(map(m6, (1.5, 25.85, 37.42, 49.6))) + tuple(map(md, (11.95, 14.45, 32.14, 36.0))))
+print([float(r(t, 1)) for t in range(0, 124, 4)])
