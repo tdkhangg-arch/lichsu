@@ -1,1 +1,1 @@
-xd14 Shadow-C7 4008 16 out/sfx_c7.wav CHUONG-7-A
+xd15 Shadow-C8 4536 16 out/sfx_c8.wav CHUONG-8-A
