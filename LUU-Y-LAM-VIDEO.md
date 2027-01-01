@@ -108,3 +108,4 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 4. **Cảnh bắt nạt phải đau và tức:** cận mặt ZERO, cho hi vọng rồi lấy mất, kẻ ác hả hê hoặc lạnh lùng.
 5. **Làm kỹ ngay từ đầu,** tránh làm đi làm lại.
 6. **Học từ video Zaz (áp dụng cho phần đang làm và sắp làm, phần đã xong thì giữ nguyên):** góc từ trên mây nhìn xuống rồi cắt xuống sát sàn; máy bám theo cú đấm xuyên qua mảnh vỡ; góc ngang hông khi giằng co; cận mặt ngỡ ngàng một nhịp trước đòn kết; vệt tốc độ trắng xanh; khói tròn từng cụm; khung hình va chạm nền tím, tia sao vàng trắng; giữ nguyên dáng 0,2–0,4 giây sau khi trúng đòn; đổi màu trời theo cảm xúc; chân chạm đất có bụi và nứt; chen nét hài tỉnh bơ giữa lúc căng.
+7. **Gốc tích cái bóng:** ban đầu là bóng ác quỷ (sừng, vuốt, mắt đỏ). ZERO sáu tuổi chúc nó ngủ ngon nên nó ở lại, mỗi đêm rụng bớt sừng vuốt và dần giống ZERO. Tạo hình cái bóng phải theo đúng mốc thời gian này.

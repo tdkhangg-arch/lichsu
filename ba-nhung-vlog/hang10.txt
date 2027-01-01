@@ -1,1 +1,2 @@
-xd10 Shadow-C3 2880 12 out/sfx_c3.wav CHUONG-3-C
+xd9 Shadow-C2 3720 16 out/sfx_c2.wav CHUONG-2-E
+xd10 Shadow-C3 4182 18 out/sfx_c3.wav CHUONG-3-D
