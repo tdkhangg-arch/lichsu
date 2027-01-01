@@ -1,1 +1,1 @@
-xd13 Shadow-C6D 2964 12 out/sfx_c6b.wav TAM-C6D
+xd14 Shadow-C7 4008 16 out/sfx_c7.wav CHUONG-7-A
