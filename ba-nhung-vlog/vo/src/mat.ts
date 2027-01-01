@@ -19,6 +19,7 @@ const MAT: Record<string, Partial<Mat>> = {
   /** ngỡ ngàng, chưa tin */ ngo: { bA: -10, bY: -11, eH: 1.2, eW: 1.06, mi: 0, con: 0.62, mW: 5, mO: 0.36, mC: -1, xanh: 0.1 },
   /** sững người, trống rỗng */ sung: { bA: -20, bY: -5, eH: 1.16, mi: 0.02, con: 0.4, px: 0, mW: 7, mO: 0.22, mC: -3, xanh: 0.35, ho: 0.3 },
   /** cố nén nước mắt, môi run */ nen: { bA: -30, bY: 1, mi: 0.22, md: 0.34, mW: 11, mC: -5, gon: 0.75, nm: 0.36, py: 1.2, cau: 0.3 },
+  /** bị kéo miệng bắt cười trong nước mắt */ cuoiep: { bA: -34, bY: 2, mi: 0.34, md: 0.5, mW: 19, mC: 10, mO: 0.22, rg: 2, nm: 1, ho: 1, py: 1.2, cau: 0.5, rung: 0.35 },
   /** khóc */ khoc: { bA: -34, bY: 2, mi: 0.4, md: 0.5, mW: 14, mC: -7, mO: 0.32, rg: 2, gon: 0.9, nm: 1, ho: 1, py: 1.6, cau: 0.4, rung: 0.3 },
   /** cười qua nước mắt */ thuong: { bA: -24, bY: -3, mi: 0.3, md: 0.42, mW: 13, mC: 5, nm: 0.5, ho: 1 },
   /** lo lắng */ lo: { bA: -24, bY: -5, eH: 1.08, mi: 0.04, con: 0.8, mW: 9, mC: -4, mh: 0.35, gon: 0.3 },
@@ -30,7 +31,7 @@ const MAT: Record<string, Partial<Mat>> = {
   /** hụt hẫng, ngượng, hối */ hoi: { bA: -22, bY: 1, mi: 0.46, px: -2.4, py: 2.4, mW: 8, mC: -4, ho: 0.8 },
   /** kính nể đối thủ: hơi sững rồi mỉm */ ne: { bA: -4, bY: -7, eH: 1.05, mi: 0.12, mW: 11, mC: 3, ho: 0.6 },
   /** tập trung lặng người */ tap: { bA: 16, bY: 4, mi: 0.3, md: 0.16, con: 0.9, mW: 7, mC: -1.2, cau: 0.25 } };
-/** nét buồn, dịu thì ngấm chậm; nét hoảng thì bật ngay */ const CHAM = new Set(["buon", "diu", "nen", "khoc", "thuong", "nhenhom", "kiet", "hoi", "sung"]), HOANG = new Set(["lo", "so", "canh", "nen", "docuoi", "khoc"]);
+/** nét buồn, dịu thì ngấm chậm; nét hoảng thì bật ngay */ const CHAM = new Set(["buon", "cuoiep", "diu", "nen", "khoc", "thuong", "nhenhom", "kiet", "hoi", "sung"]), HOANG = new Set(["lo", "so", "canh", "nen", "docuoi", "khoc"]);
 /** phần nào của mặt phản ứng trước: mắt, rồi mày, rồi miệng */ const TRE: Partial<Record<keyof Mat, number>> = { bA: 0.045, bY: 0.045, bL: 0.045, cau: 0.06, mW: 0.09, mC: 0.09, mO: 0.075, rg: 0.075, ml: 0.1, nhech: 0.12, vuong: 0.09, gon: 0.1, nm: 0.3, mh: 0.25, ho: 0.2, xanh: 0.14, gan: 0.1 };
 /** nháy mắt tự nhiên: đang hoảng hay nén khóc thì nháy dày, sốc thì không nháy */ const nhay = (t: number, sd: number, day: boolean) => { const d = day ? 1.5 : 2.9; let m = 0; for (const j of [-1, 0]) { const i = Math.floor(t / d) + j, u = t - (i + 0.15 + 0.7 * rnd(i * 5.3 + sd * 17.1 + 2)) * d, doi = rnd(i * 2.9 + sd) > 0.8 ? 0.24 : -1; for (const x of doi > 0 ? [0, doi] : [0]) { const v = u - x; if (v > 0 && v < 0.17) m = Math.max(m, v < 0.055 ? v / 0.055 : v < 0.08 ? 1 : 1 - (v - 0.08) / 0.09); } } return m; };
 export const CO_NET = (m: string) => m in MAT;

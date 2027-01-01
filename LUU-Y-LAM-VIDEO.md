@@ -100,3 +100,11 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Làm như thật | Ngoài đời thực thế nào thì trong phim như vậy: dáng đi, hướng nhìn, khoảng cách, sức nặng, gió, nước, bóng nắng, sinh hoạt của mọi người. Chỉ khác ở chỗ truyện cần phép thuật |
 | Tên học viện | MINKU Academy (không dùng Vesper nữa) |
 | Quy mô học viện | Trường phải hoành tráng, to lớn; đổi nhiều góc máy (trên cao, lướt, ngẩng lên) để thấy cả trường; có đấu trường ngay bên cạnh |
+
+## Lưu ý thêm ngày 1/1/2027 (soát trước MỌI lần xuất)
+1. **Chuyển động không được rời rạc như con rối.** Thân đi trước, vai, tay, đầu, tóc, áo trễ theo sau rồi mới lắng. Phải xem 10 khung liên tiếp, không chỉ xem ảnh lẻ.
+2. **Tiếng cười, tiếng vỗ tay phải là tiếng người thật.** Không kéo cao giọng (nghe như dê kêu), không tự tổng hợp.
+3. **Cái bóng bí ẩn, đẹp, mềm mại:** thân mực tím thẫm có ánh sao, tóc, khăn và áo choàng chảy như mực, mắt hạnh nhân phát sáng.
+4. **Cảnh bắt nạt phải đau và tức:** cận mặt ZERO, cho hi vọng rồi lấy mất, kẻ ác hả hê hoặc lạnh lùng.
+5. **Làm kỹ ngay từ đầu,** tránh làm đi làm lại.
+6. **Học từ video Zaz (áp dụng cho phần đang làm và sắp làm, phần đã xong thì giữ nguyên):** góc từ trên mây nhìn xuống rồi cắt xuống sát sàn; máy bám theo cú đấm xuyên qua mảnh vỡ; góc ngang hông khi giằng co; cận mặt ngỡ ngàng một nhịp trước đòn kết; vệt tốc độ trắng xanh; khói tròn từng cụm; khung hình va chạm nền tím, tia sao vàng trắng; giữ nguyên dáng 0,2–0,4 giây sau khi trúng đòn; đổi màu trời theo cảm xúc; chân chạm đất có bụi và nứt; chen nét hài tỉnh bơ giữa lúc căng.
