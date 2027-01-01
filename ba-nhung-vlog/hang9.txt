@@ -1,1 +1,1 @@
-xd7 Shadow-Truong 960 8 out/sfx_truong.wav TRUONG-THU-A
+xd7 Shadow-TruongLon 1440 10 out/sfx_truonglon.wav TRUONG-LON-A

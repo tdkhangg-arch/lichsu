@@ -99,3 +99,4 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 | Khung cảnh phải có sự sống | Đường phố, trường học và mọi nơi khác: cây cối đung đưa, người qua lại làm việc riêng và biết phản ứng, chim, mây, cờ, khói, lá rơi, ánh sáng và chiều sâu như phim hoạt hình điện ảnh; không dùng nền đơn giản rồi ghép nhân vật vào |
 | Làm như thật | Ngoài đời thực thế nào thì trong phim như vậy: dáng đi, hướng nhìn, khoảng cách, sức nặng, gió, nước, bóng nắng, sinh hoạt của mọi người. Chỉ khác ở chỗ truyện cần phép thuật |
 | Tên học viện | MINKU Academy (không dùng Vesper nữa) |
+| Quy mô học viện | Trường phải hoành tráng, to lớn; đổi nhiều góc máy (trên cao, lướt, ngẩng lên) để thấy cả trường; có đấu trường ngay bên cạnh |
