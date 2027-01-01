@@ -1,4 +1,4 @@
-import { DTR, Truong } from "./Truong"; import { DTL, TruongLon } from "./TruongLon"; import { Chuong1, DC1 } from "./Chuong1"; import { Chuong2, DC2 } from "./Chuong2"; import { Chuong3, DC3 } from "./Chuong3"; import { Chuong4, DC4 } from "./Chuong4"; import { Chuong5, DC5 } from "./Chuong5"; import { BangMat } from "./BangMat"; import { BangTuoi } from "./BangTuoi"; import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
+import { DTR, Truong } from "./Truong"; import { DTL, TruongLon } from "./TruongLon"; import { Chuong1, DC1 } from "./Chuong1"; import { Chuong2, DC2 } from "./Chuong2"; import { Chuong3, DC3 } from "./Chuong3"; import { Chuong4, DC4 } from "./Chuong4"; import { Chuong5, DC5 } from "./Chuong5"; import { Chuong6, DC6 } from "./Chuong6"; import { BangMat } from "./BangMat"; import { BangTuoi } from "./BangTuoi"; import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
 import { BangCho } from "./BangCho";
 import { DAIN, NoiDong } from "./NoiDong";
 import { DAIBR, TranBram } from "./TranBram";
@@ -49,6 +49,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-Tran4" component={Tran4} durationInFrames={Math.round(DAI4 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Dien2" component={Dien2} durationInFrames={DN2 * 30 * HI} fps={FPS * HI} width={1920} height={1080} />
   <Composition id="Shadow-C5" component={Chuong5} durationInFrames={Math.round(DC5 * 60)} fps={60} width={1920} height={1080} />
+  <Composition id="Shadow-C6" component={Chuong6} durationInFrames={Math.round(DC6 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-C4" component={Chuong4} durationInFrames={Math.round(DC4 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-C3" component={Chuong3} durationInFrames={DC3 * 60} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-C2" component={Chuong2} durationInFrames={DC2 * 60} fps={60} width={1920} height={1080} />

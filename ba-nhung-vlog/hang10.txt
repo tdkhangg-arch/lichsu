@@ -1,1 +1,1 @@
-xd12 Shadow-C5 3144 13 out/sfx_c5.wav CHUONG-5-B
+xd13 Shadow-C6 4536 18 out/sfx_c6.wav CHUONG-6-A
