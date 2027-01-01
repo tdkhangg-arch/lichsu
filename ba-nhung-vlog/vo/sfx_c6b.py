@@ -84,5 +84,5 @@ lon(13.35, [("bung2", -13, .6), ("xuyendat3", -13, .6)], -8, 34, 1.0); [P(13.38 
 doi(lambda t: t)
 c = s6[b:s6.index("H = ir(")]; exec(c); VO = [(f, m6(t), x, y if not (f.endswith("062.wav") and x == 0) else .95) for f, t, x, y in VO if m6(t) is not None]; VO += [(V5, mn(1.5), 6.2, 7.15), (V5, mn(8.6), 7.15, None), (A1 + "062.wav", mn(13.25), 2.15, 3.95)]; B = "../../whatif/01-shadow/giong/chuong6-bong-%d.mp3"
 VO += [(B % 1, md(.5), 0, None), (B % 2, md(5.0), 0, None), (B % 3, md(9.9), 0, None), (B % 4, md(27.2), 0, None), (B % 5, md(36.9), 0, None), (B % 6, md(40.45), 0, None), (B % 7, mk(3.9), 0, None), (B % 8, ml(.5), 0, None)]
-H = ir(2.4, ((.18, .3), (.33, .22)), 3600); r = tron("out/sfx_c6b.wav", VO, [(0, 159.3, H, .55)], [], tuple(map(m6, (1.5, 25.85))) + tuple(map(mn, (7.2, 10.35))) + tuple(map(md, (11.95, 14.45, 32.14, 36.0))))
+H = ir(2.4, ((.18, .3), (.33, .22)), 3600); r = tron("out/sfx_c6b.wav", VO, [(0, 159.3, H, .55)], [(mn(13.2), mn(15.2), .6)], tuple(map(m6, (1.5, 25.85))) + tuple(map(mn, (7.2, 10.35))) + tuple(map(md, (11.95, 14.45, 32.14, 36.0))))
 print([float(r(t, 1)) for t in range(0, 158, 4)])
