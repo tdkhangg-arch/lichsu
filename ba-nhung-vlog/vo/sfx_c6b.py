@@ -1,11 +1,11 @@
-# Tiếng chương 6 bản có trận đấu với cái bóng (125 s) -> out/sfx_c6b.wav. Lấy lại toàn bộ sfx_c6.py, dời giờ cho khớp chỗ chèn, rồi thêm tiếng của DauBong.tsx
-s6 = open("sfx_c6.py").read(); a, b = s6.index("nen(\"hangtinh1\""), s6.index("V5 = A2"); exec(s6[:a].replace("75.6", "125.0"))
-import sys; goc = dat; m6 = lambda t: t if t < 45.9 else t + 18 if t < 47.6 else t + 49.4; md = lambda t: t + 45.9 if t < 18 else t + 47.65
+# Tiếng chương 6 bản có trận đấu với cái bóng (135,4 s) -> out/sfx_c6b.wav. Lấy lại toàn bộ sfx_c6.py, dời giờ cho khớp chỗ chèn, rồi thêm tiếng của DauBong.tsx
+s6 = open("sfx_c6.py").read(); a, b = s6.index("nen(\"hangtinh1\""), s6.index("V5 = A2"); exec(s6[:a].replace("75.6", "135.4"))
+import sys; goc = dat; m6 = lambda t: t if t < 35.5 else None if t < 39.7 else t - 1.8 if t < 45.9 else t + 16.2 if t < 47.6 else None if t < 51.4 else t + 59.8; md = lambda t: t + 44.1 if t < 18 else t + 45.85; mt = lambda t: t + 35.55; mn = lambda t: t + 95.25
 def doi(f):
-    g = lambda t, *q, **k: goc(f(t), *q, **k); globals()["dat"] = g
+    g = lambda t, *q, **k: goc(f(t), *q, **k) if f(t) is not None else None; globals()["dat"] = g
     if "tiengkit" in sys.modules: sys.modules["tiengkit"].dat = g
-doi(m6); exec(s6[s6.index("\n", a) + 1:b].replace('nen("gioroi2", 46, 75.4', 'nen("gioroi2", 48, 75.4')); L6 = [(m6(x), m6(y)) for x, y in LANG]; LANG.clear(); LANG.extend(L6)
-doi(lambda t: t); nen("hangtinh1", 0, 124.6, -15, .6, 700, vao=.3, ra=.4)
+doi(m6); exec(s6[s6.index("\n", a) + 1:b].replace('nen("gioroi2", 46, 75.4', 'nen("gioroi2", 48, 75.4')); L6 = [(m6(x), m6(y)) for x, y in LANG if m6(x) is not None and m6(y) is not None]; LANG.clear(); LANG.extend(L6)
+doi(lambda t: t); nen("hangtinh1", 0, 135.0, -15, .6, 700, vao=.3, ra=.4)
 doi(md); LG = lambda x, y: LANG.append((md(x), md(y)))
 def quet(t, g=-8, p=1.0): P(t, f"vung{1 + int(t * 9) % 4}", g, .2 * (-1) ** int(t * 5), p, dai=.25)
 def muc(t, g=-8, p=.8): P(t, f"muc{1 + int(t * 3) % 2}", g, 0, p, dai=.6, ra=.2)
@@ -48,8 +48,20 @@ ding(42.28, 988, -13, 2.0); gam(42.4, 2.1, -5, 42); day(42.3, 44.7, (-20, -14, -
 P(45.1, "ao1", -8, .2, .6, dai=.6); lon(45.6, [("tiepdat1", -7, .8)], -6, 44, .9); ken(45.65, -12, -8); [ding(45.7 + .28 * i, 1046 * 2 ** ((0, 4, 7, 12)[i] / 12), -12, 2.6, .25 * (-1) ** i) for i in range(4)]; day(45.5, 49.4, (-12, -5, 0, 4, 7), -8, 1.0, .5); P(47.8, "ao2", -11, -.2, .8, dai=.4); that(48.2, "naclen1", -9, .5, 1.0, -.2, .05, .3)
 for i in range(18): note(37.5 + .5 * i, M1[i % 8] + (0 if i < 9 else -3), -17, .3 * (-1) ** i)
 for i in range(7): note(45.8 + .5 * i, M1[i % 8], -12, .3 * (-1) ** i)
+# tua nhanh: ngày nào cũng đấm dưới chân núi
+doi(mt); [damda(.1 + .095 * i, -5 + .15 * i, .95) for i in range(24)]; [trong(.1 + .19 * i, -7 + .3 * i) for i in range(12)]; day(0, 2.4, (-17, -10, -5), -11, 1.8, .05); P(1.2, "sannut2", -9, .2, .9, dai=1.0, ra=.4)
+# ngày cuối cùng: đấm bay cả ngọn núi
+doi(mn); LN = lambda x, y: LANG.append((mn(x), mn(y)))
+nen("gioroi2", 0, 8.2, -14, .6, 800, vao=.5, ra=.3); day(.3, 5.4, (-24, -17, -12), -10, 1.5, .5); [P(.3 + .42 * i, "buoc1", -10, -.2, .8, dai=.2) for i in range(5)]; ken(.9, -12, -7); P(2.95, "namtay1", -12, 0, .7, dai=.25); tram(3.0, -10, 46, .8); [note(2.4 + .5 * i, (0, 4, 7, 12, 11, 7)[i] - 5, -12, .3 * (-1) ** i) for i in range(6)]
+muc(4.3, -5, .6); muc(4.8, -6, .8); [ding(4.95 + .14 * i, 784 * 2 ** ((0, 4, 7, 12)[i] / 12), -14, 1.6, .2 * (-1) ** i) for i in range(4)]; gam(4.9, 2.2, -7, 40); ding(5.95, 1760, -10, 1.4)
+[trong(5.6 + .27 * i, -8 + 1.6 * i) for i in range(6)]; day(5.5, 7.1, (-12, -5, 0, 7), -8, 1.4, .02); P(6.5, "co1", -9, 0, .6, .5, dai=.4); P(7.02, "gioroi1", -2, 0, 1.4, va=False, dai=.2, vao=.1, ra=.02); LN(7.08, 7.185)
+lon(7.2, [("dam1", 0, .6), ("da1", -3, .6), ("bung2", -4, .7)], 2, 38, 1.0); LN(7.62, 8.42); goc(mn(8.15), lay("da3")[0][:int(.15 * SR)], -11, .2, "nhac", .6)
+[P(8.45 + .16 * i, f"sannut{1 + i % 2}", -15 + 1.4 * i, .1 * i, 1.3 - .07 * i, dai=.5, ra=.2) for i in range(8)]; gam(8.5, 1.8, -9, 30); day(8.5, 10.25, (-24, -12, 0, 7), -12, 1.6, .02); P(9.5, "maisap1", -7, .3, .7, dai=1.0, ra=.3); LN(10.2, 10.33)
+lon(10.35, [("bung1", 2, .5), ("bung3", 1, .5), ("xuyendat1", 1, .5), ("tuong1", 0, .5)], 7, 27, 3.2); noTo(10.37, 1); noTo(10.7, -5, .4); ken(10.35, -12, 0); ken(10.4, -5, -4); P(10.6, "maisap2", -2, .3, .7, dai=2.4, ra=1.0); P(10.9, "maisap1", -3, .5, .6, dai=2.2, ra=1.0); nen("gioroi1", 10.5, 13.0, -4, .7, vao=.1, ra=.6); day(10.4, 13.0, (-24, -12, -5, 0, 7), -4, .05, .4); [trong(10.36 + .36 * i, 1 - .6 * i) for i in range(7)]
+lon(13.35, [("bung2", -8, .6), ("xuyendat3", -8, .6)], -2, 34, 1.4); [P(13.38 + .2 * i, "kinh" + str(1 + i % 2), -12 - i, .3, .7, dai=.8) for i in range(5)]; day(13.4, 16.2, (-12, -5, 0, 4, 7), -9, 1.2, .9); nen("gioroi2", 13.4, 16.0, -13, .8, 1400, vao=.3, ra=.5)
+[P(14.5 + .13 * i, f"da{1 + i % 3}", -13 - .3 * i, .4 * (-1) ** i, 1.2, dai=.2) for i in range(9)]; muc(14.5, -8, .9); tho_(14.55, -7, .8, .35); that(15.42, "vomot2", -8, .2, .3, .2, .005, .1)
 doi(lambda t: t)
-c = s6[b:s6.index("H = ir(")]; exec(c); VO = [(f, m6(t), x, y) for f, t, x, y in VO]; B = "../../whatif/01-shadow/giong/chuong6-bong-%d.mp3"
+c = s6[b:s6.index("H = ir(")]; exec(c); VO = [(f, m6(t), x, y if not (f.endswith("062.wav") and x == 0) else .95) for f, t, x, y in VO if m6(t) is not None]; VO += [(V5, mn(1.5), 6.2, 7.15), (V5, mn(8.6), 7.15, None), (A1 + "062.wav", mn(13.1), 2.15, 3.95)]; B = "../../whatif/01-shadow/giong/chuong6-bong-%d.mp3"
 VO += [(B % 1, md(.5), 0, None), (B % 2, md(5.0), 0, None), (B % 3, md(9.9), 0, None), (B % 4, md(27.2), 0, None), (B % 5, md(36.9), 0, None), (B % 6, md(40.45), 0, None)]
-H = ir(2.4, ((.18, .3), (.33, .22)), 3600); r = tron("out/sfx_c6b.wav", VO, [(0, 125.0, H, .55)], [], tuple(map(m6, (1.5, 25.85, 37.42, 49.6))) + tuple(map(md, (11.95, 14.45, 32.14, 36.0))))
-print([float(r(t, 1)) for t in range(0, 124, 4)])
+H = ir(2.4, ((.18, .3), (.33, .22)), 3600); r = tron("out/sfx_c6b.wav", VO, [(0, 135.4, H, .55)], [], tuple(map(m6, (1.5, 25.85))) + tuple(map(mn, (7.2, 10.35))) + tuple(map(md, (11.95, 14.45, 32.14, 36.0))))
+print([float(r(t, 1)) for t in range(0, 134, 4)])
