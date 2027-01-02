@@ -44,3 +44,10 @@ Không để một nền quá lâu: mỗi khối truyện có ít nhất hai gó
 - `BL-BrockB` (`BrockB.tsx`, tiếng `sfx_brockB.py`) thay `BrockA`: một `Canh` duy nhất, người (`XB XM pB pM yB yM`), đồ vật (`BAN`, `KH`), vết vỡ (`hienTruong`) và máy quay (`KCAM`, đường cong liền) đều là hàm của thời gian. Quay chậm bằng `GIOTG` (không nhảy giờ). Các trận sau làm theo cách này.
 - Công cụ mới trong `bl_hieuung.ts`: `khoiMin` (khói mịn), `ngonBau` (ngón tay bấu mép), `manhVo` (mảnh vỡ văng rồi nằm lại), `vetCay`; vật `banthep`, `chanban` trong `vatthe.ts`; `GIO.sach` (bụi trắng mịn cho nơi sạch). Dùng `tay: ["cam","cam"]` khi đã vẽ ngón bằng `ngonBau`.
 - Trạng thái phòng lab cuối đoạn (G04 phải nối tiếp): sàn vỡ ở x -176, khiên nứt nằm ở x -750, bàn gãy ở x -950, vết cày; Brock ở (-430, 0, 0), MINKU ở (378, 0, 30).
+
+## Trọn trận Brock G01-G07 (02/01/2027): `BL-BrockF`
+- `BrockF.tsx` (68,3 giây, một cú máy liền, 4098 khung), tiếng `sfx_brockF.py`, tệp `TRAN-BROCK-A.mp4`. Ngắn hơn bảng beat (120 giây) vì chủ kênh muốn nhịp nhanh: các cảnh sau trong phim phải dời giờ theo.
+- Hai đồng hồ: `TG(t)` đổi giờ phim sang giờ trận (bảng `WT` chỉnh nhanh chậm từng đoạn), `GIOTG` thêm quay chậm; tệp tiếng đọc thẳng bảng `WT` nên chỉnh nhịp là tiếng tự theo.
+- Chiêu biến mất: `VAN` (lúc tan, lúc hiện), `tanSang`, `vetChop`, loạt chớp `CHOP`.
+- Giọng: Julian = "Leo" `xnU1wcYgM5PoDa3ASLsH`, Arthur = "Harcourt" `tialVtm9Mnp6DPzBFp3K`, nhân viên nữ = "Veronika" `OKGMpOFvhRDBGmrIHdgO` (chờ duyệt). Nhạc riêng: `ba-nhung-vlog/amnhac/nhac/bl_brock.mp3`.
+- Kết thúc: Brock ngồi dựa đệm x 765, MINKU (545, 0, 30), Julian (300, 0, 20), Arthur (-10, 0, -40), bảng thông báo nội bộ; sàn vỡ ở x -176, 190, 330, 640.

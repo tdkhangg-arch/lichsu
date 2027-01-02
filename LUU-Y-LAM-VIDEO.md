@@ -124,3 +124,5 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 - **Tay phải nắm thật đồ vật (02/01/2027):** ngón tay bấu lên mép, đồ vật đi theo tay; bước chân khớp quãng đường, không trượt; đi tới nơi rồi mới cầm.
 - **Đồ vỡ giữ nguyên (02/01/2027):** sàn nứt, mảnh vỡ, bàn gãy, khiên nứt nằm lại đúng chỗ tới hết cảnh và cả các cảnh sau, không bao giờ trở về như cũ.
 - **Chuyển cảnh liền khối (02/01/2027):** ưu tiên một cú máy liền, máy bay từ góc này sang góc kia, vị trí và tư thế nhân vật nối tiếp nhau; tránh cắt ngang và nhoè lia máy liên tục.
+- **Nhịp đánh nhau phải nhanh (chủ kênh, 02/01/2027):** đòn nối đòn, không có đoạn đứng chờ; chỉ chậm lại ở đúng khoảnh khắc đắt nhất.
+- **Chiêu biến mất (chủ kênh rất thích, 02/01/2027):** nhân vật lao thẳng tới, đối thủ đánh trúng ảnh, cậu tan thành ánh sáng rồi hiện ra sau lưng. Đây là chiêu riêng của MINKU, mỗi lần dùng một biến tấu khác.
