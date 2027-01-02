@@ -14,3 +14,22 @@ Nguồn: `BACKLASH-v8.1-FULL.md` (chủ kênh gửi 02/01/2027, đủ 81 beat). 
 **Chưa có:** robot Sentinel X, nhà cũ và bếp, hố sụt, kho lưu trữ, phòng hội đồng, giọng đọc (MINKU tự kể, ngôi "tôi"), nhạc.
 
 **Tiếp theo:** chủ kênh duyệt nhân vật, rồi dựng trận Brock (G01-G07, 2 phút) gửi duyệt, sau đó mới tới L, S, J, F.
+
+## Quần chúng (02/01/2027)
+`HS` có `qc0`..`qc31` (32 người sinh theo số, mỗi người một mặt, tóc, tuổi, quần áo) và người có nghề: `nhabao quayphim canhsat cuuho cuuho2 tiembanh cogiao betrai begai`. Comp xem: `BL-QC`.
+
+## Bối cảnh phải đổi liên tục (chủ kênh, 02/01/2027)
+Không để một nền quá lâu: mỗi khối truyện có ít nhất hai góc hoặc hai nơi khác nhau, mỗi nơi một màu sáng, luôn có vật chuyển động (người đi lại, tàu, cờ, hơi nước, đèn), hư hại giữ nguyên từ cảnh trước sang cảnh sau.
+
+| Khối | Nơi | Trạng thái |
+|---|---|---|
+| H, G | Phòng thí nghiệm `phonglab` (bàn ghế đổ, sàn nứt dần theo trận) | xong |
+| A | Quảng trường `quangtruong` có phóng viên, rồi sảnh công ty | quảng trường xong |
+| B | Bếp nhà `bepnha`, trường học, đường phố, đêm nhà sụt, lễ tang, nhà cũ ban ngày | bếp xong |
+| K | Hành lang, căng tin, quảng trường; màu sáng dần giả tạo qua từng ngày | |
+| L | Đấu trường mô phỏng (nền ảo đổi cảnh liên tục: thành phố, rừng, sa mạc) | |
+| C1, C2 | Phòng hồ sơ, sân thượng lúc chiều, phòng riêng của MINKU | |
+| S | Kho lưu trữ `kholuu` (cyan, báo động đỏ, xanh an toàn) | xong |
+| D, J | Hố sụt ở nhà cũ, chiều muộn sang tối | |
+| F | Hố sụt dưới giếng trọng lực: tím đen, đá bay, rồi bình minh vàng | |
+| E | Phòng hội đồng, văn phòng nắng, quảng trường | |
