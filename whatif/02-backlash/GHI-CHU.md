@@ -9,6 +9,8 @@ Nguồn: `BACKLASH-v8.1-FULL.md` (chủ kênh gửi 02/01/2027, đủ 81 beat). 
 - Bối cảnh: `phonglab` trong `noithat.ts` (sàn đấu r = 620 ở gốc toạ độ).
 - Bảng xem: comp `BL-Bang`, ảnh `nhan-vat.jpg`, `phong-lab.jpg`. Ảnh nét: `TL=1 LUC="..." node soat.mjs BL-Bang`.
 
+- **Luật tạo hình (chủ kênh, 02/01/2027):** chỉ giữ khuôn mặt nhân vật chính, đổi trang phục (hoodie kem, gile lab xanh ngọc, quần than chì, giày trắng đế đỏ, băng tay trắng). Mọi nhân vật khác phải có tạo hình khác hẳn phim The Shadow: trường `bl` trong `Dan` (màu da, dáng đầu, hàm, mũi 3D, tai, mắt có tròng màu, kiểu tóc riêng), áo mới `mkh haihang luc lien lab`. Không dùng lại đầu tròn trắng, tóc, áo của phim 1.
+
 **Chưa có:** robot Sentinel X, nhà cũ và bếp, hố sụt, kho lưu trữ, phòng hội đồng, giọng đọc (MINKU tự kể, ngôi "tôi"), nhạc.
 
 **Tiếp theo:** chủ kênh duyệt nhân vật, rồi dựng trận Brock (G01-G07, 2 phút) gửi duyệt, sau đó mới tới L, S, J, F.
