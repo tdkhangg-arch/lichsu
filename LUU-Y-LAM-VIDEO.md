@@ -127,3 +127,5 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 - **Nhịp đánh nhau phải nhanh (chủ kênh, 02/01/2027):** đòn nối đòn, không có đoạn đứng chờ; chỉ chậm lại ở đúng khoảnh khắc đắt nhất.
 - **Chiêu biến mất (chủ kênh rất thích, 02/01/2027):** nhân vật lao thẳng tới, đối thủ đánh trúng ảnh, cậu tan thành ánh sáng rồi hiện ra sau lưng. Đây là chiêu riêng của MINKU, mỗi lần dùng một biến tấu khác.
 - **Gió và khoảng dừng (chủ kênh nhắc, 02/01/2027):** trận nào cũng phải có như phim 1: khựng đúng lúc chạm, lặng trước đòn lớn, gió thổi tóc áo, vụ nổ tạo gió giật.
+- **Luật chung cả phim BACKLASH (02/01/2027, tối):** khung cảnh hoành tráng, mọi thứ xung quanh chuyển động và có sự sống (cây, người, đèn, xe, bóng đổ như thật); bước chân nhanh nhẹn, không giống con rối; máy lúc xa lúc gần theo cảnh; đánh nhau điện ảnh, gay cấn, chạy nhảy bay lượn như thật; chiêu thức bắt mắt, mềm mại, thanh thoát, không bó cục.
+- **Mở cảnh thế giới mới (chủ kênh, 02/01/2027):** quay xa thấy toàn bộ rồi mới lia vào trận chiến, mỗi lần một kiểu khác nhau; hoặc cho đánh nhau xuyên từ thế giới này sang thế giới khác.
