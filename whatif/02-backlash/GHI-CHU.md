@@ -68,3 +68,7 @@ Không để một nền quá lâu: mỗi khối truyện có ít nhất hai gó
 - **Ba thế giới sống** trong `daumo`: phố (xe bay, tàu, người trên cầu kính, cá voi ánh sáng, đèn pha), rừng (thác nước, chim, hươu, người dạo, cỏ và lá lay), sa mạc (lạc đà, khinh khí cầu, chợ lều, cờ). `MP.w` = mức mọc từng nơi, `MP.cu` và `MP.chieu` = quét từ bên nào. Mỗi nơi mở bằng một kiểu toàn cảnh khác nhau; đánh xuyên màn sáng từ nơi này sang nơi kia.
 - Giọng (chờ duyệt): Chloe = "Chloe" `4pPioFk2oFdeUXEsX3T5`, trọng tài = "Cora" `u2wkVgwUc370otuP3Znh`. Nhạc `amnhac/nhac/bl_chloe.mp3`.
 - Kết thúc: MINKU ngồi (-780, 330) cạnh đệm, Chloe quỳ (-520, 300) cầm báo cáo bị cắt, Brock (20, -140); tháp nằm bên phải, sàn vỡ ở x 180, 330, 150 (z -250); cổng đã đóng.
+
+## Trạng thái 2/1/2027, 18:30 UTC
+- `TRAN-CHLOE-A.mp4` (68 s) đã xuất, kiểm tra và gửi anh; **chờ anh duyệt** (trận Brock cũng chưa được duyệt rõ ràng).
+- `ba-nhung-vlog/chop.py FILE`: đo chớp sáng (ngưỡng 3 chớp/giây), chạy trước khi gửi mỗi trận.
