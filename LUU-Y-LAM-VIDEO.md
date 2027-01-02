@@ -126,3 +126,4 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 - **Chuyển cảnh liền khối (02/01/2027):** ưu tiên một cú máy liền, máy bay từ góc này sang góc kia, vị trí và tư thế nhân vật nối tiếp nhau; tránh cắt ngang và nhoè lia máy liên tục.
 - **Nhịp đánh nhau phải nhanh (chủ kênh, 02/01/2027):** đòn nối đòn, không có đoạn đứng chờ; chỉ chậm lại ở đúng khoảnh khắc đắt nhất.
 - **Chiêu biến mất (chủ kênh rất thích, 02/01/2027):** nhân vật lao thẳng tới, đối thủ đánh trúng ảnh, cậu tan thành ánh sáng rồi hiện ra sau lưng. Đây là chiêu riêng của MINKU, mỗi lần dùng một biến tấu khác.
+- **Gió và khoảng dừng (chủ kênh nhắc, 02/01/2027):** trận nào cũng phải có như phim 1: khựng đúng lúc chạm, lặng trước đòn lớn, gió thổi tóc áo, vụ nổ tạo gió giật.

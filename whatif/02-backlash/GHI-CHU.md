@@ -51,3 +51,4 @@ Không để một nền quá lâu: mỗi khối truyện có ít nhất hai gó
 - Chiêu biến mất: `VAN` (lúc tan, lúc hiện), `tanSang`, `vetChop`, loạt chớp `CHOP`.
 - Giọng: Julian = "Leo" `xnU1wcYgM5PoDa3ASLsH`, Arthur = "Harcourt" `tialVtm9Mnp6DPzBFp3K`, nhân viên nữ = "Veronika" `OKGMpOFvhRDBGmrIHdgO` (chờ duyệt). Nhạc riêng: `ba-nhung-vlog/amnhac/nhac/bl_brock.mp3`.
 - Kết thúc: Brock ngồi dựa đệm x 765, MINKU (545, 0, 30), Julian (300, 0, 20), Arthur (-10, 0, -40), bảng thông báo nội bộ; sàn vỡ ở x -176, 190, 330, 640.
+- **Khoảng dừng và gió (chủ kênh nhắc 02/01/2027, như phim 1):** mọi cú chạm tự khựng 3-6 khung (`mocKhung`), cú thật mạnh dài gấp 1,9 lần (`may.khungK`). Gió nền `may.gio` 1,15; mỗi vụ nổ thổi tóc áo ra xa tâm (`NO_GIO`, `GIO.giat`), giấy tờ bay rồi nằm lại (`giayBay`). Không bao giờ hạ gió xuống gần 0 trong cảnh đánh nhau.
