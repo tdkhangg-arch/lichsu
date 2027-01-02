@@ -64,7 +64,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-C1" component={Chuong1} durationInFrames={Math.round(DC1 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-TruongLon" component={TruongLon} durationInFrames={DTL * 60} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Truong" component={Truong} durationInFrames={DTR * 60} fps={60} width={1920} height={1080} />
-  <Composition id="BL-Bang" component={BangBL} durationInFrames={480} fps={60} width={1920} height={1080} />
+  <Composition id="BL-Bang" component={BangBL} durationInFrames={720} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Tuoi" component={BangTuoi} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Mat" component={BangMat} durationInFrames={8} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Dan" component={BangDan} durationInFrames={3} fps={FPS} width={1920} height={1080} />
