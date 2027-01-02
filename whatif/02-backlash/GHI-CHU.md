@@ -27,7 +27,7 @@ Không để một nền quá lâu: mỗi khối truyện có ít nhất hai gó
 | A | Quảng trường `quangtruong` có phóng viên, rồi sảnh công ty | quảng trường xong |
 | B | Bếp nhà `bepnha`, trường học, đường phố, đêm nhà sụt, lễ tang, nhà cũ ban ngày | bếp xong |
 | K | Hành lang, căng tin, quảng trường; màu sáng dần giả tạo qua từng ngày | |
-| L | Đấu trường mô phỏng (nền ảo đổi cảnh liên tục: thành phố, rừng, sa mạc) | |
+| L | Đấu trường mô phỏng `daumo` (nền ảo đổi cảnh liên tục: thành phố, rừng, sa mạc) | xong nền, phân cảnh chờ duyệt: `CHLOE-PHAN-CANH.md` |
 | C1, C2 | Phòng hồ sơ, sân thượng lúc chiều, phòng riêng của MINKU | |
 | S | Kho lưu trữ `kholuu` (cyan, báo động đỏ, xanh an toàn) | xong |
 | D, J | Hố sụt ở nhà cũ, chiều muộn sang tối | |
