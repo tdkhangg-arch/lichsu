@@ -1,0 +1,7 @@
+#!/bin/bash
+# Bản 1080p60 cuối để đăng: mã hoá lại từ file gốc từng phần (crf 19), ghép, gắn tiếng vo/out/phim/tieng-cuoi.wav, rồi cắt khúc < 390 MB để gửi (ghép lại bằng GHEP-PHIM.bat)
+cd "$(dirname "$0")"; O=vo/out/phim; mkdir -p $O/v
+BD=(0 64.65 132.255 194.271 263.989 315.594 368.010 527.327 594.143 669.749 684.199 781.882 787.299 868.649 960.271 963.587 1037.354 1114.965 1191.871 1282.621 1399.771 1496.774 1574.774)
+lam(){ IFS='|' read -r f a b v <<< "${1#* }"; k=${1%% *}; C=(); [ -n "$b" ] && C=(-ss $a -to $b); [ -s v/$k.ok ] || { ffmpeg -y -v error "${C[@]}" -i "$f" -an -vf "fps=60,scale=1920:1080,setsar=1,tpad=stop_mode=clone:stop_duration=1" -frames:v $2 -c:v libx264 -preset fast -crf 19 -threads 2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 15360 $O/v/$k.mp4 && echo "$k $2"; }; }; export -f lam; export O
+i=0; while read -r l; do n=$(python3 -c "print(round(${BD[$((i+1))]}*60)-round(${BD[$i]}*60))"); printf '%s\t%s\n' "$l" $n; i=$((i+1)); done < $O/ds.txt | xargs -P 3 -d '\n' -I{} bash -c 'IFS=$'"'\t'"' read -r l n <<< "$0"; lam "$l" $n' {}
+ls $O/v/*.mp4 | sed "s#.*/#file '#;s#\$#'#" > $O/v/l.txt; ffmpeg -y -v error -f concat -safe 0 -i $O/v/l.txt -i $O/tieng-cuoi.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart $O/THE-SHADOW-1080p-CUOI.mp4 && rm -r $O/v; ls -la $O/THE-SHADOW-1080p-CUOI.mp4

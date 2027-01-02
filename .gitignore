@@ -6,3 +6,5 @@ episodes/*/*.mp4
 episodes/*/episode.timed.json
 node_modules/
 whatif/*/build/
+ba-nhung-vlog/stem/
+ba-nhung-vlog/amnhac/mau/
