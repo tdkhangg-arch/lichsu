@@ -1,0 +1,4 @@
+xd15 Shadow-C8 4536 16 out/sfx_c8.wav CHUONG-8-A
+xd16 Shadow-C15 5820 20 out/sfx_c15.wav CHUONG-15-A
+xd17 Shadow-C16 4680 16 out/sfx_c16.wav CHUONG-16-A
+xd18 Shadow-NoiDong 1193 6 out/sfx_noi.wav NOI-TRAN-ROOK-B

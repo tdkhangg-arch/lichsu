@@ -1,0 +1,1 @@
+xd6 Shadow-MoDau 3879 16 out/sfx_modau.wav MO-DAU-E

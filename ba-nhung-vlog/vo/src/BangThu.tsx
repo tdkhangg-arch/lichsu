@@ -1,0 +1,5 @@
+// Bảng soát: khung 0 chó lửa, khung 1-2 phượng hoàng, khung 3 lửa vỡ tan.
+import React, { useLayoutEffect, useRef } from "react"; import { AbsoluteFill, useCurrentFrame } from "remotion"; import { cho } from "./cho"; import { phuong, tan } from "./phuong";
+export const BangThu: React.FC = () => { const f = useCurrentFrame(), a = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const g = a.current!.getContext("2d")!; g.fillStyle = f ? "#2a2c5c" : "#7a3a40"; g.fillRect(0, 0, 1920, 1080);
+  if (f === 0) { for (let i = 0; i < 4; i++) cho(g, "chay", 300 + i * 440, 420, 1.7, i % 2 ? -1 : 1, i * 0.11, 0); cho(g, "dung", 350, 960, 2.2, 1, 0.3, 1); cho(g, "treo", 900, 640, 2, 1, 0.3, 2, 0.4); cho(g, "treo", 1250, 640, 2, -1, 0.8, 3, 0.4); cho(g, "chay", 1600, 960, 2, 1, 0.5, 4, 1, 1, 0.4); }
+  if (f === 1) phuong(g, "truoc", 960, 480, 1.25, 1.3, 1.2, 0.9); if (f === 2) { phuong(g, "ngang", 560, 330, 1, 1.3, 1.2, 0.9); phuong(g, "truoc", 1500, 760, 0.7, 1.7, -1.2, 0.2); } if (f === 3) tan(g, 960, 540, 600, 0.35, 1); }); return <AbsoluteFill><canvas ref={a} width={1920} height={1080} /></AbsoluteFill>; };

@@ -1,0 +1,4 @@
+// Ảnh tĩnh cỡ thật: node anh.mjs COMP khung,khung TIỀN_TỐ
+import path from "path"; import { bundle } from "@remotion/bundler"; import { renderStill, selectComposition } from "@remotion/renderer";
+const [, , id, fs, ra] = process.argv, browserExecutable = process.env.CHROME || "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell", chromiumOptions = { gl: "swangle" }, serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") }), o = { serveUrl, id, browserExecutable, chromiumOptions, timeoutInMilliseconds: 180000, onBrowserLog: l => { if (l.type === "error") console.log(l.text.slice(0, 400)); } }, composition = await selectComposition(o);
+for (const f of fs.split(",")) await renderStill({ ...o, composition, frame: +f, output: `${ra}-${f}.jpg`, imageFormat: "jpeg", jpegQuality: 92 }); process.exit(0);
