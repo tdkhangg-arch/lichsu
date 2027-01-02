@@ -1,6 +1,6 @@
 // Đòn quyết định của trận Bram, Isolde, Wren: bộ hiệu ứng nhiều lớp dựng trên shader sam.ts, mỗi người một chất riêng (Bram: trọng lực tím, Isolde: tinh thể băng, Wren: tơ đỏ). Nhẹ hơn trận Cassian một bậc.
 import { V3 } from "./sky3d"; import { rnd } from "./DemoVo"; import { but } from "./muc"; import { khoi } from "./khoilua"; import { Pj, at, cl, lerp, oc } from "./NoiDong"; import { loa, quang } from "./anhsang"; import { vongSan } from "./sanbong"; import { beCong, khiPlasma, noPlasma } from "./sam";
-type G2 = CanvasRenderingContext2D; type Mau = [number, number, number]; type Bang = { m1: Mau; m2: Mau; q: string; tia: [string, string, string]; hat: string[] };
+type G2 = CanvasRenderingContext2D; type Mau = [number, number, number]; export type Bang = { m1: Mau; m2: Mau; q: string; tia: [string, string, string]; hat: string[] };
 export const MAUC: Record<"bram" | "xanh" | "bang" | "wren" | "am", Bang> = {
   bram: { m1: [0.66, 0.32, 1], m2: [0.28, 0.08, 0.85], q: "190,130,255", tia: ["#6a2aff", "#b98aff", "#f8f0ff"], hat: ["#c89aff", "#ffffff", "#7af5e0"] },
   xanh: { m1: [0.3, 1, 0.82], m2: [0.1, 0.5, 0.95], q: "120,255,225", tia: ["#1aa0ff", "#5cffe0", "#f4ffff"], hat: ["#8ffff0", "#ffffff", "#c89aff"] },

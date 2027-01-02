@@ -33,3 +33,9 @@ Không để một nền quá lâu: mỗi khối truyện có ít nhất hai gó
 | D, J | Hố sụt ở nhà cũ, chiều muộn sang tối | |
 | F | Hố sụt dưới giếng trọng lực: tím đen, đá bay, rồi bình minh vàng | |
 | E | Phòng hội đồng, văn phòng nắng, quảng trường | |
+
+## Máy quay và hiệu ứng đánh nhau (chủ kênh, 02/01/2027)
+- **Bớt cận cảnh, máy lùi xa:** đa số cảnh thấy trọn người và cả phòng; cận mặt chỉ dùng khi thật cần (khoảng 1 trong 8 cảnh), không dùng đặc tả sát. `LUI` và `xaMay` trong `BrockA.tsx` là hệ số lùi máy từng cảnh.
+- **Hiệu ứng như The Shadow:** hút năng lượng trước đòn (`tuLuc`), đứng hình, nổ nhiều lớp (`cuNo`), sóng bẻ cong (`beCong`), dải sáng theo nắm tay (`daiTay`), vòng gió khi né (`vongGio`), bóng mờ khi lao nhanh (`mo`), quay chậm đúng khoảnh khắc; cộng khói cầu, sao va, vệt tốc độ của phim này (`bl_hieuung.ts`). Brock = lửa cam trên thép, MINKU = ngọc.
+- **Ánh sáng mềm, phát hào quang (chủ kênh, 02/01/2027):** `hao` (hào quang toả tia), `dom` (đốm sáng), `daiTay` (dải lụa lửa), `saoVa` (giờ là hào quang mềm), `toiNen` (phòng tối lại khi bùng nổ), `khien` (tấm chắn vẽ trước nhân vật) trong `bl_hieuung.ts`. Nền lab rất sáng nên luôn gọi `toiNen` trước vụ nổ, không thì ánh sáng bị nuốt.
+- **Đoạn mẫu đã dựng:** `BL-BrockA` (`BrockA.tsx`, 36 giây, phim 4:04-4:40, tiếng `sfx_brockA.py`, chạy `python3 amnhac/tachchuoi.py hit1 dam no chuong vut set tiasang riser1 braam phale` trước). Giọng: Brock = "David - Space Adventurer Pirate" `PkXdd1CtcEwYvEaKpJSR`, MINKU = "Ryan V" `mzgws3Unv9H6dssSENOX` (chờ duyệt), tệp ở `giong/`. Nhạc trong mẫu mượn của phim 1, sẽ làm nhạc riêng.
