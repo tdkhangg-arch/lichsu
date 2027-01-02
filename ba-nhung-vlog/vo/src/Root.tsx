@@ -1,4 +1,4 @@
-import { DTR, Truong } from "./Truong"; import { DTL, TruongLon } from "./TruongLon"; import { Chuong1, DC1 } from "./Chuong1"; import { Chuong2, DC2 } from "./Chuong2"; import { Chuong3, DC3 } from "./Chuong3"; import { Chuong4, DC4 } from "./Chuong4"; import { Chuong5, DC5 } from "./Chuong5"; import { Chuong6, DC6 } from "./Chuong6"; import { DauBong, DCD } from "./DauBong"; import { Chuong7, DC7 } from "./Chuong7"; import { Chuong8, DC8 } from "./Chuong8"; import { Chuong15, DC15 } from "./Chuong15"; import { Chuong16, DC16 } from "./Chuong16"; import { DauNui, DCN } from "./DauNui"; import { TiaChop, DCL } from "./TiaChop"; import { KhoLuyen, DCT } from "./KhoLuyen"; import { BangMat } from "./BangMat"; import { BangTuoi } from "./BangTuoi"; import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
+import { BangBL } from "./BangBL"; import { DTR, Truong } from "./Truong"; import { DTL, TruongLon } from "./TruongLon"; import { Chuong1, DC1 } from "./Chuong1"; import { Chuong2, DC2 } from "./Chuong2"; import { Chuong3, DC3 } from "./Chuong3"; import { Chuong4, DC4 } from "./Chuong4"; import { Chuong5, DC5 } from "./Chuong5"; import { Chuong6, DC6 } from "./Chuong6"; import { DauBong, DCD } from "./DauBong"; import { Chuong7, DC7 } from "./Chuong7"; import { Chuong8, DC8 } from "./Chuong8"; import { Chuong15, DC15 } from "./Chuong15"; import { Chuong16, DC16 } from "./Chuong16"; import { DauNui, DCN } from "./DauNui"; import { TiaChop, DCL } from "./TiaChop"; import { KhoLuyen, DCT } from "./KhoLuyen"; import { BangMat } from "./BangMat"; import { BangTuoi } from "./BangTuoi"; import { Noi } from "./Noi"; import { BangDan } from "./BangDan"; import React from "react";
 import { BangCho } from "./BangCho";
 import { DAIN, NoiDong } from "./NoiDong";
 import { DAIBR, TranBram } from "./TranBram";
@@ -64,6 +64,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Shadow-C1" component={Chuong1} durationInFrames={Math.round(DC1 * 60)} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-TruongLon" component={TruongLon} durationInFrames={DTL * 60} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Truong" component={Truong} durationInFrames={DTR * 60} fps={60} width={1920} height={1080} />
+  <Composition id="BL-Bang" component={BangBL} durationInFrames={480} fps={60} width={1920} height={1080} />
   <Composition id="Shadow-Tuoi" component={BangTuoi} durationInFrames={3} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Mat" component={BangMat} durationInFrames={8} fps={FPS} width={1920} height={1080} />
   <Composition id="Shadow-Dan" component={BangDan} durationInFrames={3} fps={FPS} width={1920} height={1080} />

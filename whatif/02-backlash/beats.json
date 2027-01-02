@@ -1,0 +1,1535 @@
+[
+ {
+  "id": "H01",
+  "a": 0,
+  "b": 6,
+  "f0": 0,
+  "f1": 144,
+  "speaker": [
+   "STAFF DIA"
+  ],
+  "en": [
+   "Failed gene. Zero absorption. Why is he even here?"
+  ],
+  "vi": [
+   "Gen hỏng. Hấp thụ bằng không. Sao hắn còn ở đây?"
+  ],
+  "visual": "FLASH-FORWARD D6 lab. Scanner 0.0x → insert HUD **chữ phấn trắng** `4.2→4.8`, mép bàn rung. 2s logo overlay. SFX tick bass."
+ },
+ {
+  "id": "H02",
+  "a": 6,
+  "b": 12,
+  "f0": 144,
+  "f1": 288,
+  "speaker": [
+   "STAFF DIA"
+  ],
+  "en": [
+   "Still hiding behind your parents' name?"
+  ],
+  "vi": [
+   "Vẫn núp sau tên tuổi bố mẹ à?"
+  ],
+  "visual": "Cận kính đỏ, vai co, băng tay xanh `4.8→5.4`. Cắt người cười nhanh."
+ },
+ {
+  "id": "H03",
+  "a": 12,
+  "b": 20,
+  "f0": 288,
+  "f1": 480,
+  "speaker": [
+   "CROWD DIA"
+  ],
+  "en": [
+   "Fraud! Doormat! Just get out!"
+  ],
+  "vi": [
+   "Đồ gian lận! Đồ nhu nhược! Cút đi!"
+  ],
+  "visual": "Rack focus `5.4→6.0`; Brock quật vào tấm chắn thử nghiệm, giáp tay nứt nhẹ (`2f impact` + **khói cầu cel-shaded đồng tâm**). MINKU đứng vững."
+ },
+ {
+  "id": "H04",
+  "a": 20,
+  "b": 30,
+  "f0": 480,
+  "f1": 720,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "They thought they were breaking me. Every genuine insult made me stronger. And the worst part? I needed it."
+  ],
+  "vi": [
+   "Họ nghĩ đang hủy hoại tôi. Mỗi lời xúc phạm thật lại khiến tôi mạnh hơn. Điều tệ nhất? Tôi cần nó."
+  ],
+  "visual": "1s silence; close mắt và số **6.0** chữ phấn trắng; freeze phản ứng crowd dưới 2s."
+ },
+ {
+  "id": "H05",
+  "a": 30,
+  "b": 45,
+  "f0": 720,
+  "f1": 1080,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "My parents loved me so much, my gene barely worked. In six days I could lose everything they built. Who destroyed our family? I thought I knew."
+  ],
+  "vi": [
+   "Bố mẹ yêu tôi đến mức gen gần như không hoạt động. Sáu ngày nữa tôi có thể mất mọi thứ họ gây dựng. Ai hủy hoại gia đình tôi? Tôi tưởng mình đã biết."
+  ],
+  "visual": "Ảnh gia đình, silhouette Julian bên cạnh hồ sơ; 6 DAYS → ONE DAY EARLIER."
+ },
+ {
+  "id": "A01",
+  "a": 45,
+  "b": 63,
+  "f0": 1080,
+  "f1": 1512,
+  "speaker": [
+   "MINKU VO",
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "My parents built Minku Genetics from nothing. They picked the last gene in the catalog for me.",
+   "Welcome home, nephew."
+  ],
+  "vi": [
+   "Bố mẹ tôi gây dựng Minku Genetics từ hai bàn tay trắng. Họ chọn gen cuối cuốn danh mục cho tôi.",
+   "Chào mừng về nhà, cháu trai."
+  ],
+  "visual": "D7, catalog BACKLASH, hình bố mẹ, scanner 0.0x. HUD B=3.0. Arthur ôm vai trước máy quay."
+ },
+ {
+  "id": "A02",
+  "a": 63,
+  "b": 83,
+  "f0": 1512,
+  "f1": 1992,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "Seven days. Clear your parents' names, or the board may give me ninety percent of the voting control. I only want to keep this company alive."
+  ],
+  "vi": [
+   "Bảy ngày. Hãy minh oan cho bố mẹ cháu, nếu không hội đồng có thể giao chín mươi phần trăm quyền biểu quyết cho chú. Chú chỉ muốn giữ công ty tồn tại."
+  ],
+  "visual": "BOARD VOTE — 7 DAYS, 90% conditional; ngón tay che mã survey. Huy hiệu phản chiếu tím 1 nhịp."
+ },
+ {
+  "id": "A03",
+  "a": 83,
+  "b": 99,
+  "f0": 1992,
+  "f1": 2376,
+  "speaker": [
+   "CHLOE DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "A failed heir trying to clear a fraud case? Prove it, Doormat.",
+   "Her contempt was real."
+  ],
+  "vi": [
+   "Người thừa kế thất bại định minh oan vụ gian lận à? Chứng minh đi, đồ nhu nhược.",
+   "Sự khinh miệt của cô là thật."
+  ],
+  "visual": "Chloe tạo ảo ảnh thùng rơi, MINKU tránh; lời thật `3.0→3.6`."
+ },
+ {
+  "id": "A04",
+  "a": 99,
+  "b": 120,
+  "f0": 2376,
+  "f1": 2880,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Enough. He is family. Nobody mocks my brother's son.",
+   "His protection felt warm. Yet something about the cameras bothered me."
+  ],
+  "vi": [
+   "Đủ rồi. Nó là người nhà. Không ai được chế giễu con trai anh tôi.",
+   "Sự bảo vệ của chú rất ấm áp. Nhưng những chiếc máy quay khiến tôi băn khoăn."
+  ],
+  "visual": "Arthur chỉnh cổ áo; flash báo chí. MINKU bật recording log/backup, cất PR_DRIVE mẹ để lại."
+ },
+ {
+  "id": "A05",
+  "a": 120,
+  "b": 140,
+  "f0": 2880,
+  "f1": 3360,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "I had spent years wishing I could be ordinary. Backlash was never supposed to wake up. My parents had wanted the opposite of power."
+  ],
+  "vi": [
+   "Tôi đã dành nhiều năm chỉ mong được bình thường. Backlash vốn không bao giờ nên thức tỉnh. Bố mẹ tôi muốn điều ngược lại với quyền lực."
+  ],
+  "visual": "Cận băng trắng cũ → **`match cut`** tay mẹ quấn băng cho trẻ. Màu ấm."
+ },
+ {
+  "id": "B01",
+  "a": 140,
+  "b": 156,
+  "f0": 3360,
+  "f1": 3744,
+  "speaker": [
+   "MINKU VO",
+   "THOMAS DIA"
+  ],
+  "en": [
+   "Until I turned twelve, mornings smelled like burnt pancakes. Every scan read zero.",
+   "That's good news, kid. You don't need a weapon at breakfast."
+  ],
+  "vi": [
+   "Tới năm mười hai tuổi, mỗi sáng thơm mùi bánh cháy. Máy quét luôn đọc số không.",
+   "Tin tốt đấy con. Ăn sáng đâu cần vũ khí."
+  ],
+  "visual": "Bếp hài nhẹ, cắt góc nhanh; HUD 1.0 tại nhà."
+ },
+ {
+  "id": "B02",
+  "a": 156,
+  "b": 171,
+  "f0": 3744,
+  "f1": 4104,
+  "speaker": [
+   "ELENA DIA",
+   "THOMAS DIA"
+  ],
+  "en": [
+   "Happiness is the strongest gene in the world. A gene should never be the thing that raises a child.",
+   "Love does that job. We chose Backlash as insurance."
+  ],
+  "vi": [
+   "Hạnh phúc là gen mạnh nhất thế giới. Một cái gen không nên là thứ nuôi dạy trẻ.",
+   "Tình yêu mới làm việc đó. Bố mẹ chọn Backlash như bảo hiểm."
+  ],
+  "visual": "Cô quấn băng có dấu khóa; lamp vàng, PR_DRIVE dưới ngăn bàn."
+ },
+ {
+  "id": "B03",
+  "a": 171,
+  "b": 186,
+  "f0": 4104,
+  "f1": 4464,
+  "speaker": [
+   "JULIAN DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "He pushed me! What a useless little liar.",
+   "He really wanted me blamed. Something woke up inside me."
+  ],
+  "vi": [
+   "Nó đẩy con! Đúng là đồ nói dối vô dụng.",
+   "Hắn thực lòng muốn tôi bị đổ lỗi. Một thứ đã thức tỉnh trong tôi."
+  ],
+  "visual": "Julian chỉ tay cách 3m; `SFX tick` nhẹ `1.0→1.4`, MINKU cong thìa; dấu `J` trên huy hiệu Julian."
+ },
+ {
+  "id": "B04",
+  "a": 186,
+  "b": 200,
+  "f0": 4464,
+  "f1": 4800,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "That night, our house sank. I was outside, waiting for Dad to bring the birthday cake. The next time I saw them was in a photograph."
+  ],
+  "vi": [
+   "Đêm đó ngôi nhà sụt xuống. Tôi ở ngoài đợi bố mang bánh sinh nhật. Lần sau tôi nhìn thấy họ chỉ còn trong ảnh."
+  ],
+  "visual": "Đèn tắt, nền nứt cắt đen. Hai ghế trống tại tang lễ, hoa, ảnh bố mẹ."
+ },
+ {
+  "id": "B05",
+  "a": 200,
+  "b": 214,
+  "f0": 4800,
+  "f1": 5136,
+  "speaker": [
+   "RELATIVE DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "That child brought them nothing but shame.",
+   "Rumors spread. Online hate did nothing. Face to face, genuine contempt fed the gene."
+  ],
+  "vi": [
+   "Đứa trẻ đó chỉ khiến họ xấu hổ.",
+   "Tin đồn lan ra. Chửi trên mạng không có tác dụng. Chỉ khinh miệt thật biểu lộ trực tiếp mới nuôi gen."
+  ],
+  "visual": "Montage nhanh: `+0.3→1.7`, trường/phố `2.6`, qua năm tháng `B=3.0`; điện thoại `+0.0x`."
+ },
+ {
+  "id": "B06",
+  "a": 214,
+  "b": 230,
+  "f0": 5136,
+  "f1": 5520,
+  "speaker": [
+   "MINKU VO",
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "Seven days before the vote, I left flowers at the old house. Julian and Brock were already there.",
+   "Go home. He's family."
+  ],
+  "vi": [
+   "Bảy ngày trước cuộc biểu quyết, tôi đặt hoa ở nhà cũ. Julian và Brock đã ở đó.",
+   "Về đi. Nó là người nhà."
+  ],
+  "visual": "D7, bậc đá trên hố sâu tổng 100m; Julian `+0.4`, Brock `+0.2`, `3.6→4.2`. Cắt D6 lab."
+ },
+ {
+  "id": "G01",
+  "a": 230,
+  "b": 244,
+  "f0": 5520,
+  "f1": 5856,
+  "speaker": [
+   "MINKU VO",
+   "BROCK DIA"
+  ],
+  "en": [
+   "The next morning, Chloe framed me for breaking a sample. Then Brock volunteered to test my pathetic gene.",
+   "Let's see what you've got."
+  ],
+  "vi": [
+   "Sáng hôm sau Chloe vu tôi làm hỏng mẫu vật. Rồi Brock xung phong kiểm tra cái gen thảm hại của tôi.",
+   "Xem mày làm được gì."
+  ],
+  "visual": "D6, trả cảnh H01–H03: `4.2→6.0`, giáp tay Brock nứt nhẹ do đập tấm chắn."
+ },
+ {
+  "id": "G02",
+  "a": 244,
+  "b": 262,
+  "f0": 5856,
+  "f1": 6288,
+  "speaker": [
+   "BROCK DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "You're not even worth a warm-up.",
+   "His steel fists were twice the size of mine."
+  ],
+  "vi": [
+   "Mày còn chẳng đáng để khởi động.",
+   "Nắm đấm thép của hắn to gấp đôi tay tôi."
+  ],
+  "visual": "`+0.8→6.8`; trượt né, dùng tấm chắn thử nghiệm che (`2f impact` + **khói cầu cel-shaded đồng tâm**)."
+ },
+ {
+  "id": "G03",
+  "a": 262,
+  "b": 280,
+  "f0": 6288,
+  "f1": 6720,
+  "speaker": [
+   "BROCK DIA"
+  ],
+  "en": [
+   "A stain on this lab. That's all you are."
+  ],
+  "vi": [
+   "Vết nhơ của phòng lab. Mày chỉ có thế thôi."
+  ],
+  "visual": "`+0.8→7.6`, **`Speedlines` có chọn lọc** khi MINKU trượt qua gầm bàn phản đòn (`-0.4→7.2`)."
+ },
+ {
+  "id": "G04",
+  "a": 280,
+  "b": 297,
+  "f0": 6720,
+  "f1": 7128,
+  "speaker": [
+   "BROCK DIA",
+   "STAFF DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "A stain!",
+   "Fake heir!",
+   "I could feel the charge, but fighting spent it. I didn't want to hurt him."
+  ],
+  "vi": [
+   "Vết nhơ!",
+   "Đồ thừa kế giả!",
+   "Tôi cảm thấy năng lượng, nhưng đánh nhau làm nó tiêu hao. Tôi không muốn làm hắn bị thương."
+  ],
+  "visual": "`+0.4→7.6`, staff `+0.4→8.0`, chi phí `-0.4→7.6`. Giáp lỗi cảnh báo vàng."
+ },
+ {
+  "id": "G05",
+  "a": 297,
+  "b": 312,
+  "f0": 7128,
+  "f1": 7488,
+  "speaker": [
+   "BROCK DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Again.",
+   "I didn't have to break him. I just had to end the test."
+  ],
+  "vi": [
+   "Lại nào.",
+   "Tôi không cần hủy hoại hắn. Tôi chỉ cần kết thúc bài kiểm tra."
+  ],
+  "visual": "Brock va đệm và giáp tự khóa (**khói cầu cel-shaded đồng tâm**). Trọng tài dừng test. Raw `7.6`."
+ },
+ {
+  "id": "G06",
+  "a": 312,
+  "b": 333,
+  "f0": 7488,
+  "f1": 7992,
+  "speaker": [
+   "JULIAN DIA",
+   "MINKU VO",
+   "JULIAN DIA"
+  ],
+  "en": [
+   "Leave him alone. He can't help being a failure.",
+   "He pretended to defend me. The crowd bought it.",
+   "You're still pathetic."
+  ],
+  "vi": [
+   "Để nó yên. Nó đâu thể không thất bại.",
+   "Hắn giả vờ bênh tôi. Đám đông tin theo.",
+   "Mày vẫn thật thảm hại."
+  ],
+  "visual": "Crowd khinh mới `+1.4→9.0`; Julian khinh `+0.5→9.5`. Arthur đến."
+ },
+ {
+  "id": "G07",
+  "a": 333,
+  "b": 350,
+  "f0": 7992,
+  "f1": 8400,
+  "speaker": [
+   "MINKU VO",
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "I could've lied and made them hate me more. But Mom and Dad never lied for power.",
+   "We have a reputation to protect."
+  ],
+  "vi": [
+   "Tôi đã có thể nói dối để họ ghét tôi hơn. Nhưng bố mẹ chẳng bao giờ nói dối vì sức mạnh.",
+   "Chúng ta phải bảo vệ danh tiếng."
+  ],
+  "visual": "Cậu không kích động. Arthur mở thông báo nội bộ. Cut KINDNESS ONLY."
+ },
+ {
+  "id": "K01",
+  "a": 350,
+  "b": 368,
+  "f0": 8400,
+  "f1": 8832,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Effective immediately: kindness only. No mockery. No insults.",
+   "The rule looked like protection. It was destroying my only advantage."
+  ],
+  "vi": [
+   "Có hiệu lực ngay: chỉ tử tế. Không chế giễu, không xúc phạm.",
+   "Luật trông giống sự bảo vệ. Nó đang hủy lợi thế duy nhất của tôi."
+  ],
+  "visual": "D6 press. `9.5`: không nạp; smile fake `+0.0`."
+ },
+ {
+  "id": "K02",
+  "a": 368,
+  "b": 385,
+  "f0": 8832,
+  "f1": 9240,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "Smiles, greetings, rehearsed compliments. If they kept their contempt to themselves, Backlash got nothing. My stored charge was leaking away."
+  ],
+  "vi": [
+   "Nụ cười, lời chào, lời khen học sẵn. Nếu họ giấu sự khinh miệt, Backlash không nhận được gì. Năng lượng tích trữ đang rò dần."
+  ],
+  "visual": "DAY 5 `8.6` → DAY 4 `7.0`."
+ },
+ {
+  "id": "K03",
+  "a": 385,
+  "b": 400,
+  "f0": 9240,
+  "f1": 9600,
+  "speaker": [
+   "CHLOE DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Simulation assessment. No personal remarks. Just the test.",
+   "I thought seven times strength would be enough."
+  ],
+  "vi": [
+   "Kiểm tra mô phỏng. Không nhận xét cá nhân. Chỉ kiểm tra thôi.",
+   "Tôi tưởng sức mạnh gấp bảy là đủ."
+  ],
+  "visual": "Bảng ASSESSMENT / SAFE RING, `7.0x`."
+ },
+ {
+  "id": "L01",
+  "a": 400,
+  "b": 416,
+  "f0": 9600,
+  "f1": 9984,
+  "speaker": [
+   "REF PA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Collect three markers before the gate closes.",
+   "One arena. Two opponents. No insults."
+  ],
+  "vi": [
+   "Thu đủ ba điểm đánh dấu trước khi cổng đóng.",
+   "Một đấu trường. Hai đối thủ. Không lời sỉ nhục."
+  ],
+  "visual": "Wide 3 marker. MINKU `7.0`."
+ },
+ {
+  "id": "L02",
+  "a": 416,
+  "b": 436,
+  "f0": 9984,
+  "f1": 10464,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "I hit the first target. It wasn't real."
+  ],
+  "vi": [
+   "Tôi đánh trúng mục tiêu đầu tiên. Nó không có thật."
+  ],
+  "visual": "Tay xuyên hologram; `P7→6.5`."
+ },
+ {
+  "id": "L03",
+  "a": 436,
+  "b": 456,
+  "f0": 10464,
+  "f1": 10944,
+  "speaker": [
+   "CHLOE DIA"
+  ],
+  "en": [
+   "Good attempt. Try the next one."
+  ],
+  "vi": [
+   "Cố gắng tốt. Thử điểm kế tiếp đi."
+  ],
+  "visual": "Trung tính `+0.0`. Marker `1/3`, `6.5→6.0`."
+ },
+ {
+  "id": "L04",
+  "a": 456,
+  "b": 476,
+  "f0": 10944,
+  "f1": 11424,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "I was watching the number, hoping someone would crack. Then the room started falling apart."
+  ],
+  "vi": [
+   "Tôi nhìn con số, mong có ai đó mất kiềm chế. Rồi căn phòng bắt đầu trục trặc."
+  ],
+  "visual": "**`Speedlines`** khi MINKU lao rẽ đẩy tấm display khỏi Chloe (**khói cầu cel-shaded đồng tâm**), `-0.5→5.5`."
+ },
+ {
+  "id": "L05",
+  "a": 476,
+  "b": 497,
+  "f0": 11424,
+  "f1": 11928,
+  "speaker": [
+   "REF PA",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "Time. Assessment failed.",
+   "Wait. You could have taken the marker."
+  ],
+  "vi": [
+   "Hết giờ. Kiểm tra không đạt.",
+   "Khoan. Anh đã có thể lấy điểm đánh dấu."
+  ],
+  "visual": "Brock đẩy MINKU ra vùng mềm, `5.5→5.0`; `1/3 FAILED`."
+ },
+ {
+  "id": "L06",
+  "a": 497,
+  "b": 520,
+  "f0": 11928,
+  "f1": 12480,
+  "speaker": [
+   "MINKU DIA",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "I wasn't going to let it fall on you.",
+   "The report I was shown... It said your parents tampered with the results. Maybe I should have asked you first."
+  ],
+  "vi": [
+   "Tôi không thể để nó đổ vào cô.",
+   "Báo cáo tôi được xem... nói bố mẹ anh sửa kết quả. Có lẽ tôi nên hỏi anh trước."
+  ],
+  "visual": "Chloe thấy bản screenshot bị cắt, giữ bản sao log."
+ },
+ {
+  "id": "C01",
+  "a": 520,
+  "b": 537,
+  "f0": 12480,
+  "f1": 12888,
+  "speaker": [
+   "CHLOE DIA"
+  ],
+  "en": [
+   "Your mother paid for my scholarship. I thought I'd found proof she had cheated. I was wrong to make you pay for it. I'm sorry."
+  ],
+  "vi": [
+   "Mẹ anh từng trả học bổng cho tôi. Tôi tưởng mình đã có bằng chứng bà gian lận. Tôi sai khi bắt anh gánh chịu. Tôi xin lỗi."
+  ],
+  "visual": "D4, trao phong bì bản copy bị xé, `+0.0x`. `R5.0`."
+ },
+ {
+  "id": "C02",
+  "a": 537,
+  "b": 551,
+  "f0": 12888,
+  "f1": 13224,
+  "speaker": [
+   "MINKU DIA",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "The signature page is missing. Julian's access mark is on this copy.",
+   "The board can authorize us to check the isolated archive. Let's see the original."
+  ],
+  "vi": [
+   "Trang chữ ký biến mất. Dấu truy cập của Julian nằm trên bản sao.",
+   "Hội đồng có thể cấp phép kiểm tra kho lưu trữ cách ly. Hãy xem bản gốc."
+  ],
+  "visual": "Dấu `J` trên bản sao."
+ },
+ {
+  "id": "C03",
+  "a": 551,
+  "b": 565,
+  "f0": 13224,
+  "f1": 13560,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "Day three. Uncle Arthur even offered to help us find Julian. I was sure we were finally following the right trail."
+  ],
+  "vi": [
+   "Ngày thứ ba. Chú Arthur còn đề nghị giúp tìm Julian. Tôi tin chúng tôi cuối cùng đi đúng hướng."
+  ],
+  "visual": "D3, `5.0→4.9`. Cut DAY 2."
+ },
+ {
+  "id": "S01",
+  "a": 565,
+  "b": 581,
+  "f0": 13560,
+  "f1": 13944,
+  "speaker": [
+   "CHLOE DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "We have permission. Two authorized readers.",
+   "I thought an empty room would be easy."
+  ],
+  "vi": [
+   "Chúng ta có quyền. Hai người đọc được cấp phép.",
+   "Tôi tưởng căn phòng trống sẽ dễ dàng."
+  ],
+  "visual": "D2, `ENV_VAULT`, Robot Sentinel xuất hiện. `4.9`."
+ },
+ {
+  "id": "S02",
+  "a": 581,
+  "b": 599,
+  "f0": 13944,
+  "f1": 14376,
+  "speaker": [
+   "SENTINEL PA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Unauthorized classification. Remain stationary.",
+   "No anger. No contempt. It was a machine."
+  ],
+  "vi": [
+   "Phân loại không được phép. Hãy giữ vị trí.",
+   "Không giận dữ. Không khinh miệt. Nó chỉ là một cỗ máy."
+  ],
+  "visual": "`LOCKDOWN`, tiêu hao `4.9→4.8`, `+0.0`."
+ },
+ {
+  "id": "S03",
+  "a": 599,
+  "b": 617,
+  "f0": 14376,
+  "f1": 14808,
+  "speaker": [
+   "MINKU DIA",
+   "CHLOE DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "I can't charge from it!",
+   "Then stop trying to overpower it. Look at the room.",
+   "Raw force rebounds. Use the decoys."
+  ],
+  "vi": [
+   "Tôi không thể nạp từ nó!",
+   "Vậy đừng cố áp đảo. Hãy nhìn căn phòng.",
+   "*Lực thô bị bật lại. Dùng bóng giả đi.*"
+  ],
+  "visual": "Đánh bật lại (**khói cầu cel-shaded đồng tâm**), `-0.2→4.6`. Chloe dùng ảo ảnh tách scanner."
+ },
+ {
+  "id": "S04",
+  "a": 617,
+  "b": 635,
+  "f0": 14808,
+  "f1": 15240,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "It wasn't enjoying the fight. It was following an order. Maybe the order was the problem. *Don't fight the armor. Follow the green path."
+  ],
+  "vi": [
+   "Nó không tận hưởng trận đấu. Nó chỉ làm theo lệnh. Có lẽ vấn đề nằm ở mệnh lệnh. *Đừng đấu với giáp. Đi theo lối xanh.*"
+  ],
+  "visual": "Bảng hai người xác nhận; `-0.1→4.5`."
+ },
+ {
+  "id": "S05",
+  "a": 635,
+  "b": 652,
+  "f0": 15240,
+  "f1": 15648,
+  "speaker": [
+   "CHLOE DIA",
+   "MINKU DIA"
+  ],
+  "en": [
+   "Board authorization is still active. Get to the second review station!",
+   "I'll draw it away."
+  ],
+  "vi": [
+   "Quyền hội đồng vẫn còn hiệu lực. Đến chỗ xác nhận thứ hai!",
+   "Tôi sẽ kéo sự chú ý của nó đi."
+  ],
+  "visual": "Hai trạm sáng xanh. `4.5`."
+ },
+ {
+  "id": "S06",
+  "a": 652,
+  "b": 669,
+  "f0": 15648,
+  "f1": 16056,
+  "speaker": [
+   "SENTINEL PA",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "Safety review confirmed. Lockdown suspended.",
+   "That order wasn't from Julian's cleared account. It was marked executive override."
+  ],
+  "vi": [
+   "Đã xác nhận xem xét an toàn. Tạm ngừng phong tỏa.",
+   "Lệnh đó không tới từ tài khoản đã xác thực của Julian. Nó mang dấu ghi đè cấp quản trị."
+  ],
+  "visual": "Robot mở đường `SAFE`, hiện `EXECUTIVE OVERRIDE`."
+ },
+ {
+  "id": "S07",
+  "a": 669,
+  "b": 685,
+  "f0": 16056,
+  "f1": 16440,
+  "speaker": [
+   "MINKU VO",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "The original survey said my parents had flagged an illegal gravity experiment.",
+   "The incident seal is missing. Someone removed the one piece that can authenticate the operator."
+  ],
+  "vi": [
+   "Báo cáo gốc cho thấy bố mẹ đã cảnh báo một thử nghiệm trọng lực trái phép.",
+   "Ấn chứng thực vụ việc đã mất. Có người lấy mảnh duy nhất xác thực người vận hành."
+  ],
+  "visual": "Scan `ORIGINAL SURVEY / OPERATOR SEAL MISSING`. `4.5`."
+ },
+ {
+  "id": "C04",
+  "a": 685,
+  "b": 699,
+  "f0": 16440,
+  "f1": 16776,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "Day one. We sent the survey, but without the original seal the board couldn't verify the operator. Then I opened the drive Mom had left me."
+  ],
+  "vi": [
+   "Còn một ngày. Chúng tôi gửi hồ sơ nhưng thiếu ấn gốc, hội đồng chưa thể xác thực người vận hành. Rồi tôi mở ổ dữ liệu mẹ để lại."
+  ],
+  "visual": "D1 `4.5→4.4`; mở `PR_DRIVE`."
+ },
+ {
+  "id": "C05",
+  "a": 699,
+  "b": 718,
+  "f0": 16776,
+  "f1": 17232,
+  "speaker": [
+   "ELENA VIDEO"
+  ],
+  "en": [
+   "Sweetheart, listen. Twelve is the safety limit, not the true limit. Beyond it, up to thirteen more can wait behind the lock. Open it, and everything releases once."
+  ],
+  "vi": [
+   "Con yêu, nghe kỹ nhé. Mười hai là giới hạn an toàn, không phải giới hạn thật. Tối đa mười ba nữa có thể chờ sau khóa. Mở nó, mọi năng lượng chỉ giải phóng một lần."
+  ],
+  "visual": "Mô hình `12 + overflow 13 = 25`."
+ },
+ {
+  "id": "C06",
+  "a": 718,
+  "b": 733,
+  "f0": 17232,
+  "f1": 17592,
+  "speaker": [
+   "ELENA VIDEO",
+   "MINKU VO"
+  ],
+  "en": [
+   "Then you'll have only your base strength. Promise me you won't mistake pain for love.",
+   "She gave me insurance. Someone had turned my life into the emergency."
+  ],
+  "vi": [
+   "Rồi con chỉ còn sức mạnh nền. Hứa với mẹ đừng nhầm đau khổ với tình yêu.",
+   "Mẹ cho tôi bảo hiểm. Ai đó biến đời tôi thành tình trạng khẩn cấp."
+  ],
+  "visual": "MINKU ôm ảnh, video fade."
+ },
+ {
+  "id": "C07",
+  "a": 733,
+  "b": 740,
+  "f0": 17592,
+  "f1": 17760,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "The message came from the one person I thought I could never trust."
+  ],
+  "vi": [
+   "Tin nhắn đến từ người tôi tưởng mình không bao giờ tin được."
+  ],
+  "visual": "ONE DAY, màn hình `JULIAN`."
+ },
+ {
+  "id": "D01",
+  "a": 740,
+  "b": 757,
+  "f0": 17760,
+  "f1": 18168,
+  "speaker": [
+   "JULIAN (text)",
+   "MINKU VO"
+  ],
+  "en": [
+   "The old house. Tonight. I've got the original seal. Come see the truth, Doormat.",
+   "Chloe knew my location. My recorder was backing up."
+  ],
+  "vi": [
+   "Nhà cũ. Tối nay. Tao có ấn gốc. Tới xem sự thật, đồ nhu nhược.",
+   "Chloe biết vị trí của tôi. Máy ghi âm đang sao lưu."
+  ],
+  "visual": "Tin nhắn duy nhất `+0.0`; backup ON, `4.4`."
+ },
+ {
+  "id": "D02",
+  "a": 757,
+  "b": 773,
+  "f0": 18168,
+  "f1": 18552,
+  "speaker": [
+   "JULIAN DIA",
+   "TECH A DIA"
+  ],
+  "en": [
+   "Still begging people to believe your lies?",
+   "You don't deserve that name."
+  ],
+  "vi": [
+   "Vẫn cầu xin người ta tin lời dối trá à?",
+   "Mày không xứng với cái tên đó."
+  ],
+  "visual": "Khinh `+1.6→6.0`. Arthur xuất hiện."
+ },
+ {
+  "id": "D03",
+  "a": 773,
+  "b": 787,
+  "f0": 18552,
+  "f1": 18888,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "Give me the seal, Julian.",
+   "Your father trusted me. That was his mistake."
+  ],
+  "vi": [
+   "Đưa ta chiếc ấn, Julian.",
+   "Bố cháu tin chú. Đó là sai lầm của anh ta."
+  ],
+  "visual": "Arthur đẩy MINKU xuống bậc thấp (không rơi 100m)."
+ },
+ {
+  "id": "D04",
+  "a": 787,
+  "b": 805,
+  "f0": 18888,
+  "f1": 19320,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "Julian didn't sink that house. I did. I buried the report. Your father had everything I deserved. And you? You were nothing but a mistake."
+  ],
+  "vi": [
+   "Julian không làm ngôi nhà đó sụt. Là ta. Ta chôn vùi báo cáo. Bố ngươi có mọi thứ ta đáng được nhận. Còn ngươi? Chỉ là một sai lầm."
+  ],
+  "visual": "Khinh thật `+4→10.0`. Recorder gửi lời thú nhận."
+ },
+ {
+  "id": "D05",
+  "a": 805,
+  "b": 820,
+  "f0": 19320,
+  "f1": 19680,
+  "speaker": [
+   "JULIAN DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Cursed heir. You should've stayed forgotten.",
+   "Every word was real. And this time, I had proof."
+  ],
+  "vi": [
+   "Đứa thừa kế bị nguyền. Lẽ ra mày phải bị lãng quên.",
+   "Mỗi lời đều là thật. Và lần này tôi có bằng chứng."
+  ],
+  "visual": "Julian khinh `+2→12.0/O0`."
+ },
+ {
+  "id": "J01",
+  "a": 820,
+  "b": 838,
+  "f0": 19680,
+  "f1": 20112,
+  "speaker": [
+   "MINKU VO",
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "Four against one. I couldn't simply punch my way out.",
+   "This ought to be entertaining."
+  ],
+  "vi": [
+   "Bốn đấu một. Tôi không thể cứ đấm mà thoát.",
+   "Trò này chắc thú vị lắm."
+  ],
+  "visual": "Wide high bậc đá. `12.0/O0`."
+ },
+ {
+  "id": "J02",
+  "a": 838,
+  "b": 858,
+  "f0": 20112,
+  "f1": 20592,
+  "speaker": [
+   "BROCK DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Still the same useless little fraud.",
+   "His first mistake was attacking the same way he had in the lab."
+  ],
+  "vi": [
+   "Vẫn là tên gian lận vô dụng.",
+   "Sai lầm đầu của hắn là tấn công như ở phòng lab."
+  ],
+  "visual": "Brock `+1→raw13, P12/O1`."
+ },
+ {
+  "id": "J03",
+  "a": 858,
+  "b": 878,
+  "f0": 20592,
+  "f1": 21072,
+  "speaker": [
+   "TECH B DIA"
+  ],
+  "en": [
+   "You're a disgrace to the whole company!"
+  ],
+  "vi": [
+   "Mày là nỗi ô nhục của cả công ty!"
+  ],
+  "visual": "`+1→raw14/O2`."
+ },
+ {
+  "id": "J04",
+  "a": 878,
+  "b": 898,
+  "f0": 21072,
+  "f1": 21552,
+  "speaker": [
+   "JULIAN DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Uncle chose you over us. A nobody who inherited everything.",
+   "They weren't a team. They were four people trying to impress one man."
+  ],
+  "vi": [
+   "Chú chọn mày thay vì bọn tao. Một kẻ vô danh thừa hưởng mọi thứ.",
+   "Họ chẳng phải một đội. Họ là bốn người muốn gây ấn tượng với một kẻ."
+  ],
+  "visual": "`+1→raw15/O3`."
+ },
+ {
+  "id": "J05",
+  "a": 898,
+  "b": 918,
+  "f0": 21552,
+  "f1": 22032,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "I remembered what the simulation taught me: hitting harder only works if you hit the right thing."
+  ],
+  "vi": [
+   "Tôi nhớ bài học phòng mô phỏng: lực mạnh chỉ có ích nếu đánh đúng thứ cần đánh."
+  ],
+  "visual": "**`Speedlines` có chọn lọc**, hai gen triệt nhau, `raw14/O2`."
+ },
+ {
+  "id": "J06",
+  "a": 918,
+  "b": 938,
+  "f0": 22032,
+  "f1": 22512,
+  "speaker": [
+   "BROCK DIA"
+  ],
+  "en": [
+   "Stand still! For once!"
+  ],
+  "vi": [
+   "Đứng yên! Một lần thôi!"
+  ],
+  "visual": "Phá khóa giáp (**khói cầu cel-shaded đồng tâm**), `raw13/O1`."
+ },
+ {
+  "id": "J07",
+  "a": 938,
+  "b": 958,
+  "f0": 22512,
+  "f1": 22992,
+  "speaker": [
+   "MINKU VO",
+   "JULIAN DIA"
+  ],
+  "en": [
+   "I could feel Julian's sonic attack through the ground before it reached me.",
+   "Fight me!"
+  ],
+  "vi": [
+   "Tôi cảm thấy sóng âm của Julian qua nền đá trước khi nó tới.",
+   "Đánh với tao!"
+  ],
+  "visual": "Tắt vòng phát âm, `raw12/O0`."
+ },
+ {
+  "id": "J08",
+  "a": 958,
+  "b": 980,
+  "f0": 22992,
+  "f1": 23520,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "The insults. Your wraps light up every time they mean it. And when the office went quiet... you began to lose.",
+   "He'd worked it out himself."
+  ],
+  "vi": [
+   "Những lời xúc phạm. Băng tay ngươi sáng lên mỗi khi chúng thật lòng. Và khi văn phòng im lặng... ngươi bắt đầu thua.",
+   "Hắn đã tự tìm ra quy luật."
+  ],
+  "visual": "Arthur tự suy luận điểm yếu. `12/O0`."
+ },
+ {
+  "id": "J09",
+  "a": 980,
+  "b": 1000,
+  "f0": 23520,
+  "f1": 24000,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Very well. No more insults.",
+   "My uncle finally understood. The rule he'd made to look good could now become his weapon."
+  ],
+  "vi": [
+   "Được thôi. Không xúc phạm nữa.",
+   "Chú cuối cùng đã hiểu. Luật chú dựng lên để đẹp hình ảnh giờ có thể trở thành vũ khí."
+  ],
+  "visual": "Ba vòng neo A/B/C sáng."
+ },
+ {
+  "id": "F01",
+  "a": 1000,
+  "b": 1018,
+  "f0": 24000,
+  "f1": 24432,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Stay where you are.",
+   "A single sentence. No contempt. No charge. Then gravity hit."
+  ],
+  "vi": [
+   "Đứng yên ở đó.",
+   "Một câu đơn giản. Không khinh miệt. Không năng lượng. Rồi trọng lực ập tới."
+  ],
+  "visual": "Trường lực tím đen trùm B; `-0.5→11.5`."
+ },
+ {
+  "id": "F02",
+  "a": 1018,
+  "b": 1037,
+  "f0": 24432,
+  "f1": 24888,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "Every block cost charge. He didn't need to insult me anymore. *One block at a time. Don't waste reserve."
+  ],
+  "vi": [
+   "Mỗi lần phòng thủ đều tốn năng lượng. Chú không cần sỉ nhục tôi nữa. *Chặn từng đòn một. Đừng phí dự trữ.*"
+  ],
+  "visual": "Đỡ 2 lần stylized; `-0.5→11.0`."
+ },
+ {
+  "id": "F03",
+  "a": 1037,
+  "b": 1055,
+  "f0": 24888,
+  "f1": 25320,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "Come with me. The board is waiting."
+  ],
+  "vi": [
+   "Đi cùng ta. Hội đồng đang chờ."
+  ],
+  "visual": "Lệnh trung tính `+0.0`; `-0.5→10.5`."
+ },
+ {
+  "id": "F04",
+  "a": 1055,
+  "b": 1074,
+  "f0": 25320,
+  "f1": 25776,
+  "speaker": [
+   "CHLOE (comms)",
+   "CHAIR PA"
+  ],
+  "en": [
+   "We have the recording, but the seal is still missing.",
+   "I can issue a short safety hold. The board cannot certify the operator until we verify that seal."
+  ],
+  "vi": [
+   "Chúng tôi có bản ghi, nhưng vẫn thiếu chiếc ấn.",
+   "Tôi có thể tạm dừng vì an toàn. Hội đồng chưa thể xác thực người vận hành nếu chưa kiểm tra chiếc ấn."
+  ],
+  "visual": "`SAFETY HOLD`. `Raw10.5`."
+ },
+ {
+  "id": "F05",
+  "a": 1074,
+  "b": 1092,
+  "f0": 25776,
+  "f1": 26208,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Still hiding behind your mother's name.",
+   "There it was. Real contempt, slipping out."
+  ],
+  "vi": [
+   "Vẫn núp sau tên mẹ mày.",
+   "Lại rồi. Sự khinh miệt thật vừa tuột ra."
+  ],
+  "visual": "`+0.5→11.0`."
+ },
+ {
+  "id": "F06",
+  "a": 1092,
+  "b": 1110,
+  "f0": 26208,
+  "f1": 26640,
+  "speaker": [
+   "MINKU DIA",
+   "ARTHUR DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "It's over. Let them leave.",
+   "No.",
+   "Keep low. Shield the crew first."
+  ],
+  "vi": [
+   "Kết thúc rồi. Hãy để họ rời đi.",
+   "Không.",
+   "*Cúi thấp. Che cho đội cứu hộ trước.*"
+  ],
+  "visual": "Sóng trọng lực cắt lối A; `raw11.0`."
+ },
+ {
+  "id": "F07",
+  "a": 1110,
+  "b": 1129,
+  "f0": 26640,
+  "f1": 27096,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "He could concentrate on one heavy field at a time. Every time the field moved, the other edges loosened. *Left anchor drops when right locks."
+  ],
+  "vi": [
+   "Chú chỉ tập trung được vào một trường lực nặng mỗi lần. Khi trường lực đổi hướng, những cạnh còn lại lại lỏng ra. *Neo trái lỏng khi neo phải khóa.*"
+  ],
+  "visual": "Ba neo A/B/C; `11.0`."
+ },
+ {
+  "id": "F08",
+  "a": 1129,
+  "b": 1144,
+  "f0": 27096,
+  "f1": 27456,
+  "speaker": [
+   "MINKU VO",
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "For a second, the path was clear.",
+   "Not so fast."
+  ],
+  "vi": [
+   "Trong một giây, đường thoát đã thông.",
+   "Chưa đâu."
+  ],
+  "visual": "False victory; `raw11.0`."
+ },
+ {
+  "id": "F09",
+  "a": 1144,
+  "b": 1162,
+  "f0": 27456,
+  "f1": 27888,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "You're just a pathetic shadow of your father."
+  ],
+  "vi": [
+   "Mày chỉ là cái bóng thảm hại của bố mày."
+  ],
+  "visual": "`+3.0→raw14, P12/O2`. Meter `OVERFLOW` hiện."
+ },
+ {
+  "id": "F10",
+  "a": 1162,
+  "b": 1181,
+  "f0": 27888,
+  "f1": 28344,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "Mom had told me twelve was only the lock. But I wasn't chasing the number anymore. I was looking for a way to get everyone out. *Ignore the number. Clear the lane."
+  ],
+  "vi": [
+   "Mẹ nói mười hai chỉ là khóa. Nhưng tôi không còn chạy theo con số. Tôi tìm cách đưa mọi người ra. *Bỏ qua con số. Dọn sạch lối thoát.*"
+  ],
+  "visual": "`raw14`."
+ },
+ {
+  "id": "F11",
+  "a": 1181,
+  "b": 1200,
+  "f0": 28344,
+  "f1": 28800,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "You think being loved makes you special? You're nothing without that pity."
+  ],
+  "vi": [
+   "Mày nghĩ được yêu thương khiến mày đặc biệt à? Không có lòng thương hại đó mày chẳng là gì."
+  ],
+  "visual": "`+4.0→raw18, P12/O6`. Ảnh gia đình rơi."
+ },
+ {
+  "id": "F12",
+  "a": 1200,
+  "b": 1219,
+  "f0": 28800,
+  "f1": 29256,
+  "speaker": [
+   "MINKU DIA",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "Everyone, behind the barrier. Leave the photo.",
+   "The crew can reach three of them. Julian's still trapped!"
+  ],
+  "vi": [
+   "Mọi người, vào sau tấm chắn. Bỏ bức ảnh đi.",
+   "Đội cứu hộ tiếp cận được ba người. Julian vẫn mắc kẹt!"
+  ],
+  "visual": "`raw18`."
+ },
+ {
+  "id": "F13",
+  "a": 1219,
+  "b": 1238,
+  "f0": 29256,
+  "f1": 29712,
+  "speaker": [
+   "ARTHUR DIA",
+   "MINKU DIA"
+  ],
+  "en": [
+   "Your father was weak because he loved people.",
+   "Then let me be weak. I won't leave him here."
+  ],
+  "vi": [
+   "Bố ngươi yếu vì yêu thương người khác.",
+   "Vậy cứ để tôi yếu. Tôi sẽ không bỏ hắn lại đây."
+  ],
+  "visual": "`+0.0`."
+ },
+ {
+  "id": "F14",
+  "a": 1238,
+  "b": 1258,
+  "f0": 29712,
+  "f1": 30192,
+  "speaker": [
+   "ARTHUR DIA"
+  ],
+  "en": [
+   "You never deserved their love! You deserve to be alone!"
+  ],
+  "vi": [
+   "Mày chưa bao giờ xứng đáng với tình yêu của họ! Mày đáng phải cô độc!"
+  ],
+  "visual": "`+7.0→raw25/P12/O13`."
+ },
+ {
+  "id": "F15",
+  "a": 1258,
+  "b": 1278,
+  "f0": 30192,
+  "f1": 30672,
+  "speaker": [
+   "ELENA (memory VO)",
+   "MINKU VO"
+  ],
+  "en": [
+   "Promise me you'll never mistake pain for love.",
+   "I wasn't opening the lock because I hated him. I was opening it because I didn't want anyone else to lose their family."
+  ],
+  "vi": [
+   "Hứa với mẹ đừng nhầm đau khổ với tình yêu.",
+   "Tôi không mở khóa vì căm ghét ông ta. Tôi mở nó vì không muốn ai khác mất gia đình."
+  ],
+  "visual": "**Im lặng chết 2s (`21:12–21:14`)** → **`Speedlines` hướng tâm** → burst **`25.0x`** chữ phấn trắng (`2f flash`, **khói cầu cel-shaded đồng tâm**, `hold 10f`) → `R3/P3/O0`."
+ },
+ {
+  "id": "F16",
+  "a": 1278,
+  "b": 1300,
+  "f0": 30672,
+  "f1": 31200,
+  "speaker": [
+   "JULIAN DIA",
+   "MINKU DIA",
+   "CHLOE DIA"
+  ],
+  "en": [
+   "Why... after everything I did?",
+   "Because I choose who I become.",
+   "The field is down. We've got you."
+  ],
+  "vi": [
+   "Tại sao... sau mọi chuyện tao đã làm?",
+   "Vì tôi chọn mình sẽ trở thành người thế nào.",
+   "Trường lực đã tắt. Chúng tôi tới rồi."
+  ],
+  "visual": "Julian tự nguyện giao `PR_SEAL`."
+ },
+ {
+  "id": "E01",
+  "a": 1300,
+  "b": 1317,
+  "f0": 31200,
+  "f1": 31608,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "The next morning, the board verified the original seal, the archived report and the recording. The vote was halted. Arthur was suspended while the case was investigated."
+  ],
+  "vi": [
+   "Sáng hôm sau, hội đồng xác thực chiếc ấn gốc, hồ sơ kho và bản ghi. Cuộc biểu quyết bị dừng. Arthur bị đình chỉ trong khi vụ việc được điều tra."
+  ],
+  "visual": "`D0 AUTHENTICATED / VOTE HALTED`."
+ },
+ {
+  "id": "E02",
+  "a": 1317,
+  "b": 1333,
+  "f0": 31608,
+  "f1": 31992,
+  "speaker": [
+   "CHLOE DIA",
+   "MINKU VO"
+  ],
+  "en": [
+   "Weeks later, my base strength settled at three point five. Chloe helped me put the old photograph somewhere safe."
+  ],
+  "vi": [
+   "Vài tuần sau sức mạnh nền của tôi ổn định ở ba phẩy năm. Chloe giúp tôi đặt bức ảnh cũ ở một nơi an toàn."
+  ],
+  "visual": "`B3.5`, nắng vàng."
+ },
+ {
+  "id": "E03",
+  "a": 1333,
+  "b": 1348,
+  "f0": 31992,
+  "f1": 32352,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "I spent my whole life believing that being hurt made me strong. I was wrong. Being loved was what made me strong enough to stop fighting."
+  ],
+  "vi": [
+   "Tôi đã dành cả cuộc đời tin rằng tổn thương khiến mình mạnh mẽ. Tôi đã sai. Chính vì được yêu thương nên tôi mới đủ mạnh mẽ để ngừng chiến đấu."
+  ],
+  "visual": "Flash bếp vàng và mẹ quấn băng."
+ },
+ {
+  "id": "E04",
+  "a": 1348,
+  "b": 1363,
+  "f0": 32352,
+  "f1": 32712,
+  "speaker": [
+   "CHLOE DIA",
+   "MINKU DIA"
+  ],
+  "en": [
+   "The next family is here.",
+   "Let them in."
+  ],
+  "vi": [
+   "Gia đình tiếp theo đến rồi.",
+   "Mời họ vào."
+  ],
+  "visual": "Cặp vợ chồng trẻ bước vào."
+ },
+ {
+  "id": "E05",
+  "a": 1363,
+  "b": 1380,
+  "f0": 32712,
+  "f1": 33120,
+  "speaker": [
+   "MINKU VO"
+  ],
+  "en": [
+   "A young couple came in to choose a gene for their child. I wrote one line in the catalog: Choose happiness first. Insurance should stay asleep."
+  ],
+  "vi": [
+   "Một cặp vợ chồng trẻ tới chọn gen cho con. Tôi viết một dòng vào cuốn danh mục: Hãy chọn hạnh phúc trước. Bảo hiểm nên ngủ yên."
+  ],
+  "visual": "End card MINKU + CTA: *“Would you choose a power that depends on hate?”* Fade `23:00`."
+ }
+]

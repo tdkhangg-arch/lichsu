@@ -1,13 +1,14 @@
-# BACKLASH (MINKU, phim 2): ghi chú bắt đầu (02/01/2027)
+# BACKLASH (MINKU, phim 2): ghi chú
 
-Chủ kênh: "Làm dự án này cho tôi". Nguồn: `BACKLASH-v8.1.md` (bản nâng cấp của v8).
+Nguồn: `BACKLASH-v8.1-FULL.md` (chủ kênh gửi 02/01/2027, đủ 81 beat). `tach_beat.py` đọc ra `beats.json` (giờ, khung, người nói, lời, hình) và `hud_events.json` (bảng sức mạnh).
 
-**Đang chờ:** file gốc `BACKLASH_MINKU_v8_Ultimate_Cinematic_Master_Claude.md`. v8.1 KHÔNG chứa bảng 81 beat, lời dẫn đầy đủ và power ledger; chỉ có 6 câu dẫn thêm (S03, S04, F02, F06, F07, F10). Không có trong uploads hay Drive. Không tự bịa 81 beat rồi coi là bản gốc.
+**Đã kiểm:** 81 beat liền nhau, hết ở 23:00; bảng sức mạnh khớp mọi mốc 4,2 tới 25,0 rồi về 3,0; không câu nào dài quá cảnh. F15: lời phải xong trước 21:12 (khoảng 15 giây lời cho 14 giây), đọc nhanh hơn chút hoặc bớt một câu.
 
-**Đã kiểm số:** 23:00 = 33.120 khung ở 24 hình/giây; 14:00/23:00 = 60,9%; F15 21:12-21:14 = khung 30.528-30.576; 12,0x + 13,0x = 25,0x. Đều khớp.
+**Dựng bằng bộ máy phim 1** (`ba-nhung-vlog/vo/`), không dùng Blender. Xuất 60 hình/giây như phim 1, mốc giờ theo kịch bản.
+- Nhân vật: `src/bl_nguoi.ts` (thêm vào `GDZ`: `mk`, `mk12`; vào `HS`: arthur, thomas, elena, chloe, brock, julian, techA, techB, chair, nv1..nv4). Kiểu mới trong `dan.ts`: áo `lab`, `visor`, `vongCo`, `giapTay`, `huy`. Chữ phấn: `phan()`, vẽ trên lớp `h` (không vẽ trên `e`, sẽ loá).
+- Bối cảnh: `phonglab` trong `noithat.ts` (sàn đấu r = 620 ở gốc toạ độ).
+- Bảng xem: comp `BL-Bang`, ảnh `nhan-vat.jpg`, `phong-lab.jpg`. Ảnh nét: `TL=1 LUC="..." node soat.mjs BL-Bang`.
 
-**Cần chủ kênh chốt:**
-- Dựng bằng bộ máy đã làm phim 1 (`ba-nhung-vlog/vo/`, three.js + Remotion) hay Blender như file ghi. Đề xuất: bộ máy phim 1.
-- Nhân vật chính có ngoại hình của ZERO (kính tròn đỏ, áo xanh ngọc, băng tay trắng) nhưng tên MINKU, trong khi luật kênh là nhân vật không tên, không nói.
+**Chưa có:** robot Sentinel X, nhà cũ và bếp, hố sụt, kho lưu trữ, phòng hội đồng, giọng đọc (MINKU tự kể, ngôi "tôi"), nhạc.
 
-**Thứ tự làm theo file:** dựng thử trận Brock (G01-G07) trước, chủ kênh duyệt rồi mới tới L, S, J, F. Cột mốc giữ nguyên các luật trong CLAUDE.md và LUU-Y-LAM-VIDEO.md.
+**Tiếp theo:** chủ kênh duyệt nhân vật, rồi dựng trận Brock (G01-G07, 2 phút) gửi duyệt, sau đó mới tới L, S, J, F.
