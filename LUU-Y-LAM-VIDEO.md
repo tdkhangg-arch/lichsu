@@ -120,3 +120,7 @@ Những điều chủ kênh đã nhắc, cập nhật 31/12/2026. Có lưu ý m�
 - **Quần chúng và bối cảnh (chủ kênh, 02/01/2027):** phim phải có nhiều nhân vật quần chúng khác nhau; khung cảnh xung quanh thay đổi liên tục theo từng cảnh, luôn sống động, không đứng mãi ở một nền.
 - **Máy quay (chủ kênh, 02/01/2027):** phim trước cận cảnh quá nhiều. Từ phim BACKLASH, máy lùi xa hơn, cho thấy trọn nhân vật và khung cảnh, chỉ cận khi thật cần.
 - **Hiệu ứng đánh nhau (chủ kênh, 02/01/2027):** phải mềm mại, phát hào quang, đẹp và hoành tráng hơn nữa. Không dùng sao va nhọn cứng; dùng quầng sáng nhiều lớp làm nhoè, tia sáng mềm, dải đấm như lụa lửa; phòng tối lại đúng lúc bùng nổ để ánh sáng nổi lên.
+- **Khói bụi phải mịn (chủ kênh, 02/01/2027):** nhiều cụm nhỏ mờ chồng nhau, nở rồi tan, kèm hạt bụi li ti; không vẽ cụm bông tròn viền đen.
+- **Tay phải nắm thật đồ vật (02/01/2027):** ngón tay bấu lên mép, đồ vật đi theo tay; bước chân khớp quãng đường, không trượt; đi tới nơi rồi mới cầm.
+- **Đồ vỡ giữ nguyên (02/01/2027):** sàn nứt, mảnh vỡ, bàn gãy, khiên nứt nằm lại đúng chỗ tới hết cảnh và cả các cảnh sau, không bao giờ trở về như cũ.
+- **Chuyển cảnh liền khối (02/01/2027):** ưu tiên một cú máy liền, máy bay từ góc này sang góc kia, vị trí và tư thế nhân vật nối tiếp nhau; tránh cắt ngang và nhoè lia máy liên tục.
